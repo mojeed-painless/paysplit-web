@@ -96,9 +96,20 @@ export function SignOutModal({ onClose, onConfirm }) {
   );
 }
 
-export function OnboardingModal({ onClose, onStartKyc }) {
+export function OnboardingModal({ onClose, onStartKyc, progress }) {
   const R = 50;
   const C = 2 * Math.PI * R;
+  const steps = progress?.steps?.length
+    ? progress.steps
+    : ONBOARDING_STEPS.map((step) => ({
+        key: step.title,
+        title: step.title,
+        description: step.body,
+        completed: step.done,
+      }));
+  const rawPercentage = progress?.percentage ??
+    Math.round((steps.filter((step) => step.completed).length / steps.length) * 100);
+  const percentage = Math.min(100, Math.max(0, rawPercentage));
 
   return (
     <Overlay onClose={onClose} label="Complete Onboarding" className="modal--onboarding">
@@ -117,7 +128,11 @@ export function OnboardingModal({ onClose, onStartKyc }) {
               Verify your account to upgrade to a Tier 2. Unlock splitting and get a dedicated account number
             </p>
           </div>
-          <div className="onb__ring" role="img" aria-label="34 percent complete">
+          <div
+            className="onb__ring"
+            role="img"
+            aria-label={`${percentage} percent complete`}
+          >
             <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
               <circle cx="60" cy="60" r={R} fill="none" stroke="#e9f5fe" strokeWidth="22" />
               <circle
@@ -127,35 +142,44 @@ export function OnboardingModal({ onClose, onStartKyc }) {
                 fill="none"
                 stroke="#35a8fa"
                 strokeWidth="22"
-                strokeDasharray={`${C * 0.25} ${C}`}
+                strokeDasharray={`${C * Math.min(100, Math.max(0, percentage)) / 100} ${C}`}
                 transform="rotate(-90 60 60)"
               />
             </svg>
-            <span className="onb__pct">34%</span>
+            <span className="onb__pct">{percentage}%</span>
           </div>
         </section>
 
         <ul className="onb__steps">
-          {ONBOARDING_STEPS.map((s) => (
-            <li key={s.title} className="onb__step">
-              <div>
-                <p className="onb__step-title">{s.title}</p>
-                <p className="onb__step-body">{s.body}</p>
-              </div>
-              {s.done ? (
-                <span className="onb__done">
-                  <span className="onb__done-icon"><Check size={10} strokeWidth={3.5} /></span>
-                  Done
-                </span>
-              ) : (
-                s.title === 'Complete KYC' ? (
-                  <button type="button" className="btn btn--primary btn--sm onb__start" onClick={onStartKyc}>Start</button>
+          {steps.map((step) => {
+            const isKycStep = /kyc|verify|identity/i.test(`${step.key} ${step.title}`);
+            return (
+              <li key={step.key} className="onb__step">
+                <div>
+                  <p className="onb__step-title">{step.title}</p>
+                  <p className="onb__step-body">{step.description}</p>
+                </div>
+                {step.completed ? (
+                  <span className="onb__done">
+                    <span className="onb__done-icon"><Check size={10} strokeWidth={3.5} /></span>
+                    Done
+                  </span>
                 ) : (
-                  <span className="onb__pending">Coming soon</span>
-                )
-              )}
-            </li>
-          ))}
+                  isKycStep ? (
+                    <button
+                      type="button"
+                      className="btn btn--primary btn--sm onb__start"
+                      onClick={onStartKyc}
+                    >
+                      Start
+                    </button>
+                  ) : (
+                    <span className="onb__pending">Coming soon</span>
+                  )
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </Overlay>

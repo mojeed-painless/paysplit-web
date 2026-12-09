@@ -11,6 +11,30 @@
   padding: var(--space-20);
 }
 
+.dashboard-app .dashboard-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin: var(--space-16) var(--space-36) 0;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background: var(--color-surface);
+  font-size: var(--fs-14);
+}
+
+.dashboard-app .dashboard-feedback--error {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.dashboard-app .dashboard-feedback__retry {
+  flex: none;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
 .dashboard-app .dash {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;

@@ -3,7 +3,7 @@ import './Wallets.css';
 
 const ICONS = { plane: Plane, activity: Activity, wallet: Wallet };
 
-export default function Wallets({ items }) {
+export default function Wallets({ items, unavailable = false }) {
   const empty = !items || items.length === 0;
 
   return (
@@ -15,9 +15,15 @@ export default function Wallets({ items }) {
 
       {empty ? (
         <div className="wallets__empty">
-          <p className="wallets__empty-title">No wallet yet</p>
-          <p className="wallets__empty-text">You have no wallet to display yet. Create a wallet</p>
-          <button type="button" className="btn btn--primary btn--sm">Create Wallet</button>
+          <p className="wallets__empty-title">
+            {unavailable ? 'Wallet details unavailable' : 'No wallet yet'}
+          </p>
+          <p className="wallets__empty-text">
+            {unavailable
+              ? 'Wallet details are not included in the dashboard API response yet.'
+              : 'You have no wallet to display yet. Create a wallet'}
+          </p>
+          {!unavailable && <button type="button" className="btn btn--primary btn--sm">Create Wallet</button>}
         </div>
       ) : (
         <ul className="wallets__list">

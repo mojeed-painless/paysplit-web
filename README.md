@@ -4,7 +4,7 @@ PaySplit is a personal finance and automated salary-allocation web application b
 
 [Open the live demo](https://paysplit-web-nine.vercel.app/)
 
-The app currently includes the landing page, API-connected authentication screens, a visual KYC flow, and a dashboard prototype. Dashboard data is still sample data; wallet, beneficiary, split-rule, and transaction flows have not yet been connected to the API.
+The app currently includes the landing page, API-connected authentication screens, a visual KYC flow, and a dashboard that loads account summary, cash-flow, and setup-progress data from the API. Wallet detail lists, recent transactions, beneficiary, split-rule, and KYC submission flows are not yet connected to the API.
 
 ---
 
@@ -105,7 +105,7 @@ There is currently no lint script configured in `package.json`.
 | --- | --- | --- |
 | `/` | Landing page and login/signup dialogs | Public |
 | `/welcome` | Post-signup welcome modal | Authenticated |
-| `/dashboard` | Dashboard prototype | Authenticated |
+| `/dashboard` | Account summary, cash flow, and setup progress | Authenticated |
 | `/kyc` | KYC verification flow | Authenticated |
 
 Unauthenticated users are redirected from protected routes to `/`. Refreshing a nested route on Vercel is supported by the rewrite in `vercel.json`.
@@ -121,9 +121,11 @@ paysplit-web/
 ├── src/
 │   ├── api/
 │   │   ├── auth.js             # Signup, email verification, password setup, login, session
+│   │   ├── dashboard.js        # Account summary and cash-flow endpoints
+│   │   ├── setup.js            # Setup progress and salary-income endpoints
 │   │   └── client.js           # Axios client, bearer token, normalized API errors
 │   ├── components/
-│   │   ├── layout/             # Shared landing-page navbar
+│   │   ├── layout/             # Landing navbar and authenticated dashboard/KYC layout
 │   │   └── ui/                 # Field, modal, and icon components
 │   ├── context/
 │   │   └── AuthContext.jsx     # Token persistence, current-user hydration, logout
@@ -140,7 +142,10 @@ paysplit-web/
 │   ├── utils/
 │   │   ├── authHelpers.js      # Email/password validation and auth response helpers
 │   │   ├── errorMessages.js    # Friendly API error messages
+│   │   ├── dashboardHelpers.js # Dashboard API response normalization
 │   │   └── money.js            # Kobo/Naira conversion and NGN formatting helpers
+│   ├── hooks/
+│   │   └── useDashboardData.js # Loads summary, cash flow, and setup progress
 │   ├── App.jsx                 # Route definitions and auth guard
 │   └── main.jsx                # React entry point and providers
 ├── .env.example
@@ -150,16 +155,16 @@ paysplit-web/
 └── vite.config.js
 ```
 
-The dashboard currently uses prototype data from `src/features/dashboard/data.js`. KYC, dashboard, wallet, beneficiary, split-rule, history, and settings API integrations are not yet implemented.
+The dashboard uses API data for its account summary, cash-flow chart, and setup progress. Wallet detail lists and recent activity remain unavailable because their endpoints are not included in the current dashboard API integration. KYC submission, beneficiary, split-rule, history, and settings API integrations are also not yet implemented.
 
 ---
 
 ## Architectural Approach
 
 1. **Feature-oriented organization:** Feature screens and their feature-specific styles live together under `src/features/`; reusable controls and shared layout components live under `src/components/`.
-2. **Centralized API client:** Auth requests use the Axios client in `src/api/client.js`. The auth context stores the bearer token in session or local storage and loads the current user from the API.
-3. **Currency helpers:** `src/utils/money.js` provides helpers for converting between Naira and Kobo and formatting NGN amounts. Dashboard prototype values are currently display strings and do not yet use API-backed calculations.
-4. **Incremental integration:** Authentication is connected to the development API. KYC and dashboard data remain visual/prototype flows and should be wired to their API endpoints as those screens are implemented.
+2. **Centralized API client:** Auth, dashboard, and setup requests use the Axios client in `src/api/client.js`. The auth context stores the bearer token in session or local storage and loads the current user from the API.
+3. **Currency helpers:** `src/utils/money.js` provides helpers for converting between Naira and Kobo and formatting NGN amounts. Dashboard API values are normalized as Kobo amounts and formatted for display.
+4. **Incremental integration:** Authentication and dashboard summary, cash-flow, and setup-progress data are connected to the development API. KYC, wallet detail, beneficiary, split-rule, history, and settings flows remain visual/prototype features.
 
 ---
 
