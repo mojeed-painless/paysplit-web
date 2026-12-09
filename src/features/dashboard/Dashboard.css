@@ -1,69 +1,76 @@
-.dashboard__header {
-  display: flex;
-  align-items: center;
-  height: 88px;
-  padding: 0 var(--space-50);
+.dashboard-app.page {
+  min-height: 100vh;
+  overflow: visible;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
-.dashboard__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-12);
-  font-size: var(--fs-16);
-  font-weight: 500;
+.dashboard-app .page__body {
+  background: var(--color-page);
+  padding: var(--space-20);
 }
 
-.dashboard__main {
+.dashboard-app .dash {
   display: grid;
-  min-height: calc(100vh - 88px);
-  padding: var(--space-32);
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--space-24);
+  margin: 0 var(--space-4);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-40);
+  background: var(--color-surface);
 }
 
-.dashboard__card {
-  width: min(100%, 560px);
-  padding: clamp(24px, 5vw, 48px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-24);
-  background: rgba(15, 15, 15, 0.72);
+.dashboard-app .dash__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
 }
 
-.dashboard__eyebrow {
-  margin: 0 0 var(--space-12);
-  color: var(--color-primary);
-  font-size: var(--fs-14);
+.dashboard-app .dash__panel > .cashflow {
+  padding-left: var(--space-20);
+  padding-right: var(--space-4);
 }
 
-.dashboard__title {
-  margin: 0;
-  font-size: clamp(32px, 6vw, 48px);
+.dashboard-app .dash__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
 }
 
-.dashboard__description {
-  margin: var(--space-16) 0 var(--space-24);
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.6;
-}
-
-.dashboard__action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--space-20);
-  border-radius: var(--radius-8);
-  background: var(--color-primary);
-  font-size: var(--fs-14);
-  font-weight: 600;
-}
-
-@media (max-width: 768px) {
-  .dashboard__header {
-    height: 72px;
-    padding: 0 var(--space-20);
+/* Tablet */
+@media (max-width: 1024px) {
+  .dashboard-app .page__body {
+    padding: var(--space-16);
   }
 
-  .dashboard__main {
-    min-height: calc(100vh - 72px);
+  .dashboard-app .dash {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .dashboard-app .dash__side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dashboard-app .page__body {
+    padding: var(--space-8);
+  }
+
+  .dashboard-app .dash {
+    padding: var(--space-8);
+    border-radius: var(--radius-24);
+  }
+
+  .dashboard-app .dash__side {
+    grid-template-columns: 1fr;
   }
 }

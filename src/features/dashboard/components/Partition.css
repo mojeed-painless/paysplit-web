@@ -1,0 +1,104 @@
+.dashboard-app .partition {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-12) var(--space-12) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-40);
+  background: var(--color-surface-alt);
+}
+
+.dashboard-app .partition__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12) var(--space-24) var(--space-16);
+}
+
+.dashboard-app .partition__title {
+  font-size: var(--fs-18);
+  font-weight: 400;
+}
+
+.dashboard-app .partition__rules {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-16);
+}
+
+.dashboard-app .partition__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 270px;
+  border-radius: var(--radius-24);
+  background: var(--color-surface);
+}
+
+.dashboard-app .partition__ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.dashboard-app .partition__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dashboard-app .partition__center-label {
+  font-size: var(--fs-10);
+}
+
+.dashboard-app .partition__center-amount {
+  margin-top: var(--space-4);
+  font-size: var(--fs-20);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .partition__center-pct {
+  margin-top: var(--space-4);
+  font-size: var(--fs-10);
+  color: var(--color-success);
+}
+
+.dashboard-app .partition__totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-12) 0;
+}
+
+.dashboard-app .partition__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--space-8);
+  border-left: 3px solid var(--color-primary);
+}
+
+.dashboard-app .partition__total--bene {
+  border-left-color: var(--color-ink);
+}
+
+.dashboard-app .partition__total > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-app .partition__total-value {
+  font-size: var(--fs-18);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .partition__total-label {
+  font-size: var(--fs-13);
+  color: var(--color-muted);
+}
