@@ -1,0 +1,143 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  background: var(--color-overlay);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow-y: auto;
+}
+
+.modal__dialog {
+  position: relative;
+  width: 540px;
+  max-width: 100%;
+  margin: auto;
+  transform: translateY(var(--modal-shift, 0px));
+  border-radius: var(--radius-24);
+  background: var(--color-white);
+  color: var(--color-text-strong);
+  overflow: hidden;
+  outline: 0;
+}
+
+.modal__dialog--wide {
+  width: 802px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 27px;
+  right: 28px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-body);
+}
+
+.modal__logo {
+  display: flex;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+.modal__header {
+  padding: 18px var(--space-24) 0;
+  text-align: center;
+}
+
+.modal__title {
+  margin: 0;
+  font-size: var(--fs-24);
+  font-weight: 500;
+  line-height: 32px;
+  color: var(--color-text-title);
+}
+
+.modal__subtitle {
+  margin: 2px 0 0;
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-text-body);
+}
+
+.modal__body {
+  padding: var(--space-20) var(--space-24) 0;
+}
+
+.modal__footer {
+  margin-top: var(--space-32);
+  padding: var(--space-24) var(--space-24) var(--space-24);
+  border-top: 1px solid var(--color-divider);
+}
+
+.modal__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-16);
+  background: var(--color-primary);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--color-white);
+  box-shadow: var(--shadow-xs);
+}
+
+.modal__button--outline {
+  border-color: var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text-button-outline);
+}
+
+.modal__switch {
+  margin: var(--space-12) 0 0;
+  text-align: center;
+  font-size: var(--fs-16);
+  line-height: 24px;
+  color: var(--color-text-body);
+}
+
+.modal__switch-link {
+  padding: 0;
+  margin-left: var(--space-4);
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 1024px) {
+  .modal__dialog {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    align-items: flex-end;
+    padding: var(--space-16);
+  }
+
+  .modal__dialog--wide {
+    width: 100%;
+  }
+}

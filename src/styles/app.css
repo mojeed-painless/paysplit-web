@@ -1,0 +1,21 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      ellipse 700px 760px at 150px 880px,
+      #0f2d41 0%,
+      #0b2231 35%,
+      #08141c 65%,
+      rgba(8, 20, 28, 0) 100%
+    ),
+    linear-gradient(90deg, #000000 0%, #0a0a0a 50%, #121212 100%);
+}
+
+.auth-route-status {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.72);
+}

@@ -1,0 +1,53 @@
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-page: #090909;
+  --color-primary: #33a7f5;
+  --color-store-bg: #0f0f0f;
+  --color-text-strong: #101828;
+  --color-text-title: #000000;
+  --color-text-body: #475467;
+  --color-text-placeholder: #667085;
+  --color-text-button-outline: #344054;
+  --color-border: #d0d5dd;
+  --color-divider: #eaecf0;
+  --color-card-border: #e4e4e4;
+  --color-badge-bg: #f0f1f5;
+  --color-badge-text: #6b7280;
+  --color-ray: #f5f5f5;
+  --color-check-top: #03090e;
+  --color-check-bottom: #2f9ae2;
+  --color-overlay: rgba(0, 0, 0, 0.35);
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-store: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-display: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-70: 70px;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-50: 50px;
+
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
