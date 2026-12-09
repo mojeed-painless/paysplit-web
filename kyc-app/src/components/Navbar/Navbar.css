@@ -1,0 +1,100 @@
+.kyc__navbar {
+  border-bottom: 1px solid var(--kyc-color-border);
+  background: var(--kyc-color-surface);
+  position: relative;
+}
+.kyc__navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 48px;
+  padding: 0 var(--kyc-space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kyc__navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--kyc-space-2);
+  text-decoration: none;
+  color: var(--kyc-color-text);
+  font-weight: 600;
+  font-size: var(--kyc-fs-xs);
+}
+.kyc__navbar-logo {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--kyc-color-primary);
+}
+.kyc__navbar-nav {
+  display: flex;
+  align-self: stretch;
+  gap: var(--kyc-space-6);
+}
+.kyc__navbar-link {
+  display: flex;
+  align-items: center;
+  font-size: var(--kyc-fs-xs);
+  font-weight: 500;
+  color: var(--kyc-color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-top: 2px;
+}
+.kyc__navbar-link--active {
+  color: var(--kyc-color-text);
+  border-bottom-color: var(--kyc-color-primary);
+}
+.kyc__navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--kyc-space-2);
+}
+.kyc__navbar-icon-btn,
+.kyc__navbar-user,
+.kyc__navbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kyc-space-1);
+  height: 24px;
+  padding: 0 var(--kyc-space-2);
+  border: 1px solid var(--kyc-color-border);
+  border-radius: var(--kyc-radius-sm);
+  background: var(--kyc-color-surface);
+  color: var(--kyc-color-text);
+}
+.kyc__navbar-user-name { font-size: var(--kyc-fs-xs); font-weight: 500; }
+.kyc__navbar-toggle { display: none; height: 32px; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .kyc__navbar-inner { padding: 0 var(--kyc-space-5); }
+  .kyc__navbar-nav { gap: var(--kyc-space-4); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .kyc__navbar-inner { height: 56px; padding: 0 var(--kyc-space-4); }
+  .kyc__navbar-toggle { display: inline-flex; }
+  .kyc__navbar-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--kyc-color-surface);
+    border-bottom: 1px solid var(--kyc-color-border);
+    z-index: 20;
+  }
+  .kyc__navbar-nav--open { display: flex; }
+  .kyc__navbar-link {
+    padding: var(--kyc-space-3) var(--kyc-space-4);
+    border-bottom: 0;
+    border-left: 2px solid transparent;
+    font-size: var(--kyc-fs-sm);
+  }
+  .kyc__navbar-link--active { border-left-color: var(--kyc-color-primary); background: var(--kyc-color-primary-soft); }
+}

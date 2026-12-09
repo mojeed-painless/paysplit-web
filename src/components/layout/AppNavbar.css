@@ -6,6 +6,7 @@
   height: var(--nav-height);
   padding: 0 var(--space-36);
   background: var(--color-surface);
+  border-bottom: 1px solid #E4E4E4;
   z-index: 5;
 }
 

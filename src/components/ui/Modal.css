@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-24);
+  /* padding: var(--space-24);/ */
   background: var(--color-overlay);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -15,7 +15,6 @@
 .modal__dialog {
   position: relative;
   width: 540px;
-  max-width: 100%;
   margin: auto;
   transform: translateY(var(--modal-shift, 0px));
   border-radius: var(--radius-24);
@@ -27,6 +26,12 @@
 
 .modal__dialog--wide {
   width: 802px;
+  height: fit-content;
+}
+
+.modal__dialog--small {
+  width: 415px;
+  height: fit-content;
 }
 
 .modal__close {
