@@ -1,0 +1,11 @@
+.kyc-approved__text {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-14);
+  line-height: 20px;
+  color: var(--color-text-body);
+}
+
+.modal__dialog--small .kyc-approved__actions {
+  grid-template-columns: 1fr;
+}

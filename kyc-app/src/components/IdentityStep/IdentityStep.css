@@ -1,0 +1,57 @@
+.kyc__region { display: grid; grid-template-columns: 1fr 1fr; gap: var(--kyc-space-3); }
+.kyc__region-card {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: var(--kyc-space-2) var(--kyc-space-3);
+  text-align: left;
+  background: var(--kyc-color-surface);
+  border: 1px solid var(--kyc-color-border);
+  border-radius: var(--kyc-radius-sm);
+}
+.kyc__region-card--active { border-color: var(--kyc-color-dark); }
+.kyc__region-text { display: flex; flex-direction: column; gap: 2px; }
+.kyc__region-title { font-size: var(--kyc-fs-xs); font-weight: 600; }
+.kyc__region-sub { font-size: var(--kyc-fs-2xs); color: var(--kyc-color-text-muted); }
+
+.kyc__segmented {
+  display: inline-flex; align-self: flex-start;
+  padding: 2px;
+  background: var(--kyc-color-surface-muted);
+  border-radius: var(--kyc-radius-sm);
+}
+.kyc__segmented-item {
+  border: 0; background: transparent;
+  padding: 4px var(--kyc-space-3);
+  border-radius: 4px;
+  font-size: var(--kyc-fs-2xs);
+  color: var(--kyc-color-text-muted);
+}
+.kyc__segmented-item--active {
+  background: var(--kyc-color-surface);
+  color: var(--kyc-color-text);
+  font-weight: 600;
+  box-shadow: var(--kyc-shadow-card);
+}
+
+.kyc__hint { font-size: var(--kyc-fs-2xs); line-height: 1.5; color: var(--kyc-color-text-muted); }
+
+.kyc__upload {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--kyc-space-1);
+  padding: var(--kyc-space-5) var(--kyc-space-4);
+  border: 1px solid var(--kyc-color-border);
+  border-radius: var(--kyc-radius-sm);
+  text-align: center;
+  cursor: pointer;
+  color: var(--kyc-color-text-muted);
+}
+.kyc__upload:focus-within { border-color: var(--kyc-color-primary); }
+.kyc__upload-title { font-size: var(--kyc-fs-xs); font-weight: 600; color: var(--kyc-color-text); }
+.kyc__upload-sub { font-size: var(--kyc-fs-2xs); }
+.kyc__upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .kyc__region { grid-template-columns: 1fr; }
+  .kyc__segmented { align-self: stretch; }
+  .kyc__segmented-item { flex: 1; }
+}

@@ -2,16 +2,16 @@
   box-sizing: border-box;
 }
 
-.dashboard-app h1, .dashboard-app h2, .dashboard-app h3, .dashboard-app h4, .dashboard-app p, .dashboard-app dl, .dashboard-app dd, .dashboard-app ul, .dashboard-app ol {
+:where(.dashboard-app) h1, :where(.dashboard-app) h2, :where(.dashboard-app) h3, :where(.dashboard-app) h4, :where(.dashboard-app) p, :where(.dashboard-app) dl, :where(.dashboard-app) dd, :where(.dashboard-app) ul, :where(.dashboard-app) ol {
   margin: 0;
   padding: 0;
 }
 
-.dashboard-app ul, .dashboard-app ol {
+:where(.dashboard-app) ul, :where(.dashboard-app) ol {
   list-style: none;
 }
 
-.dashboard-app button {
+:where(.dashboard-app) button {
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -20,7 +20,7 @@
   padding: 0;
 }
 
-.dashboard-app a {
+:where(.dashboard-app) a {
   color: inherit;
   text-decoration: none;
 }
