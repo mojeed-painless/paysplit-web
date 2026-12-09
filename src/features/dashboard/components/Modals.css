@@ -17,7 +17,8 @@
 }
 
 .dashboard-app .modal--profile,
-.dashboard-app .modal--signout {
+.dashboard-app .modal--signout,
+.dashboard-app .modal--onboarding {
   width: 400px;
   height: fit-content;
   display: unset;
@@ -30,9 +31,9 @@
 }
 
 .dashboard-app .modal--onboarding {
-  width: 420px;
+  /* width: 420px;
   margin-top: 40px;
-  background: var(--color-surface-alt);
+  background: var(--color-surface-alt); */
 }
 
 .dashboard-app .modal__head {
