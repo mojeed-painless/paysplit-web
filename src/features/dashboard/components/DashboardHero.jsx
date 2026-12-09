@@ -3,7 +3,7 @@ import './DashboardHero.css';
 
 export default function DashboardHero({ notification, firstName = 'there' }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="dashboard-hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
 
       <div className="hero__greeting">
@@ -14,7 +14,6 @@ export default function DashboardHero({ notification, firstName = 'there' }) {
           Saturday, <span>December 25th, 2025</span>
         </p>
       </div>
-
       <aside className="hero__notice" aria-label="Notification">
         <div className="hero__notice-container">
           <div className="hero__notice-head">

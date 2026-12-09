@@ -4,7 +4,7 @@ import './Activity.css';
 
 const TABS = ['All Transactions', 'Wallets', 'Beneficiaries'];
 
-export default function Activity({ rows }) {
+export default function Activity({ rows, unavailable = false }) {
   const [tab, setTab] = useState(2);
   const empty = !rows || rows.length === 0;
 
@@ -68,8 +68,14 @@ export default function Activity({ rows }) {
         </table>
         {empty && (
           <div className="activity__empty">
-            <p className="activity__empty-title">No activity yet</p>
-            <p className="activity__empty-text">Activities will be displayed here.</p>
+            <p className="activity__empty-title">
+              {unavailable ? 'Activity data unavailable' : 'No activity yet'}
+            </p>
+            <p className="activity__empty-text">
+              {unavailable
+                ? 'Recent transactions are not included in the dashboard API yet.'
+                : 'Activities will be displayed here.'}
+            </p>
           </div>
         )}
       </div>
