@@ -1,0 +1,19 @@
+.auth-feedback {
+  margin: 0;
+  padding: var(--space-12);
+  border-radius: var(--radius-8);
+  font-size: var(--fs-14);
+  line-height: 20px;
+}
+
+.auth-feedback--error {
+  border: 1px solid #fecdca;
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.auth-feedback--info {
+  border: 1px solid #b2ddff;
+  background: #eff8ff;
+  color: #175cd3;
+}

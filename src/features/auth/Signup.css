@@ -1,0 +1,17 @@
+.auth-signup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.auth-signup__names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+@media (max-width: 480px) {
+  .auth-signup__names {
+    grid-template-columns: 1fr;
+  }
+}

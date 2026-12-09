@@ -1,0 +1,127 @@
+.hero {
+  position: relative;
+  min-height: calc(900px - 102px);
+  overflow: hidden;
+}
+
+.hero__stage {
+  position: absolute;
+  top: -102px;
+  left: 50%;
+  width: 1440px;
+  height: 900px;
+  margin-left: -720px;
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  left: 446px;
+  top: 356px;
+  width: 1108px;
+  height: 1108px;
+}
+
+.hero__device {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__laptop {
+  position: absolute;
+  left: 270px;
+  top: 272px;
+  width: 1007px;
+  height: auto;
+}
+
+.hero__screen {
+  position: absolute;
+  left: 605px;
+  top: 282px;
+  width: 650px;
+  height: auto;
+}
+
+.hero__desk {
+  position: absolute;
+  left: 77px;
+  top: 775px;
+  width: 1594px;
+  height: auto;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 160px var(--space-50) 0 52px;
+}
+
+.hero__title {
+  max-width: 500px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-70);
+  font-weight: 400;
+  line-height: 62px;
+  letter-spacing: 0;
+  color: var(--color-white);
+}
+
+.hero__stores {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 880px;
+  }
+
+  .hero__stage {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    margin-left: -773px;
+    transform: scale(0.71);
+    transform-origin: 773px 100%;
+  }
+
+  .hero__content {
+    padding: 64px var(--space-32) 0;
+  }
+
+  .hero__title {
+    font-size: 56px;
+    line-height: 52px;
+    max-width: 420px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero__stage {
+    transform: scale(0.36);
+  }
+
+  .hero__content {
+    padding: 40px var(--space-20) 0;
+  }
+
+  .hero__title {
+    font-size: 44px;
+    line-height: 42px;
+    max-width: 320px;
+  }
+
+  .hero__stores {
+    flex-wrap: wrap;
+  }
+}
