@@ -10,34 +10,11 @@
   --kyc-surface: #fff;
   --kyc-neutral: #f2f4f7;
   --kyc-success: #12b76a;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--nav-height));
   background: #fff;
   color: var(--kyc-text);
   font-size: 14px;
 }
-
-.kyc-navbar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 48px;
-  padding: 0 24px;
-  background: var(--kyc-surface);
-  border-bottom: 1px solid var(--kyc-border);
-}
-.kyc-navbar__brand, .kyc-navbar__user, .kyc-navbar__actions { display: flex; align-items: center; }
-.kyc-navbar__brand { gap: 8px; font-size: 16px; font-weight: 600; }
-.kyc-navbar__logo { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--kyc-primary); color: #fff; }
-.kyc-navbar__menu { display: flex; align-self: stretch; gap: 20px; }
-.kyc-navbar__link { position: relative; display: flex; align-items: center; padding: 0 4px; font-size: 12px; font-weight: 500; color: var(--kyc-muted); }
-.kyc-navbar__link--active { color: var(--kyc-text); }
-.kyc-navbar__link--active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--kyc-primary); }
-.kyc-navbar__actions { gap: 12px; }
-.kyc-navbar__icon, .kyc-navbar__toggle { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--kyc-muted); }
-.kyc-navbar__icon:hover { background: var(--kyc-neutral); }
-.kyc-navbar__user { gap: 4px; font-size: 12px; font-weight: 500; }
-.kyc-navbar__toggle { display: none; }
 
 .kyc { padding: 16px 24px 40px; }
 .kyc__header { margin-bottom: 12px; }
@@ -122,12 +99,6 @@
   .kyc-wizard__body { max-width: 440px; }
 }
 @media (max-width: 768px) {
-  .kyc-navbar { padding: 0 16px; }
-  .kyc-navbar__toggle { display: grid; }
-  .kyc-navbar__menu { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20; flex-direction: column; gap: 0; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--kyc-border); }
-  .kyc-navbar__menu--open { display: flex; }
-  .kyc-navbar__link { height: 40px; }
-  .kyc-navbar__user span { display: none; }
   .kyc { padding: 12px 16px 24px; }
   .kyc-stepper { padding: 12px 16px; }
   .kyc-stepper__label { text-align: center; }

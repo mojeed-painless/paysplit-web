@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx';
 import {
   Check,
   ChevronDown,
@@ -9,61 +7,11 @@ import {
   Circle,
   CircleDot,
   FileText,
-  Menu,
-  RefreshCw,
-  Search,
   UploadCloud,
-  User,
-  X,
 } from 'lucide-react';
 import './KycStepper.css';
 
 const STEPS = ['Profile Basics', 'Identity Verification', 'Biometrics Liveness'];
-
-function KycNavbar() {
-  const [open, setOpen] = useState(false);
-  const { user: authUser } = useAuth();
-  const user = authUser?.user || authUser?.data?.user || authUser || {};
-  const firstName = user.firstName || user.name || 'Account';
-  const links = ['Dashboard', 'Transactions', 'My Wallet', 'Split Rules'];
-
-  return (
-    <header className="kyc-navbar">
-      <div className="kyc-navbar__brand">
-        <span className="kyc-navbar__logo" aria-hidden="true"><Check size={12} strokeWidth={3} /></span>
-        Paysplit
-      </div>
-      <nav id="kyc-primary-nav" className={`kyc-navbar__menu${open ? ' kyc-navbar__menu--open' : ''}`} aria-label="Primary">
-        {links.map((label, index) => (
-          index === 0 ? (
-            <Link key={label} to="/dashboard" className="kyc-navbar__link kyc-navbar__link--active">
-              {label}
-            </Link>
-          ) : (
-            <span key={label} className="kyc-navbar__link" aria-disabled="true">
-              {label}
-            </span>
-          )
-        ))}
-      </nav>
-      <div className="kyc-navbar__actions">
-        <button type="button" className="kyc-navbar__icon" aria-label="Refresh"><RefreshCw size={14} /></button>
-        <button type="button" className="kyc-navbar__icon" aria-label="Search"><Search size={14} /></button>
-        <div className="kyc-navbar__user"><User size={14} /><span>{firstName}</span><ChevronDown size={12} /></div>
-        <button
-          type="button"
-          className="kyc-navbar__toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls="kyc-primary-nav"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={16} /> : <Menu size={16} />}
-        </button>
-      </div>
-    </header>
-  );
-}
 
 function Stepper({ current }) {
   return (
@@ -164,7 +112,6 @@ export default function KycStepper({ onComplete }) {
 
   return (
     <div className="kyc-page">
-      <KycNavbar />
       <main className="kyc">
         <div className="kyc__header">
           <h1 className="kyc__title">Complete KYC</h1>
