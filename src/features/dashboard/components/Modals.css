@@ -2,28 +2,31 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 30px calc((100vw - min(100vw, 1440px)) / 2 + 308px) 0 0;
+  /* display: unset; */
+  /* justify-content: flex-end;
+  align-items: flex-start; */
+  /* padding: 30px calc((100vw - min(100vw, 1440px)) / 2 + 308px) 0 0; */
   background: var(--color-overlay);
   backdrop-filter: blur(6px);
 }
 
 .dashboard-app .modal {
   background: var(--color-surface);
-  border-radius: var(--radius-24);
+  border-radius: 20px;
   box-shadow: var(--shadow-modal);
 }
 
-.dashboard-app .modal--profile {
-  width: 400px;
-  overflow: hidden;
-}
-
+.dashboard-app .modal--profile,
 .dashboard-app .modal--signout {
   width: 400px;
+  height: fit-content;
+  display: unset;
+  padding: unset;
   overflow: hidden;
+  position: absolute;
+  top: 2rem;
+  left: 57rem;
+
 }
 
 .dashboard-app .modal--onboarding {
