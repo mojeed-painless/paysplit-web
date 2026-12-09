@@ -73,10 +73,6 @@
   background: var(--color-ink);
 }
 
-.dashboard-app .cashflow__legend-item--unallocated::before {
-  background: var(--color-muted-2);
-}
-
 .dashboard-app .cashflow__range {
   display: inline-flex;
   align-items: center;
@@ -126,14 +122,6 @@
   border-top: 1.5px dashed #555;
 }
 
-.dashboard-app .cashflow__cursor {
-  position: absolute;
-  top: 0;
-  bottom: 56px;
-  left: calc(100% / 9 * 4.5);
-  border-left: 1.5px dashed #555;
-}
-
 .dashboard-app .cashflow__cols {
   position: absolute;
   inset: 0;
@@ -167,37 +155,6 @@
   border-radius: 0 0 var(--radius-12) var(--radius-12);
 }
 
-.dashboard-app .cashflow__bar--wallets {
-  left: 5%;
-  right: 68%;
-}
-
-.dashboard-app .cashflow__bar--bene {
-  left: 37%;
-  right: 36%;
-}
-
-.dashboard-app .cashflow__bar--unallocated {
-  left: 69%;
-  right: 4%;
-  background: linear-gradient(180deg, #eaecf0, rgba(234, 236, 240, 0));
-  border-top-color: var(--color-muted-2);
-}
-
-.dashboard-app .cashflow__bar--active.cashflow__bar--pos {
-  background: var(--color-primary);
-  border-top: 0;
-}
-
-.dashboard-app .cashflow__bar--active.cashflow__bar--unallocated {
-  background: var(--color-muted-2);
-}
-
-.dashboard-app .cashflow__bar--active.cashflow__bar--neg {
-  background: var(--color-ink);
-  border-bottom: 0;
-}
-
 .dashboard-app .cashflow__x {
   position: absolute;
   left: 0;
@@ -206,72 +163,6 @@
   text-align: center;
   font-size: var(--fs-13);
   color: var(--color-muted);
-}
-
-.dashboard-app .cashflow__tooltip {
-  position: absolute;
-  left: calc(100% / 9 * 4.5 + 14px);
-  top: 36px;
-  padding: var(--space-10) var(--space-12);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-12);
-  background: #fff;
-  font-size: var(--fs-13);
-  box-shadow: var(--shadow-card);
-  transform: translateX(14px);
-  z-index: 1;
-}
-
-.dashboard-app .cashflow__tooltip-date {
-  margin-bottom: var(--space-8);
-  font-size: var(--fs-12);
-  color: var(--color-muted);
-}
-
-.dashboard-app .cashflow__tooltip-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  margin-top: var(--space-4);
-}
-
-.dashboard-app .cashflow__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.dashboard-app .cashflow__dot--blue {
-  background: var(--color-primary);
-}
-
-.dashboard-app .cashflow__dot--black {
-  background: var(--color-ink);
-}
-
-.dashboard-app .cashflow__dot--unallocated {
-  background: var(--color-muted-2);
-}
-
-.dashboard-app .cashflow__empty {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: var(--color-muted);
-  font-size: var(--fs-14);
-  transform: translate(-50%, -50%);
-}
-
-.dashboard-app .cashflow__pct {
-  font-size: var(--fs-10);
-}
-
-.dashboard-app .cashflow__pct--up {
-  color: var(--color-success);
-}
-
-.dashboard-app .cashflow__pct--down {
-  color: var(--color-danger);
 }
 
 /* Tablet */
@@ -302,7 +193,4 @@
     white-space: nowrap;
   }
 
-  .dashboard-app .cashflow__tooltip {
-    display: none;
-  }
 }

@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { formatNaira } from '../../../utils/money.js';
+import { MONTHS, Y_LABELS } from '../data.js';
 import './CashFlow.css';
 
 const AXIS_FACTORS = [1, 2 / 3, 1 / 3, 0, -1 / 3, -2 / 3, -1];
@@ -18,33 +18,25 @@ function formatChartLabel(value) {
   return new Intl.DateTimeFormat('en-NG', { day: '2-digit', month: 'short' }).format(date);
 }
 
-export default function CashFlow({
-  total,
-  deltaLabel,
-  series = [],
-  empty,
-  loading,
-  unavailable,
-}) {
+export default function CashFlow({ total, deltaLabel, series = [], empty }) {
   const maxAmount = Math.max(
     0,
     ...series.flatMap((point) => [
       Math.abs(point.walletsKobo),
       Math.abs(point.beneficiariesKobo),
-      Math.abs(point.unallocatedKobo),
     ])
   );
-  const axisLabels = AXIS_FACTORS.map((factor) =>
-    axisFormatter.format((maxAmount / 100) * factor)
-  );
-  const activeIndex = Math.floor(series.length / 2);
-  const activePoint = series[activeIndex];
-  const rangeLabel = series.length > 1
+  const hasChartData = !empty && maxAmount > 0;
+  const labels = hasChartData
+    ? series.map((point) => formatChartLabel(point.label || point.id))
+    : MONTHS;
+  const axisLabels = hasChartData
+    ? AXIS_FACTORS.map((factor) => axisFormatter.format((maxAmount / 100) * factor))
+    : Y_LABELS;
+  const rangeLabel = hasChartData && series.length > 1
     ? `${formatChartLabel(series[0].label)} - ${formatChartLabel(series[series.length - 1].label)}`
-    : 'Date range';
-
-  const barHeight = (amount) =>
-    `${maxAmount ? (Math.abs(amount) / maxAmount) * 41.4 : 0}%`;
+    : 'Dec 01 - Dec 09';
+  const barHeight = (amount) => `${(Math.abs(amount) / maxAmount) * 41.4}%`;
 
   return (
     <section className="cashflow" aria-labelledby="cashflow-title">
@@ -53,14 +45,18 @@ export default function CashFlow({
           <h2 id="cashflow-title" className="cashflow__title">Salary Allocation &amp; Split Cash Flow</h2>
           <p className="cashflow__total">
             <span className="cashflow__amount">{total}</span>
-            {deltaLabel && <span className="cashflow__delta">{deltaLabel}</span>}
+            {deltaLabel && (
+              <>
+                <span className="cashflow__delta">{deltaLabel}</span>
+                <span className="cashflow__sub">from last month</span>
+              </>
+            )}
           </p>
         </div>
         <div className="cashflow__controls">
           <ul className="cashflow__legend">
             <li className="cashflow__legend-item cashflow__legend-item--wallets">Wallets</li>
             <li className="cashflow__legend-item cashflow__legend-item--bene">Beneficiaries</li>
-            <li className="cashflow__legend-item cashflow__legend-item--unallocated">Unallocated</li>
           </ul>
           <button type="button" className="cashflow__range">
             {rangeLabel} <ChevronDown size={16} strokeWidth={1.75} />
@@ -77,77 +73,31 @@ export default function CashFlow({
 
         <div className="cashflow__plot" role="img" aria-label="Monthly wallet and beneficiary cash flow">
           <span className="cashflow__zero" />
-          {!empty && activePoint && (
-            <span
-              className="cashflow__cursor"
-              style={{ left: `${((activeIndex + 0.5) / series.length) * 100}%` }}
-            />
-          )}
           <ol
             className="cashflow__cols"
-            style={{ gridTemplateColumns: `repeat(${series.length || 1}, minmax(0, 1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}
           >
-            {series.map((point, i) => {
-              const active = i === activeIndex;
+            {labels.map((label, i) => {
+              const point = hasChartData ? series[i] : null;
               return (
-                <li key={point.id} className="cashflow__col">
-                  {!empty && point.walletsKobo !== 0 && (
+                <li key={point?.id ?? label} className="cashflow__col">
+                  {point && point.walletsKobo !== 0 && (
                     <span
-                      className={`cashflow__bar cashflow__bar--pos cashflow__bar--wallets${active ? ' cashflow__bar--active' : ''}`}
+                      className="cashflow__bar cashflow__bar--pos"
                       style={{ height: barHeight(point.walletsKobo) }}
                     />
                   )}
-                  {!empty && point.beneficiariesKobo !== 0 && (
+                  {point && point.beneficiariesKobo !== 0 && (
                     <span
-                      className={`cashflow__bar cashflow__bar--neg cashflow__bar--bene${active ? ' cashflow__bar--active' : ''}`}
+                      className="cashflow__bar cashflow__bar--neg"
                       style={{ height: barHeight(point.beneficiariesKobo) }}
                     />
                   )}
-                  {!empty && point.unallocatedKobo !== 0 && (
-                    <span
-                      className={`cashflow__bar cashflow__bar--pos cashflow__bar--unallocated${active ? ' cashflow__bar--active' : ''}`}
-                      style={{ height: barHeight(point.unallocatedKobo) }}
-                    />
-                  )}
-                  <span className="cashflow__x">{formatChartLabel(point.label)}</span>
+                  <span className="cashflow__x">{label}</span>
                 </li>
               );
             })}
           </ol>
-
-          {!empty && activePoint && (
-            <div
-              className="cashflow__tooltip"
-              role="status"
-              style={{ left: `${((activeIndex + 0.5) / series.length) * 100}%` }}
-            >
-              <p className="cashflow__tooltip-date">{formatChartLabel(activePoint.label)}</p>
-              <p className="cashflow__tooltip-row">
-                <span className="cashflow__dot cashflow__dot--blue" />
-                <span>Wallets</span>
-                <strong>{formatNaira(activePoint.walletsKobo)}</strong>
-              </p>
-              <p className="cashflow__tooltip-row">
-                <span className="cashflow__dot cashflow__dot--black" />
-                <span>Beneficiaries</span>
-                <strong>{formatNaira(activePoint.beneficiariesKobo)}</strong>
-              </p>
-              <p className="cashflow__tooltip-row">
-                <span className="cashflow__dot cashflow__dot--unallocated" />
-                <span>Unallocated</span>
-                <strong>{formatNaira(activePoint.unallocatedKobo)}</strong>
-              </p>
-            </div>
-          )}
-          {empty && (
-            <p className="cashflow__empty">
-              {loading
-                ? 'Loading cash flow…'
-                : unavailable
-                  ? 'Cash flow data could not be loaded'
-                  : 'No cash flow data available'}
-            </p>
-          )}
         </div>
       </div>
     </section>

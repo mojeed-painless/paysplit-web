@@ -33,7 +33,7 @@ export function ProfileModal({ onClose, onLogout, user = {} }) {
         )}
         <div className="modal__who">
           <p className="modal__name">{fullName}</p>
-          <p className="modal__tier">{user.tier || 'PaySplit account'}</p>
+          <p className="modal__tier">{user.tier || 'Tier 1'}</p>
         </div>
         <button type="button" className="modal__close" onClick={onClose} aria-label="Close">
           <X size={20} strokeWidth={1.75} />

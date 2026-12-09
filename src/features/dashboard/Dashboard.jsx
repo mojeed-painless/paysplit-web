@@ -133,8 +133,6 @@ export default function Dashboard() {
                 deltaLabel={cashFlow?.deltaLabel}
                 series={emptyPreview ? [] : cashFlow?.series}
                 empty={emptyPreview || !cashFlow?.series.length}
-                loading={loading && !cashFlow}
-                unavailable={!emptyPreview && !cashFlow && !loading}
               />
               <Activity rows={[]} unavailable={!emptyPreview} />
             </div>
