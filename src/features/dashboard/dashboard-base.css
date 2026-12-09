@@ -38,6 +38,12 @@
   user-select: none;
 }
 
+.dashboard-app .dashboard-modal-open > *:not(.overlay) {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
 .dashboard-app .page__body {
   background: var(--color-page);
   padding: var(--space-20) var(--space-20) var(--space-20);

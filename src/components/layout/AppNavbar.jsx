@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { Bell, Menu, Search, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { NAV_LINKS } from '../data.js';
-import './DashboardNavbar.css';
+import { Link, useLocation } from 'react-router-dom';
+import './AppNavbar.css';
 
-const DASHBOARD_ROUTE = '/dashboard';
+const NAV_ITEMS = [
+  { label: 'Dashboard', to: '/dashboard' },
+  { label: 'Transactions' },
+  { label: 'Destination' },
+  { label: 'Split Rules' },
+];
 
-export default function DashboardNavbar({ onProfileClick, user = {} }) {
+export default function AppNavbar({ onProfileClick, user = {} }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   const firstName = user.firstName || user.name || 'Account';
   const fullName = user.fullName || [user.firstName, user.lastName].filter(Boolean).join(' ') || firstName;
 
@@ -24,24 +29,27 @@ export default function DashboardNavbar({ onProfileClick, user = {} }) {
         aria-label="Primary"
       >
         <ul className="navbar__list">
-          {NAV_LINKS.map((label, i) => (
-            <li key={label} className="navbar__item">
-              {i === 0 ? (
-                <Link
-                  to={DASHBOARD_ROUTE}
-                  className="navbar__link navbar__link--active"
-                  aria-current="page"
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </Link>
-              ) : (
-                <span className="navbar__link" aria-disabled="true" title="Coming soon">
-                  {label}
-                </span>
-              )}
-            </li>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = pathname === item.to;
+            return (
+              <li key={item.label} className="navbar__item">
+                {item.to ? (
+                  <Link
+                    to={item.to}
+                    className={`navbar__link${active ? ' navbar__link--active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span className="navbar__link" aria-disabled="true" title="Coming soon">
+                    {item.label}
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </nav>
 

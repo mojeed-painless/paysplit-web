@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/layout/Navbar.jsx';
+import MainLayout from './components/layout/MainLayout.jsx';
 import Hero from './features/landing/Hero.jsx';
 import AuthLogin from './features/auth/Login.jsx';
 import AuthSignup from './features/auth/Signup.jsx';
@@ -98,8 +99,10 @@ export default function App() {
       <Route path="/" element={<LandingPage />} />
       <Route element={<RequireAuth />}>
         <Route path="/welcome" element={<LandingPage showWelcome />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/kyc" element={<KycPage />} />
+        <Route element={<MainLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/kyc" element={<KycPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
