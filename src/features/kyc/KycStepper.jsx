@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
 import {
   Check,
   ChevronDown,
@@ -20,6 +22,9 @@ const STEPS = ['Profile Basics', 'Identity Verification', 'Biometrics Liveness']
 
 function KycNavbar() {
   const [open, setOpen] = useState(false);
+  const { user: authUser } = useAuth();
+  const user = authUser?.user || authUser?.data?.user || authUser || {};
+  const firstName = user.firstName || user.name || 'Account';
   const links = ['Dashboard', 'Transactions', 'My Wallet', 'Split Rules'];
 
   return (
@@ -30,13 +35,21 @@ function KycNavbar() {
       </div>
       <nav id="kyc-primary-nav" className={`kyc-navbar__menu${open ? ' kyc-navbar__menu--open' : ''}`} aria-label="Primary">
         {links.map((label, index) => (
-          <a key={label} href="#" className={`kyc-navbar__link${index === 0 ? ' kyc-navbar__link--active' : ''}`}>{label}</a>
+          index === 0 ? (
+            <Link key={label} to="/dashboard" className="kyc-navbar__link kyc-navbar__link--active">
+              {label}
+            </Link>
+          ) : (
+            <span key={label} className="kyc-navbar__link" aria-disabled="true">
+              {label}
+            </span>
+          )
         ))}
       </nav>
       <div className="kyc-navbar__actions">
         <button type="button" className="kyc-navbar__icon" aria-label="Refresh"><RefreshCw size={14} /></button>
         <button type="button" className="kyc-navbar__icon" aria-label="Search"><Search size={14} /></button>
-        <div className="kyc-navbar__user"><User size={14} /><span>Paul</span><ChevronDown size={12} /></div>
+        <div className="kyc-navbar__user"><User size={14} /><span>{firstName}</span><ChevronDown size={12} /></div>
         <button
           type="button"
           className="kyc-navbar__toggle"

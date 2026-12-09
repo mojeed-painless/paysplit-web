@@ -1,0 +1,183 @@
+.dashboard-app .activity {
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-40);
+  background: var(--color-surface-alt);
+}
+
+.dashboard-app .activity__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-4) var(--space-12) var(--space-12);
+}
+
+.dashboard-app .activity__title {
+  flex: 1;
+  font-size: var(--fs-18);
+  font-weight: 400;
+}
+
+.dashboard-app .activity__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 146px;
+  height: 40px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+}
+
+.dashboard-app .activity__search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-14);
+  outline: none;
+}
+
+.dashboard-app .activity__tabs {
+  display: flex;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-alt);
+}
+
+.dashboard-app .activity__tab {
+  height: 36px;
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-8);
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.dashboard-app .activity__tab--active {
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-app .activity__table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-24);
+  background: #fff;
+  overflow-x: auto;
+}
+
+.dashboard-app .activity__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-14);
+}
+
+.dashboard-app .activity__table th {
+  height: 44px;
+  padding: 0 var(--space-12);
+  text-align: left;
+  font-size: var(--fs-13);
+  font-weight: 400;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.dashboard-app .activity__table td {
+  height: 50px;
+  padding: 0 var(--space-12);
+  border-top: 1px solid var(--color-border-soft);
+  white-space: nowrap;
+}
+
+.dashboard-app .activity__check {
+  width: 36px;
+}
+
+.dashboard-app .activity__check input {
+  width: 14px;
+  height: 14px;
+}
+
+.dashboard-app .activity__dest {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.dashboard-app .activity__dest-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.dashboard-app .activity__cat {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--space-10);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-alt);
+  font-size: var(--fs-14);
+}
+
+.dashboard-app .activity__amount {
+  color: var(--color-primary);
+}
+
+.dashboard-app .activity__go {
+  text-align: right;
+}
+
+.dashboard-app .activity__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16) var(--space-8) var(--space-4);
+  font-size: var(--fs-13);
+  color: var(--color-muted);
+}
+
+.dashboard-app .activity__foot .link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dashboard-app .activity__empty {
+  padding: var(--space-36) 0;
+  text-align: center;
+}
+
+.dashboard-app .activity__empty-title {
+  font-size: var(--fs-16);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .activity__empty-text {
+  margin-top: var(--space-4);
+  font-size: var(--fs-12);
+  color: var(--color-muted);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dashboard-app .activity__head {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-app .activity__title {
+    flex-basis: 100%;
+  }
+
+  .dashboard-app .activity__search {
+    flex: 1;
+    width: auto;
+  }
+}

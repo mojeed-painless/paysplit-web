@@ -1,0 +1,191 @@
+.dashboard-app .navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 var(--space-36);
+  background: var(--color-surface);
+  z-index: 5;
+}
+
+.dashboard-app .navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 200px;
+}
+
+.dashboard-app .navbar__logo {
+  width: 30px;
+}
+
+.dashboard-app .navbar__logo img {
+  display: block;
+  width: 100%;
+}
+
+.dashboard-app .navbar__brand-name {
+  font-size: var(--fs-16);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .navbar__nav {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.dashboard-app .navbar__list {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: var(--space-4);
+}
+
+.dashboard-app .navbar__item {
+  height: 100%;
+}
+
+.dashboard-app .navbar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-12);
+  font-size: var(--fs-14);
+  color: var(--color-text);
+}
+
+.dashboard-app .navbar__link--active {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.dashboard-app .navbar__link--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-primary);
+}
+
+.dashboard-app .navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.dashboard-app .navbar__icon-btn, .dashboard-app .navbar__profile, .dashboard-app .navbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-app .navbar__icon-btn {
+  width: 40px;
+}
+
+.dashboard-app .navbar__profile {
+  gap: var(--space-8);
+  padding: 0 var(--space-12) 0 var(--space-8);
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.dashboard-app .navbar__avatar {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-primary-soft);
+  color: var(--color-ink);
+  font-size: var(--fs-12);
+}
+
+.dashboard-app .navbar__toggle {
+  display: none;
+  width: 40px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .dashboard-app .navbar {
+    padding: 0 var(--space-24);
+  }
+
+  .dashboard-app .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .dashboard-app .navbar__nav {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    height: auto;
+    transform: none;
+    display: none;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border-soft);
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .dashboard-app .navbar__nav--open {
+    display: block;
+  }
+
+  .dashboard-app .navbar__list {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-8) var(--space-24);
+  }
+
+  .dashboard-app .navbar__item {
+    height: 48px;
+  }
+
+  .dashboard-app .navbar__link--active::after {
+    top: 8px;
+    bottom: 8px;
+    left: -12px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dashboard-app .navbar {
+    padding: 0 var(--space-16);
+  }
+
+  .dashboard-app .navbar__brand {
+    width: auto;
+  }
+
+  .dashboard-app .navbar__profile-name {
+    display: none;
+  }
+
+  .dashboard-app .navbar__profile {
+    padding: 0 var(--space-8);
+  }
+
+  .dashboard-app .navbar__list {
+    padding: var(--space-8) var(--space-16);
+  }
+}

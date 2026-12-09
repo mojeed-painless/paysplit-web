@@ -1,0 +1,121 @@
+.dashboard-app .wallets {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-40);
+  background: var(--color-surface-alt);
+}
+
+.dashboard-app .wallets__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-24) var(--space-24) var(--space-12);
+}
+
+.dashboard-app .wallets__title {
+  font-size: var(--fs-18);
+  font-weight: 400;
+}
+
+.dashboard-app .wallets__list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-8);
+}
+
+.dashboard-app .wallets__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 71px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-24);
+}
+
+.dashboard-app .wallets__item + .wallets__item {
+  margin-top: -12px;
+  padding-top: var(--space-12);
+}
+
+.dashboard-app .wallets__item--green {
+  background: var(--color-wallet-green-bg);
+}
+
+.dashboard-app .wallets__item--orange {
+  background: var(--color-wallet-orange-bg);
+}
+
+.dashboard-app .wallets__item--purple {
+  background: var(--color-wallet-purple-bg);
+}
+
+.dashboard-app .wallets__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-8);
+  color: #fff;
+}
+
+.dashboard-app .wallets__item--green .wallets__icon {
+  background: var(--color-wallet-green);
+}
+
+.dashboard-app .wallets__item--orange .wallets__icon {
+  background: var(--color-wallet-orange);
+}
+
+.dashboard-app .wallets__item--purple .wallets__icon {
+  background: var(--color-wallet-purple);
+}
+
+.dashboard-app .wallets__text {
+  flex: 1;
+}
+
+.dashboard-app .wallets__name {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .wallets__tag {
+  font-size: var(--fs-12);
+}
+
+.dashboard-app .wallets__amount {
+  font-size: var(--fs-18);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .wallets__empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: 0 var(--space-12) var(--space-12);
+  padding: var(--space-24);
+  border-radius: var(--radius-24);
+  background: #fff;
+  text-align: center;
+}
+
+.dashboard-app .wallets__empty-title {
+  font-size: var(--fs-16);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.dashboard-app .wallets__empty-text {
+  max-width: 180px;
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-12);
+  color: var(--color-muted);
+}
