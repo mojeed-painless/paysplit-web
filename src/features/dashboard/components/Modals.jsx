@@ -1,9 +1,42 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { ONBOARDING_STEPS } from '../data.js';
 import SetupWizard from '../setup-checklist/components/SetupWizard.jsx';
 import { getKycStatusLabel } from '../../../utils/kycHelpers.js';
 import './Modals.css';
+
+function copyTextFallback(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+
+  try {
+    textarea.focus();
+    textarea.select();
+    if (!document.execCommand('copy')) {
+      throw new Error('The browser rejected the clipboard copy request.');
+    }
+  } finally {
+    textarea.remove();
+  }
+}
+
+async function copyTextToClipboard(text) {
+  if (typeof globalThis.navigator?.clipboard?.writeText === 'function') {
+    try {
+      await globalThis.navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      copyTextFallback(text);
+      return;
+    }
+  }
+
+  copyTextFallback(text);
+}
 
 function Overlay({
   children,
@@ -52,6 +85,10 @@ function Overlay({
 }
 
 export function ProfileModal({ onClose, onLogout, user = {} }) {
+  const [copyFeedback, setCopyFeedback] = useState('');
+  const [copyFailed, setCopyFailed] = useState(false);
+  const [copyFeedbackVisible, setCopyFeedbackVisible] = useState(false);
+  const copyFeedbackTimer = useRef(null);
   const fullName = user.fullName || [user.firstName, user.lastName].filter(Boolean).join(' ') || user.name || '—';
   const firstFundingAccount = Array.isArray(user.fundingAccounts)
     ? user.fundingAccounts[0]
@@ -62,6 +99,40 @@ export function ProfileModal({ onClose, onLogout, user = {} }) {
       ? firstFundingAccount
       : firstFundingAccount?.accountNumber) ||
     '—';
+
+  useEffect(() => () => {
+    if (copyFeedbackTimer.current) {
+      clearTimeout(copyFeedbackTimer.current);
+    }
+  }, []);
+
+  const showCopyFeedback = (message, failed = false) => {
+    setCopyFeedback(message);
+    setCopyFailed(failed);
+    setCopyFeedbackVisible(true);
+    if (copyFeedbackTimer.current) {
+      clearTimeout(copyFeedbackTimer.current);
+    }
+    copyFeedbackTimer.current = setTimeout(() => {
+      setCopyFeedbackVisible(false);
+    }, 2000);
+  };
+
+  const handleCopyAccountNumber = async () => {
+    const accountNumberToCopy = String(accountNumber).trim();
+
+    if (!accountNumberToCopy || accountNumberToCopy === '—') {
+      showCopyFeedback('Account number is unavailable.', true);
+      return;
+    }
+
+    try {
+      await copyTextToClipboard(accountNumberToCopy);
+      showCopyFeedback('Account number copied.');
+    } catch {
+      showCopyFeedback('Could not copy account number. Please copy it manually.', true);
+    }
+  };
 
   return (
     <Overlay onClose={onClose} label="Profile" className="modal--profile">
@@ -88,10 +159,22 @@ export function ProfileModal({ onClose, onLogout, user = {} }) {
             type="button"
             className="modal__copy"
             aria-label="Copy account number"
-            onClick={() => accountNumber !== '—' && navigator.clipboard?.writeText(accountNumber)}
+            onClick={handleCopyAccountNumber}
+            disabled={!accountNumber || accountNumber === '—'}
           >
             <Copy size={18} strokeWidth={2.25} />
           </button>
+          <p
+            className={[
+              'modal__copy-feedback',
+              copyFeedbackVisible && 'modal__copy-feedback--visible',
+              copyFailed && 'modal__copy-feedback--error',
+            ].filter(Boolean).join(' ')}
+            role={copyFeedbackVisible ? (copyFailed ? 'alert' : 'status') : undefined}
+            aria-hidden={!copyFeedbackVisible}
+          >
+            {copyFeedback}
+          </p>
         </div>
         <div className="modal__field">
           <dt className="modal__label">Account Name:</dt>
