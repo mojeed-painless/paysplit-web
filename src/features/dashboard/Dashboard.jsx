@@ -10,6 +10,7 @@ import Summary from './components/Summary.jsx';
 import Wallets from './components/Wallets.jsx';
 import { EMPTY } from './data.js';
 import { useDashboardData } from '../../hooks/useDashboardData.js';
+import { getKycStatusLabel } from '../../utils/kycHelpers.js';
 import { formatNaira } from '../../utils/money.js';
 
 function formatRunDate(value) {
@@ -33,6 +34,7 @@ export default function Dashboard() {
   const emptyPreview = params.get('state') === 'empty';
   const [modal, setModal] = useState(() => params.get('modal'));
   const [hidden, setHidden] = useState(false);
+  const [setupChecklistCompleted, setSetupChecklistCompleted] = useState(false);
   const {
     summary,
     cashFlow,
@@ -57,6 +59,33 @@ export default function Dashboard() {
       : loading
         ? 'Loading your account overview…'
         : 'Your account overview could not be loaded.';
+  const onboarding = user.onboarding && typeof user.onboarding === 'object'
+    ? user.onboarding
+    : {};
+  const onboardingSteps = Array.isArray(onboarding.steps) ? onboarding.steps : [];
+  const kycStep = onboardingSteps.find((step) =>
+    /kyc|verify|identity/i.test(`${step.key || ''} ${step.title || ''}`)
+  );
+  const kycCompleted =
+    setupProgress?.steps?.[1]?.completed === true ||
+    getKycStatusLabel(user) === 'Approved' ||
+    getKycStatusLabel(onboarding) === 'Approved' ||
+    user.kycVerified === true ||
+    user.isKycVerified === true ||
+    onboarding.kycVerified === true ||
+    onboarding.isKycVerified === true ||
+    kycStep?.completed === true ||
+    kycStep?.done === true;
+  const allOnboardingTasksComplete =
+    setupProgress?.isComplete === true ||
+    (
+      setupProgress?.steps?.[0]?.completed === true &&
+      kycCompleted &&
+      (
+        setupChecklistCompleted ||
+        setupProgress?.steps?.[2]?.completed === true
+      )
+    );
   const summaryData = summary
     ? {
         balance: formatNaira(summary.salaryAccountBalanceKobo),
@@ -93,8 +122,9 @@ export default function Dashboard() {
         beneficiariesTotal: placeholder,
       };
   const data = emptyPreview ? EMPTY : summaryData;
-  const showOnboardingBanner =
-    emptyPreview || Boolean(setupProgress && !setupProgress.isComplete);
+  const showOnboardingBanner = !allOnboardingTasksComplete && (
+    emptyPreview || Boolean(setupProgress && !setupProgress.isComplete)
+  );
   const salaryAccountDetails = salaryAccount?.primaryAccount || salaryAccount?.accounts?.[0];
   const summaryAccountDetails = summary?.accountDetails || {};
   const fullName =
@@ -180,6 +210,8 @@ export default function Dashboard() {
           <OnboardingModal
             progress={setupProgress}
             user={user}
+            setupChecklistCompleted={setupChecklistCompleted}
+            onSetupChecklistComplete={() => setSetupChecklistCompleted(true)}
             onClose={() => setModal(null)}
             onStartKyc={() => navigate('/kyc')}
             onRefreshDashboard={refresh}
