@@ -35,6 +35,23 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('paysplit_user');
   }, [saveToken]);
 
+  const updateOnboarding = useCallback((nextOnboarding) => {
+    if (!nextOnboarding) {
+      return;
+    }
+
+    setOnboarding(nextOnboarding);
+    setUser((currentUser) => {
+      if (!currentUser) {
+        return currentUser;
+      }
+
+      const nextUser = { ...currentUser, onboarding: nextOnboarding };
+      localStorage.setItem('paysplit_user', JSON.stringify(nextUser));
+      return nextUser;
+    });
+  }, []);
+
   const refreshUser = useCallback(async ({ blockRoute = false } = {}) => {
     const activeToken = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
     if (!activeToken) {
@@ -99,6 +116,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(token),
         saveToken,
         refreshUser,
+        updateOnboarding,
         logout,
       }}
     >

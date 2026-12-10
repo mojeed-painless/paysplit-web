@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { ONBOARDING_STEPS } from '../data.js';
+import SetupWizard from '../setup-checklist/components/SetupWizard.jsx';
 import { getKycStatusLabel } from '../../../utils/kycHelpers.js';
 import './Modals.css';
 
@@ -108,7 +109,13 @@ export function SignOutModal({ onClose, onConfirm }) {
   );
 }
 
-export function OnboardingModal({ onClose, onStartKyc, progress, user = {} }) {
+export function OnboardingModal({
+  onClose,
+  onStartKyc,
+  onRefreshDashboard,
+  progress,
+  user = {},
+}) {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const R = 50;
   const C = 2 * Math.PI * R;
@@ -257,21 +264,14 @@ export function OnboardingModal({ onClose, onStartKyc, progress, user = {} }) {
       {checklistOpen && (
         <Overlay
           onClose={handleChecklistClose}
-          label="Checklist coming soon"
-          className="modal--checklist-coming-soon"
+          label="Configure your Salary Partitions"
+          className="modal--setup-checklist"
           overlayClassName="overlay--checklist"
         >
-          <header className="modal__bar">
-            <h2 className="modal__bar-title">Checklist coming soon</h2>
-            <button
-              type="button"
-              className="modal__close"
-              onClick={handleChecklistClose}
-              aria-label="Close"
-            >
-              <X size={20} strokeWidth={1.75} />
-            </button>
-          </header>
+          <SetupWizard
+            onComplete={handleChecklistClose}
+            onRefreshDashboard={onRefreshDashboard}
+          />
         </Overlay>
       )}
     </>

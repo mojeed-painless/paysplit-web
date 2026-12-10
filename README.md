@@ -94,6 +94,7 @@ The app currently includes the landing page, API-connected authentication screen
 | `npm run dev` | Starts the Vite development server with HMR. |
 | `npm run build` | Builds the production app into `dist/`. |
 | `npm run preview` | Serves the production build locally. |
+| `npm test` | Runs the Node.js test suite. |
 
 There is currently no lint script configured in `package.json`.
 
