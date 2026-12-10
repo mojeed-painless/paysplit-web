@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { ONBOARDING_STEPS } from '../data.js';
+import { getKycStatusLabel } from '../../../utils/kycHelpers.js';
 import './Modals.css';
 
-function Overlay({ children, onClose, label, className = '' }) {
+function Overlay({ children, onClose, label, className = '', overlayClassName = '' }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
@@ -11,7 +12,10 @@ function Overlay({ children, onClose, label, className = '' }) {
   }, [onClose]);
 
   return (
-    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className={`overlay ${overlayClassName}`}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div className={`modal ${className}`} role="dialog" aria-modal="true" aria-label={label}>
         {children}
       </div>
@@ -21,7 +25,15 @@ function Overlay({ children, onClose, label, className = '' }) {
 
 export function ProfileModal({ onClose, onLogout, user = {} }) {
   const fullName = user.fullName || [user.firstName, user.lastName].filter(Boolean).join(' ') || user.name || '—';
-  const accountNumber = user.accountNumber || '—';
+  const firstFundingAccount = Array.isArray(user.fundingAccounts)
+    ? user.fundingAccounts[0]
+    : null;
+  const accountNumber =
+    user.accountNumber ||
+    (typeof firstFundingAccount === 'string'
+      ? firstFundingAccount
+      : firstFundingAccount?.accountNumber) ||
+    '—';
 
   return (
     <Overlay onClose={onClose} label="Profile" className="modal--profile">
@@ -96,10 +108,39 @@ export function SignOutModal({ onClose, onConfirm }) {
   );
 }
 
-export function OnboardingModal({ onClose, onStartKyc, progress }) {
+export function OnboardingModal({ onClose, onStartKyc, progress, user = {} }) {
+  const [checklistOpen, setChecklistOpen] = useState(false);
   const R = 50;
   const C = 2 * Math.PI * R;
-  const steps = progress?.steps?.length
+  const onboarding =
+    user.onboarding && typeof user.onboarding === 'object' ? user.onboarding : {};
+  const kycStep = Array.isArray(onboarding.steps)
+    ? onboarding.steps.find((step) => /kyc|verify|identity/i.test(`${step.key || ''} ${step.title || ''}`))
+    : null;
+  const verificationStatusValue =
+    user.kycStatus ??
+    onboarding.kycStatus ??
+    user.verificationStatus ??
+    onboarding.verificationStatus ??
+    user.providerStatus ??
+    onboarding.providerStatus ??
+    user.kyc?.status ??
+    onboarding.kyc?.status ??
+    user.verification?.status ??
+    onboarding.verification?.status ??
+    kycStep?.status ??
+    user.overallStatus ??
+    onboarding.overallStatus;
+  const verificationStatus = getKycStatusLabel({ kycStatus: verificationStatusValue });
+  const kycVerified =
+    verificationStatus === 'Approved' ||
+    user.kycVerified === true ||
+    user.isKycVerified === true ||
+    onboarding.kycVerified === true ||
+    onboarding.isKycVerified === true ||
+    kycStep?.completed === true ||
+    kycStep?.done === true;
+  const sourceSteps = progress?.steps?.length
     ? progress.steps
     : ONBOARDING_STEPS.map((step) => ({
         key: step.title,
@@ -107,81 +148,132 @@ export function OnboardingModal({ onClose, onStartKyc, progress }) {
         description: step.body,
         completed: step.done,
       }));
-  const rawPercentage = progress?.percentage ??
-    Math.round((steps.filter((step) => step.completed).length / steps.length) * 100);
+  const steps = sourceSteps.map((step) =>
+    kycVerified && /kyc|verify|identity/i.test(`${step.key} ${step.title}`)
+      ? { ...step, completed: true }
+      : step
+  );
+  const stepsPercentage = Math.round(
+    (steps.filter((step) => step.completed).length / steps.length) * 100
+  );
+  const rawPercentage = progress?.percentage == null
+    ? stepsPercentage
+    : kycVerified
+      ? Math.max(Number(progress.percentage) || 0, stepsPercentage)
+      : progress.percentage;
   const percentage = Math.min(100, Math.max(0, rawPercentage));
+  const handleChecklistClose = () => {
+    setChecklistOpen(false);
+    onClose();
+  };
 
   return (
-    <Overlay onClose={onClose} label="Complete Onboarding" className="modal--onboarding">
-      <header className="modal__bar">
-        <h2 className="modal__bar-title">Complete Onboarding</h2>
-        <button type="button" className="modal__close" onClick={onClose} aria-label="Close">
-          <X size={20} strokeWidth={1.75} />
-        </button>
-      </header>
+    <>
+      {!checklistOpen && (
+        <Overlay
+          onClose={onClose}
+          label="Complete Onboarding"
+          className="modal--onboarding"
+        >
+          <header className="modal__bar">
+            <h2 className="modal__bar-title">Complete Onboarding</h2>
+            <button type="button" className="modal__close" onClick={onClose} aria-label="Close">
+              <X size={20} strokeWidth={1.75} />
+            </button>
+          </header>
 
-      <div className="onb">
-        <section className="onb__intro">
-          <div>
-            <h3 className="onb__title">Complete your account setup</h3>
-            <p className="onb__text">
-              Verify your account to upgrade to a Tier 2. Unlock splitting and get a dedicated account number
-            </p>
-          </div>
-          <div
-            className="onb__ring"
-            role="img"
-            aria-label={`${percentage} percent complete`}
-          >
-            <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-              <circle cx="60" cy="60" r={R} fill="none" stroke="#e9f5fe" strokeWidth="22" />
-              <circle
-                cx="60"
-                cy="60"
-                r={R}
-                fill="none"
-                stroke="#35a8fa"
-                strokeWidth="22"
-                strokeDasharray={`${C * Math.min(100, Math.max(0, percentage)) / 100} ${C}`}
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
-            <span className="onb__pct">{percentage}%</span>
-          </div>
-        </section>
+          <div className="onb">
+            <section className="onb__intro">
+              <div>
+                <h3 className="onb__title">Complete your account setup</h3>
+                <p className="onb__text">
+                  Verify your account to upgrade to a Tier 2. Unlock splitting and get a dedicated account number
+                </p>
+              </div>
+              <div
+                className="onb__ring"
+                role="img"
+                aria-label={`${percentage} percent complete`}
+              >
+                <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                  <circle cx="60" cy="60" r={R} fill="none" stroke="#e9f5fe" strokeWidth="22" />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r={R}
+                    fill="none"
+                    stroke="#35a8fa"
+                    strokeWidth="22"
+                    strokeDasharray={`${C * Math.min(100, Math.max(0, percentage)) / 100} ${C}`}
+                    transform="rotate(-90 60 60)"
+                  />
+                </svg>
+                <span className="onb__pct">{percentage}%</span>
+              </div>
+            </section>
 
-        <ul className="onb__steps">
-          {steps.map((step) => {
-            const isKycStep = /kyc|verify|identity/i.test(`${step.key} ${step.title}`);
-            return (
-              <li key={step.key} className="onb__step">
-                <div>
-                  <p className="onb__step-title">{step.title}</p>
-                  <p className="onb__step-body">{step.description}</p>
-                </div>
-                {step.completed ? (
-                  <span className="onb__done">
-                    <span className="onb__done-icon"><Check size={10} strokeWidth={3.5} /></span>
-                    Done
-                  </span>
-                ) : (
-                  isKycStep ? (
-                    <button
-                      type="button"
-                      className="btn btn--primary btn--sm onb__start"
-                      onClick={onStartKyc}
-                    >
-                      Start
-                    </button>
-                  ) : (
-                    <span className="onb__pending">Coming soon</span>
-                  )
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </Overlay>
+            <ul className="onb__steps">
+              {steps.map((step) => {
+                const isKycStep = /kyc|verify|identity/i.test(`${step.key} ${step.title}`);
+                return (
+                  <li key={step.key} className="onb__step">
+                    <div>
+                      <p className="onb__step-title">{step.title}</p>
+                      <p className="onb__step-body">{step.description}</p>
+                    </div>
+                    {step.completed ? (
+                      <span className="onb__done">
+                        <span className="onb__done-icon"><Check size={10} strokeWidth={3.5} /></span>
+                        Done
+                      </span>
+                    ) : (
+                      isKycStep ? (
+                        <button
+                          type="button"
+                          className="btn btn--primary btn--sm onb__start"
+                          onClick={onStartKyc}
+                        >
+                          Start
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn--primary btn--sm onb__start"
+                          onClick={() => setChecklistOpen(true)}
+                        >
+                          Start
+                        </button>
+                      )
+                    )
+                  }
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Overlay>
+      )}
+
+      {checklistOpen && (
+        <Overlay
+          onClose={handleChecklistClose}
+          label="Checklist coming soon"
+          className="modal--checklist-coming-soon"
+          overlayClassName="overlay--checklist"
+        >
+          <header className="modal__bar">
+            <h2 className="modal__bar-title">Checklist coming soon</h2>
+            <button
+              type="button"
+              className="modal__close"
+              onClick={handleChecklistClose}
+              aria-label="Close"
+            >
+              <X size={20} strokeWidth={1.75} />
+            </button>
+          </header>
+        </Overlay>
+      )}
+    </>
   );
 }

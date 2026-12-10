@@ -21,60 +21,75 @@ function Segmented({ options, value, onSelect, label }) {
   );
 }
 
-export default function IdentityStep({ data, onChange, onSubmitBvn, onSubmitDoc, onPrevious, onSkip }) {
-  const isNigeria = data.region === 'ng';
+const METHOD_LABELS = {
+  bvn: 'Bank Verification Number (BVN)',
+  nin: 'National ID (NIN)',
+};
+
+const DOCUMENT_LABELS = {
+  passport: 'Passport',
+  drivers_license: 'Driver’s License',
+};
+
+function UploadInput({ label, file, onSelect, required = false }) {
+  const inputId = `kyc-${label.toLowerCase().replace(/\s+/g, '-')}`;
+
+  return (
+    <label className="kyc__upload" htmlFor={inputId}>
+      <CloudUpload size={16} strokeWidth={1.5} />
+      <span className="kyc__upload-title">{file?.name || `${label}${required ? ' *' : ' (optional)'}`}</span>
+      <span className="kyc__upload-sub">PNG, JPG (up to 2MB)</span>
+      <input
+        id={inputId}
+        type="file"
+        accept="image/png,image/jpeg"
+        className="kyc__upload-input"
+        required={required}
+        onChange={(event) => onSelect(event.target.files?.[0] || null)}
+      />
+    </label>
+  );
+}
+
+export default function IdentityStep({
+  data,
+  documentTypes = ['passport', 'drivers_license'],
+  onChange,
+  onSubmitNigeria,
+  onSubmitInternational,
+  onPrevious,
+  submitting = false,
+}) {
+  const isNigeria = data.countryCode === 'NG';
+  const idMethods = Object.keys(METHOD_LABELS);
+  const docs = documentTypes.filter((type) => DOCUMENT_LABELS[type]);
+  const canSubmit = isNigeria ? idMethods.includes(data.idMethod) : docs.includes(data.docType);
 
   return (
     <StepShell
       title="Select Verification Region"
       subtitle="Provide government identification credentials corresponding to your country."
       onPrevious={onPrevious}
-      onSkip={onSkip}
+      disabled={submitting}
       footer={
         <button
           type="button"
           className="kyc__btn"
-          onClick={isNigeria ? onSubmitBvn : onSubmitDoc}
+          onClick={isNigeria ? onSubmitNigeria : onSubmitInternational}
+          disabled={submitting || !canSubmit}
         >
-          {isNigeria ? (data.idMethod === 'bvn' ? 'Verify BVN' : 'Verify NIN') : 'Submit for verification'}
+          {submitting
+            ? 'Submitting…'
+            : isNigeria
+              ? `Verify ${data.idMethod?.toUpperCase()}`
+              : 'Submit for verification'}
         </button>
       }
     >
-      <div className="kyc__region" role="radiogroup" aria-label="Verification region">
-        <label
-          className={`kyc__region-card ${isNigeria ? 'kyc__region-card--active' : ''}`}
-        >
-          <span className="kyc__region-text">
-            <span className="kyc__region-title">Nigeria Identity</span>
-            <span className="kyc__region-sub">BVN + NIN</span>
-          </span>
-          <input
-            type="radio"
-            name="region"
-            value="ng"
-            checked={isNigeria}
-            onChange={(event) => onChange({ region: event.target.value })}
-          />
-        </label>
-        <label
-          className={`kyc__region-card ${!isNigeria ? 'kyc__region-card--active' : ''}`}
-        >
-          <span className="kyc__region-text">
-            <span className="kyc__region-title">International ID</span>
-            <span className="kyc__region-sub">Passport / Driver’s License</span>
-          </span>
-          <input
-            type="radio"
-            name="region"
-            value="intl"
-            checked={!isNigeria}
-            onChange={(event) => onChange({ region: event.target.value })}
-          />
-        </label>
-      </div>
-
       <div className="kyc__field">
-        <span className="kyc__label">Select Identity Verification Method *</span>
+        <span className="kyc__label">
+          {isNigeria ? 'Select Identity Verification Method *' : 'Select Identity Document *'}
+        </span>
 
         {isNigeria ? (
           <>
@@ -82,7 +97,7 @@ export default function IdentityStep({ data, onChange, onSubmitBvn, onSubmitDoc,
               label="Identity method"
               value={data.idMethod}
               onSelect={(idMethod) => onChange({ idMethod })}
-              options={[['bvn', 'Bank Verification Number (BVN)'], ['nin', 'National ID (NIN)']]}
+              options={idMethods.map((method) => [method, METHOD_LABELS[method]])}
             />
             <div className="kyc__control">
               <input
@@ -91,6 +106,7 @@ export default function IdentityStep({ data, onChange, onSubmitBvn, onSubmitDoc,
                 placeholder="e.g,. 22234918239"
                 aria-label={data.idMethod === 'bvn' ? 'BVN' : 'NIN'}
                 value={data.idNumber}
+                required
                 onChange={(e) => onChange({ idNumber: e.target.value.replace(/\D/g, '').slice(0, 11) })}
               />
             </div>
@@ -102,18 +118,37 @@ export default function IdentityStep({ data, onChange, onSubmitBvn, onSubmitDoc,
           </>
         ) : (
           <>
+            <div className="kyc__field">
+              <span className="kyc__label">BVN and National ID (NIN)</span>
+              <div className="kyc__segmented" aria-label="BVN and NIN identity options">
+                {idMethods.map((method) => (
+                  <span key={method} className="kyc__segmented-item">
+                    {METHOD_LABELS[method]}
+                  </span>
+                ))}
+              </div>
+              <p className="kyc__hint">
+                These Nigerian identity options are shown for reference. International verification
+                uses the document you upload below.
+              </p>
+            </div>
             <Segmented
               label="Document type"
               value={data.docType}
               onSelect={(docType) => onChange({ docType })}
-              options={[['passport', 'Passport'], ['license', 'Driver’s License']]}
+              options={docs.map((type) => [type, DOCUMENT_LABELS[type]])}
             />
-            <label className="kyc__upload">
-              <CloudUpload size={16} strokeWidth={1.5} />
-              <span className="kyc__upload-title">Click to upload or drag and drop</span>
-              <span className="kyc__upload-sub">PNG, JPG (up to 2MB)</span>
-              <input type="file" accept="image/png,image/jpeg" className="kyc__upload-input" />
-            </label>
+            <UploadInput
+              label="Front of document"
+              file={data.frontFile}
+              required
+              onSelect={(frontFile) => onChange({ frontFile })}
+            />
+            <UploadInput
+              label="Back of document"
+              file={data.backFile}
+              onSelect={(backFile) => onChange({ backFile })}
+            />
           </>
         )}
       </div>

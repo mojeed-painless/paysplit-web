@@ -6,6 +6,14 @@
   color: var(--color-text-body);
 }
 
+.kyc-approved__error {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: var(--fs-13);
+  line-height: 20px;
+  color: #b42318;
+}
+
 .modal__dialog--small .kyc-approved__actions {
   grid-template-columns: 1fr;
 }

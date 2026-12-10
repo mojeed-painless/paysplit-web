@@ -3,7 +3,7 @@ import { CheckIcon } from '../../../../components/ui/Icons.jsx';
 import '../../../auth/Welcome.css';
 import './ApprovedModal.css';
 
-export default function ApprovedModal({ onContinue }) {
+export default function ApprovedModal({ onContinue, isLoading = false, error = '' }) {
   return (
     <Modal
       titleId="kyc-approved-title"
@@ -22,15 +22,22 @@ export default function ApprovedModal({ onContinue }) {
       }
       footer={
         <div className="welcome__actions kyc-approved__actions">
-          <button type="button" className="modal__button" onClick={onContinue}>
-            Continue to Setup Checklist
+          <button
+            type="button"
+            className="modal__button"
+            onClick={onContinue}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Refreshing account status…' : 'Continue to Setup Checklist'}
           </button>
         </div>
       }
     >
+      {error && <p className="kyc-approved__error" role="alert">{error}</p>}
       <p className="kyc-approved__text">
-        Your BVN and liveness check have been authenticated by the provider.
+        Your identity and liveness checks have been approved by the verification provider.
       </p>
+      {isLoading && <p className="kyc-approved__text" role="status">Syncing your account status…</p>}
     </Modal>
   );
 }

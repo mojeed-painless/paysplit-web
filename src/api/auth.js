@@ -69,6 +69,10 @@ export const authApi = {
     });
   },
 
+  getMe() {
+    return apiClient.get('/auth/me');
+  },
+
   me() {
     return apiClient.get('/auth/me');
   },
