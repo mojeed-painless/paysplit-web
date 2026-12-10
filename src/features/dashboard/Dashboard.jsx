@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import Activity from './components/Activity.jsx';
 import CashFlow from './components/CashFlow.jsx';
@@ -26,7 +26,7 @@ function formatRunDate(value) {
 }
 
 export default function Dashboard() {
-  const { user, openProfile } = useOutletContext();
+  const { user, openProfile, setSalaryAccount } = useOutletContext();
   const location = useLocation();
   const navigate = useNavigate();
   const params = new URLSearchParams(location.search);
@@ -37,10 +37,16 @@ export default function Dashboard() {
     summary,
     cashFlow,
     setupProgress,
+    salaryAccount,
     loading,
     error,
     refresh,
   } = useDashboardData();
+  useEffect(() => {
+    if (salaryAccount) {
+      setSalaryAccount(salaryAccount);
+    }
+  }, [salaryAccount, setSalaryAccount]);
   const placeholder = loading ? 'Loading…' : 'Unavailable';
   const notification = setupProgress
     ? setupProgress.isComplete
@@ -89,14 +95,30 @@ export default function Dashboard() {
   const data = emptyPreview ? EMPTY : summaryData;
   const showOnboardingBanner =
     emptyPreview || Boolean(setupProgress && !setupProgress.isComplete);
-  const accountUser = summary
-    ? {
-        ...user,
-        fullName: summary.accountDetails.accountName || user.fullName,
-        accountNumber: summary.accountDetails.accountNumber || user.accountNumber,
-        bankName: summary.accountDetails.bankName || user.bankName,
-      }
-    : user;
+  const salaryAccountDetails = salaryAccount?.primaryAccount || salaryAccount?.accounts?.[0];
+  const summaryAccountDetails = summary?.accountDetails || {};
+  const fullName =
+    user.fullName ||
+    [user.firstName, user.lastName].filter(Boolean).join(' ') ||
+    user.name ||
+    '—';
+  const accountUser = {
+    ...user,
+    fullName:
+      fullName,
+    accountNumber:
+      salaryAccountDetails?.accountNumber ||
+      summaryAccountDetails.accountNumber ||
+      user.accountNumber,
+    bankName:
+      salaryAccountDetails?.bankName ||
+      summaryAccountDetails.bankName ||
+      user.bankName,
+    salaryAccountStatus: salaryAccount?.status || user.salaryAccountStatus,
+    fundingAccounts: salaryAccount?.accounts?.length
+      ? salaryAccount.accounts
+      : user.fundingAccounts,
+  };
   const firstName = user.firstName || user.name || 'there';
 
   return (
@@ -122,7 +144,7 @@ export default function Dashboard() {
             data={data}
             hidden={hidden}
             onToggle={() => setHidden((value) => !value)}
-            onViewAccount={() => openProfile(summary?.accountDetails)}
+            onViewAccount={() => openProfile(accountUser)}
             user={accountUser}
           />
 
@@ -157,6 +179,7 @@ export default function Dashboard() {
         {modal === 'onboarding' && (
           <OnboardingModal
             progress={setupProgress}
+            user={user}
             onClose={() => setModal(null)}
             onStartKyc={() => navigate('/kyc')}
           />

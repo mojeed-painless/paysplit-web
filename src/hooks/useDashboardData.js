@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { dashboardApi } from '../api/dashboard';
+import { salaryAccountApi } from '../api/salaryAccount';
 import { setupApi } from '../api/setup';
 import { getFriendlyErrorMessage } from '../utils/errorMessages';
 import {
   normalizeCashFlow,
   normalizeDashboardSummary,
+  normalizeSalaryAccount,
   normalizeSetupProgress,
 } from '../utils/dashboardHelpers';
 
@@ -12,6 +14,7 @@ export function useDashboardData({ from = '', to = '' } = {}) {
   const [summary, setSummary] = useState(null);
   const [cashFlow, setCashFlow] = useState(null);
   const [setupProgress, setSetupProgress] = useState(null);
+  const [salaryAccount, setSalaryAccount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -19,10 +22,11 @@ export function useDashboardData({ from = '', to = '' } = {}) {
     setLoading(true);
     setError('');
 
-    const [summaryRes, cashFlowRes, progressRes] = await Promise.allSettled([
+    const [summaryRes, cashFlowRes, progressRes, salaryAccountRes] = await Promise.allSettled([
       dashboardApi.getSummary().then(normalizeDashboardSummary),
       dashboardApi.getCashFlow({ from, to }).then(normalizeCashFlow),
       setupApi.getProgress().then(normalizeSetupProgress),
+      salaryAccountApi.getSalaryAccount().then(normalizeSalaryAccount),
     ]);
 
     if (summaryRes.status === 'fulfilled') {
@@ -34,8 +38,12 @@ export function useDashboardData({ from = '', to = '' } = {}) {
     if (progressRes.status === 'fulfilled') {
       setSetupProgress(progressRes.value);
     }
+    if (salaryAccountRes.status === 'fulfilled') {
+      setSalaryAccount(salaryAccountRes.value);
+    }
 
-    const failed = [summaryRes, cashFlowRes, progressRes].find((r) => r.status === 'rejected');
+    const failed = [summaryRes, cashFlowRes, progressRes, salaryAccountRes]
+      .find((r) => r.status === 'rejected');
     if (failed) {
       setError(
         getFriendlyErrorMessage(failed.reason, 'Unable to load dashboard data. Please retry.')
@@ -53,6 +61,7 @@ export function useDashboardData({ from = '', to = '' } = {}) {
     summary,
     cashFlow,
     setupProgress,
+    salaryAccount,
     loading,
     error,
     refresh: loadDashboard,

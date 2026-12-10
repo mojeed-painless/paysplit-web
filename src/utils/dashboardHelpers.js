@@ -114,3 +114,57 @@ export function normalizeSetupProgress(raw) {
     steps: [signupStep, kycStep, checklistStep],
   };
 }
+
+export function normalizeSalaryAccount(raw) {
+  const d = unwrap(raw);
+  const account = d.salaryAccount || d.virtualAccount || d.account || d;
+  const rawAccounts =
+    d.fundingAccounts ||
+    d.fundingAccountNumbers ||
+    d.accountNumbers ||
+    d.accounts ||
+    account.fundingAccounts ||
+    account.accounts ||
+    [];
+  const accounts = (Array.isArray(rawAccounts) ? rawAccounts : [])
+    .map((item) => {
+      const value = typeof item === 'string' ? { accountNumber: item } : item || {};
+      return {
+        accountNumber: String(value.accountNumber ?? value.accountNo ?? value.number ?? ''),
+        accountName: String(value.accountName ?? value.name ?? account.accountName ?? d.accountName ?? ''),
+        bankName: String(value.bankName ?? value.bank ?? account.bankName ?? d.bankName ?? ''),
+        status: String(value.status ?? value.accountStatus ?? '').toLowerCase(),
+        isPrimary: Boolean(value.isPrimary ?? value.is_primary ?? value.primary ?? value.isDefault ?? value.is_default),
+      };
+    })
+    .filter((item) => item.accountNumber);
+
+  if (
+    accounts.length === 0 &&
+    (account.accountNumber || account.accountNo || d.accountNumber || d.fundingAccountNumber)
+  ) {
+    accounts.push({
+      accountNumber: String(
+        account.accountNumber || account.accountNo || d.accountNumber || d.fundingAccountNumber
+      ),
+      accountName: String(account.accountName || d.accountName || ''),
+      bankName: String(account.bankName || d.bankName || ''),
+      status: String(account.status || account.accountStatus || '').toLowerCase(),
+      isPrimary: Boolean(account.isPrimary ?? account.is_primary ?? account.primary ?? account.isDefault ?? account.is_default),
+    });
+  }
+
+  const primaryAccount =
+    accounts.find((item) => item.isPrimary) ||
+    accounts.find((item) => item.status === 'active') ||
+    accounts[0] ||
+    null;
+
+  return {
+    status: String(
+      account.status || account.accountStatus || d.status || d.accountStatus || d.salaryAccountStatus || 'not_issued'
+    ).toLowerCase(),
+    accounts,
+    primaryAccount,
+  };
+}

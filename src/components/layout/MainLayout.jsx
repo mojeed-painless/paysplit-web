@@ -8,11 +8,16 @@ import '../../features/dashboard/dashboard-base.css';
 import '../../features/dashboard/Dashboard.css';
 
 export default function MainLayout() {
-  const { user: authUser, logout } = useAuth();
+  const { user: authUser, onboarding, logout } = useAuth();
   const navigate = useNavigate();
   const [modal, setModal] = useState(null);
   const [profileAccountDetails, setProfileAccountDetails] = useState(null);
-  const user = authUser?.user || authUser?.data?.user || authUser || {};
+  const [salaryAccount, setSalaryAccount] = useState(null);
+  const authProfile = authUser?.user || authUser?.data?.user || authUser || {};
+  const user = {
+    ...authProfile,
+    onboarding: onboarding ?? authProfile.onboarding,
+  };
   const openProfile = (accountDetails) => {
     setProfileAccountDetails(accountDetails || null);
     setModal('profile');
@@ -21,14 +26,35 @@ export default function MainLayout() {
     setProfileAccountDetails(null);
     setModal(null);
   };
-  const profileUser = profileAccountDetails
-    ? {
-        ...user,
-        fullName: profileAccountDetails.accountName || user.fullName,
-        accountNumber: profileAccountDetails.accountNumber || user.accountNumber,
-        bankName: profileAccountDetails.bankName || user.bankName,
-      }
-    : user;
+  const account = salaryAccount?.primaryAccount || salaryAccount?.accounts?.[0];
+  const detailAccounts = profileAccountDetails?.fundingAccounts;
+  const profileUser = {
+    ...user,
+    fullName:
+      profileAccountDetails?.fullName ||
+      user.fullName ||
+      [user.firstName, user.lastName].filter(Boolean).join(' ') ||
+      user.name ||
+      profileAccountDetails?.accountName ||
+      account?.accountName,
+    accountNumber:
+      profileAccountDetails?.accountNumber ||
+      account?.accountNumber ||
+      user.accountNumber,
+    bankName:
+      profileAccountDetails?.bankName ||
+      account?.bankName ||
+      user.bankName,
+    salaryAccountStatus:
+      profileAccountDetails?.salaryAccountStatus ||
+      salaryAccount?.status ||
+      user.salaryAccountStatus,
+    fundingAccounts: detailAccounts?.length
+      ? detailAccounts
+      : salaryAccount?.accounts?.length
+        ? salaryAccount.accounts
+        : user.fundingAccounts,
+  };
 
   const handleSignOut = async () => {
     await logout();
@@ -39,7 +65,7 @@ export default function MainLayout() {
     <div className={`page dashboard-app app-shell${modal ? ' page--blurred' : ''}`}>
       <AppNavbar user={user} onProfileClick={() => openProfile()} />
       <div className="app-shell__outlet">
-        <Outlet context={{ user, openProfile }} />
+        <Outlet context={{ user, openProfile, setSalaryAccount }} />
       </div>
 
       {modal === 'profile' && (

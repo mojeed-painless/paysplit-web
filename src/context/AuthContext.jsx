@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { authApi } from '../api/auth';
 
 const AuthContext = createContext(null);
@@ -10,7 +10,9 @@ export function AuthProvider({ children }) {
     () => sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || ''
   );
   const [user, setUser] = useState(null);
+  const [onboarding, setOnboarding] = useState(null);
   const [loadingUser, setLoadingUser] = useState(Boolean(token));
+  const userRequestRef = useRef(null);
 
   const saveToken = useCallback((nextToken, { remember = true } = {}) => {
     setToken(nextToken || '');
@@ -29,31 +31,52 @@ export function AuthProvider({ children }) {
   const clearSession = useCallback(() => {
     saveToken('');
     setUser(null);
+    setOnboarding(null);
+    localStorage.removeItem('paysplit_user');
   }, [saveToken]);
 
-  const refreshUser = useCallback(async () => {
+  const refreshUser = useCallback(async ({ blockRoute = false } = {}) => {
     const activeToken = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
     if (!activeToken) {
       setUser(null);
+      setOnboarding(null);
+      localStorage.removeItem('paysplit_user');
       setLoadingUser(false);
       return null;
     }
 
-    setLoadingUser(true);
+    if (blockRoute) {
+      setLoadingUser(true);
+    }
+
+    const request = userRequestRef.current || authApi.getMe();
+    userRequestRef.current = request;
     try {
-      const profile = await authApi.me();
-      setUser(profile);
-      return profile;
+      const response = await request;
+      const payload = response?.data ?? response;
+      const nextUser = payload?.user ?? payload?.data?.user ?? payload;
+      const nextOnboarding =
+        payload?.onboarding ?? payload?.data?.onboarding ?? nextUser?.onboarding ?? null;
+
+      setUser(nextUser);
+      setOnboarding(nextOnboarding);
+      localStorage.setItem('paysplit_user', JSON.stringify(nextUser));
+      return payload;
     } catch {
       clearSession();
       return null;
     } finally {
-      setLoadingUser(false);
+      if (userRequestRef.current === request) {
+        userRequestRef.current = null;
+      }
+      if (blockRoute) {
+        setLoadingUser(false);
+      }
     }
   }, [clearSession]);
 
   useEffect(() => {
-    refreshUser();
+    refreshUser({ blockRoute: true });
   }, [refreshUser]);
 
   const logout = useCallback(async () => {
@@ -71,6 +94,7 @@ export function AuthProvider({ children }) {
       value={{
         token,
         user,
+        onboarding,
         loadingUser,
         isAuthenticated: Boolean(token),
         saveToken,
