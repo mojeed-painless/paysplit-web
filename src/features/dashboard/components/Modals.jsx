@@ -5,7 +5,14 @@ import SetupWizard from '../setup-checklist/components/SetupWizard.jsx';
 import { getKycStatusLabel } from '../../../utils/kycHelpers.js';
 import './Modals.css';
 
-function Overlay({ children, onClose, label, className = '', overlayClassName = '' }) {
+function Overlay({
+  children,
+  onClose,
+  label,
+  className = '',
+  overlayClassName = '',
+  closeOnBackdrop = true,
+}) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
@@ -15,7 +22,27 @@ function Overlay({ children, onClose, label, className = '', overlayClassName = 
   return (
     <div
       className={`overlay ${overlayClassName}`}
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      onMouseDownCapture={(event) => {
+        if (!closeOnBackdrop && event.target === event.currentTarget) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }}
+      onMouseDown={(event) => {
+        if (event.target !== event.currentTarget) {
+          return;
+        }
+        if (closeOnBackdrop) {
+          onClose();
+        } else {
+          event.stopPropagation();
+        }
+      }}
+      onClickCapture={(event) => {
+        if (!closeOnBackdrop && event.target === event.currentTarget) {
+          event.stopPropagation();
+        }
+      }}
     >
       <div className={`modal ${className}`} role="dialog" aria-modal="true" aria-label={label}>
         {children}
@@ -267,6 +294,7 @@ export function OnboardingModal({
           label="Configure your Salary Partitions"
           className="modal--setup-checklist"
           overlayClassName="overlay--checklist"
+          closeOnBackdrop={false}
         >
           <SetupWizard
             onComplete={handleChecklistClose}
