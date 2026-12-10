@@ -182,6 +182,7 @@ export default function Dashboard() {
             user={user}
             onClose={() => setModal(null)}
             onStartKyc={() => navigate('/kyc')}
+            onRefreshDashboard={refresh}
           />
         )}
       </div>

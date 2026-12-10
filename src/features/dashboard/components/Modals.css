@@ -30,10 +30,11 @@
 
 }
 
+.dashboard-app .modal--profile,
+.dashboard-app .modal--signout,
 .dashboard-app .modal--onboarding {
-  /* width: 420px;
-  margin-top: 40px;
-  background: var(--color-surface-alt); */
+  right: 2rem;
+  left: auto;
 }
 
 .dashboard-app .overlay--checklist {
@@ -43,14 +44,23 @@
   justify-content: center;
   padding: var(--space-16);
 }
-.dashboard-app .modal--checklist-coming-soon {
+.dashboard-app .modal--setup-checklist {
   position: relative;
-  width: 420px;
-  max-width: 100%;
+  inset: auto;
+  display: block;
+  width: min(718px, calc(100vw - 32px));
+  max-width: 718px;
+  max-height: calc(100vh - 32px);
   height: fit-content;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dashboard-app .modal--setup-checklist::-webkit-scrollbar {
+  display: none;
 }
 
 .dashboard-app .modal__head {
@@ -304,5 +314,15 @@
     width: 100%;
     max-width: 420px;
     margin-top: 0;
+  }
+
+  .dashboard-app .modal--profile,
+  .dashboard-app .modal--signout,
+  .dashboard-app .modal--onboarding {
+    top: var(--space-16);
+    right: var(--space-16);
+    left: auto;
+    width: min(420px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
   }
 }
