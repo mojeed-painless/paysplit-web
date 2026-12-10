@@ -21,22 +21,13 @@ function Segmented({ options, value, onSelect, label }) {
   );
 }
 
-export default function IdentityStep({
-  data,
-  submitting,
-  onChange,
-  onSubmitBvn,
-  onSubmitDoc,
-  onPrevious,
-  onSkip,
-}) {
+export default function IdentityStep({ data, onChange, onSubmitBvn, onSubmitDoc, onPrevious, onSkip }) {
   const isNigeria = data.region === 'ng';
 
   return (
     <StepShell
       title="Select Verification Region"
       subtitle="Provide government identification credentials corresponding to your country."
-      disabled={submitting}
       onPrevious={onPrevious}
       onSkip={onSkip}
       footer={
@@ -44,13 +35,8 @@ export default function IdentityStep({
           type="button"
           className="kyc__btn"
           onClick={isNigeria ? onSubmitBvn : onSubmitDoc}
-          disabled={submitting}
         >
-          {submitting
-            ? 'Submitting…'
-            : isNigeria
-              ? (data.idMethod === 'bvn' ? 'Verify BVN' : 'Verify NIN')
-              : 'Submit for verification'}
+          {isNigeria ? (data.idMethod === 'bvn' ? 'Verify BVN' : 'Verify NIN') : 'Submit for verification'}
         </button>
       }
     >
@@ -125,15 +111,8 @@ export default function IdentityStep({
             <label className="kyc__upload">
               <CloudUpload size={16} strokeWidth={1.5} />
               <span className="kyc__upload-title">Click to upload or drag and drop</span>
-              <span className="kyc__upload-sub">
-                {data.frontFile?.name || 'PNG, JPG (up to 2MB)'}
-              </span>
-              <input
-                type="file"
-                accept="image/png,image/jpeg"
-                className="kyc__upload-input"
-                onChange={(event) => onChange({ frontFile: event.target.files?.[0] || null })}
-              />
+              <span className="kyc__upload-sub">PNG, JPG (up to 2MB)</span>
+              <input type="file" accept="image/png,image/jpeg" className="kyc__upload-input" />
             </label>
           </>
         )}

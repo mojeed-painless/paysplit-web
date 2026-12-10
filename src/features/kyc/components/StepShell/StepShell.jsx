@@ -1,22 +1,14 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './StepShell.css';
 
-export default function StepShell({
-  title,
-  subtitle,
-  onPrevious,
-  onSkip,
-  footer,
-  disabled = false,
-  children,
-}) {
+export default function StepShell({ title, subtitle, onPrevious, onSkip, footer, children }) {
   return (
     <section className="kyc__step">
       <div className="kyc__step-bar">
-        <button type="button" className="kyc__step-nav" onClick={onPrevious} disabled={disabled}>
+        <button type="button" className="kyc__step-nav" onClick={onPrevious}>
           <ChevronLeft size={12} /> Previous
         </button>
-        <button type="button" className="kyc__step-nav" onClick={onSkip} disabled={disabled}>
+        <button type="button" className="kyc__step-nav" onClick={onSkip}>
           Skip step <ChevronRight size={12} />
         </button>
       </div>

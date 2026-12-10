@@ -28,30 +28,6 @@
   color: var(--kyc-color-primary);
   text-decoration: none;
 }
-.kyc__feedback {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--kyc-space-3);
-  margin-bottom: var(--kyc-space-4);
-  padding: var(--kyc-space-3) var(--kyc-space-4);
-  border: 1px solid var(--kyc-color-border);
-  border-radius: var(--kyc-radius-sm);
-  background: var(--kyc-color-surface);
-  font-size: var(--kyc-fs-xs);
-}
-.kyc__feedback--error {
-  border-color: #efb4b4;
-  color: #a32121;
-}
-.kyc__feedback button {
-  flex: none;
-  border: 0;
-  background: transparent;
-  color: var(--kyc-color-primary);
-  font-size: inherit;
-  font-weight: 600;
-}
 .kyc__layout {
   display: grid;
   grid-template-columns: 280px 1fr;
