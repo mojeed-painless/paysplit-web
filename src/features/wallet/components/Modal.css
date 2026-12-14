@@ -1,6 +1,6 @@
 .wallet-destinations .modal__backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: var(--sp-4); background: var(--color-overlay); backdrop-filter: blur(6px); }
 .wallet-destinations .modal { width: 100%; max-width: 678px; max-height: calc(100vh - 32px); overflow: auto; background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-modal); }
-.wallet-destinations .modal__header { position: relative; display: flex; justify-content: center; align-items: center; height: 124px; padding: 0 var(--sp-6); margin-bottom: -62px; background: linear-gradient(180deg, #e6e6e6 0%, #f4f4f4 40%, rgba(255,255,255,0) 100%); }
+.wallet-destinations .modal__header { position: relative; display: flex; justify-content: center; align-items: center; min-height: 124px; padding: 0 var(--sp-6); background: linear-gradient(180deg, #e6e6e6 0%, #f4f4f4 40%, rgba(255,255,255,0) 100%); }
 .wallet-destinations .modal__title { font-size: var(--fs-xl); font-weight: 600; text-align: center; }
 .wallet-destinations .modal__close { position: absolute; right: var(--sp-6); top: 58px; color: #475467; display: grid; place-items: center; }
 .wallet-destinations .modal__body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-5); padding: 0 var(--sp-6) var(--sp-6); }
@@ -25,7 +25,7 @@
 @media (max-width: 768px) {
   .wallet-destinations .modal__body { grid-template-columns: 1fr; padding: 0 var(--sp-4) var(--sp-4); }
   .wallet-destinations .modal__footer { padding: var(--sp-4); }
-  .wallet-destinations .modal__header { height: 104px; margin-bottom: -48px; }
+  .wallet-destinations .modal__header { min-height: 104px; }
   .wallet-destinations .modal__close { top: 40px; right: var(--sp-4); }
   .wallet-destinations .modal__title { font-size: var(--fs-lg); }
   .wallet-destinations .field__input, .wallet-destinations .field__select { height: 52px; }
