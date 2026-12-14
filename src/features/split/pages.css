@@ -1,0 +1,24 @@
+.wallet-destinations.split-rules .panel { background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 0 var(--sp-2) var(--sp-2); }
+.wallet-destinations.split-rules .panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; min-height: 58px; padding: var(--sp-2) var(--sp-4); }
+.wallet-destinations.split-rules .panel__title { font-size: var(--fs-lg); font-weight: 400; }
+.wallet-destinations.split-rules .panel__tools { display: flex; align-items: center; gap: var(--sp-2); }
+.wallet-destinations.split-rules .panel__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-3) var(--sp-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wallet-destinations.split-rules .panel__foot--solo { padding-top: var(--sp-4); }
+.wallet-destinations.split-rules .btn--xl { height: 60px; min-width: 205px; padding: 0 var(--sp-4); border-radius: var(--radius-md); font-size: 15px; }
+.wallet-destinations.split-rules .btn--auto { min-width: 0; }
+.wallet-destinations.split-rules .cell-strong { font-weight: 500; }
+.wallet-destinations.split-rules .split-rules__feedback { display: grid; min-height: 120px; place-items: center; padding: var(--sp-4); color: var(--color-text-subtle); text-align: center; }
+.wallet-destinations.split-rules .split-rules__error { margin: 0 0 var(--sp-3); color: var(--color-danger); }
+.wallet-destinations.split-rules .modal__header--subtitle { flex-direction: column; justify-content: flex-start; gap: 6px; height: 120px; min-height: 120px; padding-top: 48px; margin-bottom: 0; }
+.split-rules .modal__subtitle { font-size: var(--fs-sm); line-height: 18px; color: var(--color-text-muted); text-align: center; }
+.wallet-destinations.split-rules .modal__header--subtitle + .modal__body { padding-top: 25px; }
+.wallet-destinations.split-rules .modal__footer--single { grid-template-columns: 1fr; }
+
+@media (max-width: 768px) {
+  .wallet-destinations.split-rules .panel { border-radius: var(--radius-lg); }
+  .wallet-destinations.split-rules .panel__head { padding-inline: var(--sp-3); }
+  .wallet-destinations.split-rules .panel__tools { width: 100%; justify-content: space-between; }
+  .wallet-destinations.split-rules .btn--xl { height: 48px; min-width: 0; }
+  .wallet-destinations.split-rules .modal__header--subtitle { height: 108px; min-height: 108px; padding-top: 36px; }
+  .wallet-destinations.split-rules .modal__header--subtitle + .modal__body { padding-top: 16px; }
+}

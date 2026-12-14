@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Transactions', to: '/transactions' },
   { label: 'Destination', to: '/destination' },
-  { label: 'Split Rules' },
+  { label: 'Split Rules', to: '/split-rules' },
 ];
 
 export default function AppNavbar({ onProfileClick, user = {} }) {

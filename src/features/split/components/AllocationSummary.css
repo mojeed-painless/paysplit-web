@@ -1,0 +1,23 @@
+.split-rules .allocation { padding: 30px; margin-bottom: var(--sp-4); border-radius: var(--radius-lg); background: linear-gradient(180deg, #e9f5ff 0%, rgba(255,255,255,0) 100%); }
+.split-rules .allocation__top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--sp-4); }
+.split-rules .allocation__label { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.split-rules .allocation__baseline-value { margin-top: 2px; font-size: 30px; font-weight: 500; line-height: 40px; letter-spacing: -0.5px; }
+.split-rules .allocation__totals { display: flex; gap: 28px; margin: 0; padding-bottom: 4px; }
+.split-rules .allocation__total-value { margin: 0; font-size: var(--fs-xl); font-weight: 500; line-height: 28px; }
+.split-rules .allocation__total-value--positive { color: var(--color-green-solid); }
+.split-rules .allocation__error { margin-bottom: var(--sp-3); color: var(--color-danger); }
+.split-rules .allocation__progress-row { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: 36px; margin-bottom: 11px; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.split-rules .allocation__progress-label strong { color: var(--color-text); font-weight: 600; }
+.split-rules .allocation__bar { display: flex; height: 26px; overflow: hidden; border-radius: 13px; background: #f0f1f3; }
+.split-rules .allocation__segment { display: block; height: 100%; }
+.split-rules .allocation__segment--hatch { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px) !important; background-blend-mode: multiply; }
+.split-rules .allocation__legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) 18px; margin-top: 12px; font-size: var(--fs-sm); }
+.split-rules .allocation__legend-item { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.split-rules .allocation__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+@media (max-width: 768px) {
+  .split-rules .allocation { padding: var(--sp-4); }
+  .split-rules .allocation__baseline-value { font-size: 26px; }
+  .split-rules .allocation__totals { gap: var(--sp-5); }
+  .split-rules .allocation__progress-row { flex-direction: column; margin-top: var(--sp-5); }
+}

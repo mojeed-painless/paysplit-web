@@ -16,6 +16,10 @@ const ERROR_CODE_MESSAGES = {
     'This beneficiary has already been added.',
   DESTINATION_HAS_RULE:
     'This destination still has an active split rule attached. Remove or update the rule first.',
+  DESTINATION_NOT_FOUND:
+    'The selected destination could not be found. Choose another destination and try again.',
+  INVALID_RULE_VALUE:
+    'Enter a valid split rule amount or percentage and try again.',
   ALLOCATION_EXCEEDS_SALARY:
     'Total split allocations exceed your available salary amount.',
   WALLET_NOT_EMPTY:
