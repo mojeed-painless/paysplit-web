@@ -72,3 +72,17 @@ test('displays the masked account number returned by the beneficiary list API', 
   assert.equal(beneficiary.account, '*****5968');
   assert.equal(beneficiary.accountNumber, '');
 });
+
+test('displays the next split date from the beneficiary or linked rule', () => {
+  const beneficiaryDate = normalizeBeneficiary({
+    id: 'beneficiary-1',
+    nextSplitDate: '2026-12-25',
+  });
+  const linkedRuleDate = normalizeBeneficiary({
+    id: 'beneficiary-2',
+    linkedRule: { nextRunDate: '2026-12-11' },
+  });
+
+  assert.equal(beneficiaryDate.nextSplit, 'Dec 25th');
+  assert.equal(linkedRuleDate.nextSplit, 'Dec 11th');
+});

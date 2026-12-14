@@ -202,4 +202,19 @@
     flex: 1;
     width: auto;
   }
+
+  .dashboard-app .activity__table-wrap {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard-app .activity__table {
+    min-width: 640px;
+  }
+
+  .dashboard-app .activity__foot {
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
 }

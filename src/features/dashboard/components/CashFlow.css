@@ -232,4 +232,22 @@
     white-space: nowrap;
   }
 
+  .dashboard-app .cashflow__chart {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard-app .cashflow__y {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    flex: none;
+    background: var(--color-surface);
+  }
+
+  .dashboard-app .cashflow__plot {
+    flex: 0 0 calc(100% - 48px);
+    min-width: max(calc(100% - 48px), var(--cashflow-min-width, 0px));
+  }
 }

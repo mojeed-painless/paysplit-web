@@ -14,23 +14,27 @@
 
 .modal__dialog {
   position: relative;
-  width: 540px;
+  width: min(540px, 100%);
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   margin: auto;
   transform: translateY(var(--modal-shift, 0px));
   border-radius: var(--radius-24);
   background: var(--color-white);
   color: var(--color-text-strong);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   outline: 0;
 }
 
 .modal__dialog--wide {
-  width: 802px;
+  width: min(802px, 100%);
   height: fit-content;
 }
 
 .modal__dialog--small {
-  width: 415px;
+  width: min(415px, 100%);
   height: fit-content;
 }
 

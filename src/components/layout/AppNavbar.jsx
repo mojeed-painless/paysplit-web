@@ -56,20 +56,22 @@ export default function AppNavbar({ onProfileClick, user = {} }) {
       </nav>
 
       <div className="navbar__actions">
-        <button type="button" className="navbar__icon-btn" aria-label="Search">
-          <Search size={18} strokeWidth={1.75} />
-        </button>
-        <button type="button" className="navbar__icon-btn" aria-label="Notifications">
-          <Bell size={18} strokeWidth={1.75} />
-        </button>
-        <button type="button" className="navbar__profile" onClick={onProfileClick} aria-haspopup="dialog">
-          {user.profileImageUrl ? (
-            <img className="navbar__avatar" src={user.profileImageUrl} alt={`${fullName} profile`} />
-          ) : (
-            <span className="navbar__avatar" aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
-          )}
-          <span className="navbar__profile-name">{firstName}</span>
-        </button>
+        <div className="navbar__utilities">
+          <button type="button" className="navbar__icon-btn" aria-label="Search">
+            <Search size={18} strokeWidth={1.75} />
+          </button>
+          <button type="button" className="navbar__icon-btn" aria-label="Notifications">
+            <Bell size={18} strokeWidth={1.75} />
+          </button>
+          <button type="button" className="navbar__profile" onClick={onProfileClick} aria-haspopup="dialog">
+            {user.profileImageUrl ? (
+              <img className="navbar__avatar" src={user.profileImageUrl} alt={`${fullName} profile`} />
+            ) : (
+              <span className="navbar__avatar" aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
+            )}
+            <span className="navbar__profile-name">{firstName}</span>
+          </button>
+        </div>
         <button
           type="button"
           className="navbar__toggle"

@@ -19,7 +19,7 @@
   font-size: var(--kyc-fs-xs);
 }
 .kyc__control:focus-within {
-  /* border-color: var(--kyc-color-primary); */
+  border-color: var(--kyc-color-border);
 }
 .kyc__control-input {
   flex: 1;
@@ -28,6 +28,11 @@
   outline: 0;
   background: transparent;
   font-size: var(--kyc-fs-xs);
+}
+.kyc__control-input:focus-visible,
+.kyc__control-select:focus-visible {
+  outline: 0;
+  box-shadow: none;
 }
 .kyc__control-input::placeholder {
   color: var(--kyc-color-text-subtle);
@@ -65,4 +70,22 @@
 .kyc__btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .kyc__control {
+    min-height: 48px;
+    height: auto;
+  }
+
+  .kyc__control-input,
+  .kyc__control-select {
+    font-size: 16px;
+  }
+
+  .kyc__btn {
+    min-height: 44px;
+    height: auto;
+    padding: var(--kyc-space-2) var(--kyc-space-3);
+  }
 }

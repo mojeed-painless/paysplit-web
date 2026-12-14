@@ -18,3 +18,29 @@
 .wallet-destinations .wallet-card__footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: var(--sp-5); border-top: 1px dashed #d9dde3; font-size: var(--fs-sm); color: var(--color-text-muted); }
 .wallet-destinations .wallet-card__created span { color: var(--color-text-muted); margin-left: 4px; }
 .wallet-destinations .wallet-card__link { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--color-text); }
+
+@media (max-width: 768px) {
+  .wallet-destinations .wallet-card {
+    min-height: 240px;
+    padding: var(--sp-4);
+  }
+
+  .wallet-destinations .wallet-card__top {
+    min-width: 0;
+  }
+
+  .wallet-destinations .wallet-card__name {
+    overflow-wrap: anywhere;
+  }
+
+  .wallet-destinations .wallet-card__balance {
+    font-size: clamp(20px, 6vw, 28px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .wallet-destinations .wallet-card__footer {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+}

@@ -117,4 +117,25 @@
   .settings-profile .account-card__number { font-size: 32px; }
   .settings-profile .profile-page__form-actions .btn { width: 100%; }
   .settings-profile .profile-password__modal { padding: var(--sp-4); }
+
+  .settings-profile .profile-card__row {
+    align-items: flex-start;
+  }
+
+  .settings-profile .profile-card__row dd {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .settings-profile .wallet-row__balance {
+    font-size: clamp(14px, 4vw, var(--fs-lg));
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .settings-profile .account-card__number {
+    font-size: clamp(24px, 7vw, 32px);
+  }
 }

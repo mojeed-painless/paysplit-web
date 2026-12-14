@@ -8,6 +8,11 @@ import { salaryAccountApi } from '../../api/salaryAccount.js';
 import { usersApi, validateProfileImageFile } from '../../api/users.js';
 import { walletsApi } from '../../api/wallets.js';
 import { fromKobo } from '../../utils/money.js';
+import {
+  formatTierLabel,
+  getAccountIdentifier,
+  getAccountTier,
+} from '../../utils/accountHelpers.js';
 import { normalizeWallet } from '../wallet/destinationHelpers.js';
 import Toggle from './components/Toggle.jsx';
 import {
@@ -335,6 +340,11 @@ export default function ProfilePage() {
         setProfile((current) => ({
           ...current,
           ...profileResult,
+          accountId: getAccountIdentifier(
+            results[0].value,
+            profileResult.accountId ?? current.accountId,
+          ),
+          tier: getAccountTier(results[0].value, profileResult.tier ?? current.tier),
           profileImageUrl: firstValue(
             profileResult.profileImageUrl,
             profileResult.avatarUrl,
@@ -495,7 +505,15 @@ export default function ProfilePage() {
       }
       if (refreshResults[1].status === 'fulfilled') {
         const refreshedProfile = getObject(refreshResults[1].value, ['firstName', 'lastName', 'email', 'accountId', 'tier']);
-        setProfile((current) => ({ ...current, ...refreshedProfile }));
+        setProfile((current) => ({
+          ...current,
+          ...refreshedProfile,
+          accountId: getAccountIdentifier(
+            refreshResults[1].value,
+            refreshedProfile.accountId ?? current.accountId,
+          ),
+          tier: getAccountTier(refreshResults[1].value, refreshedProfile.tier ?? current.tier),
+        }));
         setForm((current) => ({
           ...current,
           ...getInitialForm({ ...profile, ...refreshedProfile }, refreshResults[0].status === 'fulfilled'
@@ -677,7 +695,7 @@ export default function ProfilePage() {
                   )}
                   <div>
                     <h2 className="profile-card__name">{fullName}</h2>
-                    <p className="profile-card__tier">{profile.tier || 'Tier 1'}</p>
+                    <p className="profile-card__tier">{formatTierLabel(profile.tier)}</p>
                   </div>
                 </div>
                 <dl className="profile-card__meta">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { ONBOARDING_STEPS } from '../data.js';
 import SetupWizard from '../setup-checklist/components/SetupWizard.jsx';
+import { formatTierLabel } from '../../../utils/accountHelpers.js';
 import { getKycStatusLabel } from '../../../utils/kycHelpers.js';
 import './Modals.css';
 
@@ -144,7 +145,7 @@ export function ProfileModal({ onClose, onLogout, onViewProfile, user = {} }) {
         )}
         <div className="modal__who">
           <p className="modal__name">{fullName}</p>
-          <p className="modal__tier">{user.tier || 'Tier 1'}</p>
+          <p className="modal__tier">{formatTierLabel(user.tier)}</p>
         </div>
         <button type="button" className="modal__close" onClick={onClose} aria-label="Close">
           <X size={20} strokeWidth={1.75} />

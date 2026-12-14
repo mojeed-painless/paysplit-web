@@ -16,6 +16,7 @@ export default function Modal({
   showLogo = true,
   dismissible = true,
   hero,
+  initialFocusRef,
   onClose,
   children,
   footer,
@@ -24,7 +25,7 @@ export default function Modal({
 
   useEffect(() => {
     const previous = document.activeElement;
-    dialogRef.current?.focus();
+    (initialFocusRef?.current || dialogRef.current)?.focus();
 
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();

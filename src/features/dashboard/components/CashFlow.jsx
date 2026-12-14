@@ -114,7 +114,16 @@ export default function CashFlow({
           ))}
         </ul>
 
-        <div className="cashflow__plot" role="img" aria-label="Wallet and beneficiary cash flow for the selected date range">
+        <div
+          className="cashflow__plot"
+          role="img"
+          aria-label="Wallet and beneficiary cash flow for the selected date range"
+          style={{
+            '--cashflow-min-width': hasChartData
+              ? `${Math.max(labels.length, 7) * 44}px`
+              : '0px',
+          }}
+        >
           {hasChartData ? (
             <>
               <span className="cashflow__zero" />

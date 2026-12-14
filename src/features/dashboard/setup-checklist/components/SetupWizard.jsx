@@ -14,16 +14,6 @@ import { Field, TextInput, Select } from './Field.jsx';
 import '../setup-checklist.css';
 
 const ordinal = (n) => `${n}${[, 'st', 'nd', 'rd'][(n % 100 >> 3) ^ 1 && n % 10] || 'th'}`;
-const COLOR_SWATCHES = {
-  green: '#12b52b',
-  orange: '#f79009',
-  purple: '#7a5af8',
-  blue: '#33a6f8',
-  red: '#f04438',
-  yellow: '#fdb022',
-  teal: '#0e9384',
-  pink: '#ee46bc',
-};
 const ERROR_MESSAGES = {
   WALLET_NAME_TAKEN: 'A wallet with that name already exists.',
   INVALID_CATEGORY: 'Choose a valid category and try again.',
@@ -633,7 +623,11 @@ export default function SetupWizard({ onComplete, onRefreshDashboard }) {
                 </div>
                 <Field label="Accent Color">
                   <span className="select select--color">
-                    <span className="select__swatch" style={{ background: COLOR_SWATCHES[wallet.accentColor] }} />
+                    <span
+                      className="select__swatch"
+                      style={{ backgroundColor: wallet.accentColor }}
+                      aria-hidden="true"
+                    />
                     <select
                       className="field__control select__native"
                       value={wallet.accentColor}

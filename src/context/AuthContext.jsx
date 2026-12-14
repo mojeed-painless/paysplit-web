@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { authApi } from '../api/auth';
+import { getAccountTier } from '../utils/accountHelpers.js';
 
 const AuthContext = createContext(null);
 
@@ -71,7 +72,9 @@ export function AuthProvider({ children }) {
     try {
       const response = await request;
       const payload = response?.data ?? response;
-      const nextUser = payload?.user ?? payload?.data?.user ?? payload;
+      const user = payload?.user ?? payload?.data?.user ?? payload;
+      const tier = getAccountTier(response, user?.tier);
+      const nextUser = tier === undefined ? user : { ...user, tier };
       const nextOnboarding =
         payload?.onboarding ?? payload?.data?.onboarding ?? nextUser?.onboarding ?? null;
 

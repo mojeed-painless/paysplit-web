@@ -10,11 +10,12 @@ const LENGTH = 6;
 
 export default function VerifyEmail({ email, onClose, onSubmit }) {
   const [digits, setDigits] = useState(Array(LENGTH).fill(''));
-  const [active, setActive] = useState(LENGTH - 1);
+  const [active, setActive] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
   const refs = useRef([]);
+  const firstDigitRef = useRef(null);
 
   const focusAt = (i) => refs.current[Math.max(0, Math.min(LENGTH - 1, i))]?.focus();
 
@@ -93,6 +94,7 @@ export default function VerifyEmail({ email, onClose, onSubmit }) {
       titleId="verify-title"
       title="Please check your email"
       subtitle={`We’ve sent a code to ${email}`}
+      initialFocusRef={firstDigitRef}
       shift={10}
       onClose={onClose}
     >
@@ -103,7 +105,10 @@ export default function VerifyEmail({ email, onClose, onSubmit }) {
           {digits.map((digit, i) => (
             <input
               key={i}
-              ref={(el) => (refs.current[i] = el)}
+              ref={(el) => {
+                refs.current[i] = el;
+                if (i === 0) firstDigitRef.current = el;
+              }}
               className={`verify__digit${active === i ? ' verify__digit--active' : ''}`}
               type="text"
               inputMode="numeric"

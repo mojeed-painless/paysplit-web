@@ -17,6 +17,10 @@ function unwrap(response) {
   return response?.data ?? response;
 }
 
+function firstValue(...values) {
+  return values.find((value) => value !== undefined && value !== null && value !== '');
+}
+
 export function getCollection(response, keys, label) {
   const payload = unwrap(response);
   const candidates = [payload, payload?.data, payload?.result];
@@ -131,6 +135,24 @@ function getWalletIcon(category) {
   return WALLET_CATEGORY_ICONS[categoryKey] || 'wallet';
 }
 
+function formatNextSplit(value) {
+  if (value === undefined || value === null || value === '') return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+
+  const parts = new Intl.DateTimeFormat('en-NG', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'Africa/Lagos',
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value: partValue }) => [type, partValue]));
+  const day = Number(values.day);
+  const ordinal = day % 100 >= 11 && day % 100 <= 13
+    ? 'th'
+    : ({ 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th');
+  return `${values.month} ${day}${ordinal}`;
+}
+
 export function normalizeWallet(wallet) {
   const balance = getAmountInKobo(wallet, [
     'availableBalanceKobo',
@@ -198,6 +220,20 @@ export function normalizeBeneficiary(beneficiary) {
     beneficiary?.accountName || beneficiary?.account?.accountName ||
     beneficiary?.beneficiaryName || beneficiary?.name || 'Beneficiary';
   const bankName = beneficiary?.bankName || beneficiary?.bank?.name || beneficiary?.bankCode || '—';
+  const linkedRule = beneficiary?.linkedRule ?? beneficiary?.splitRule ?? beneficiary?.rule ?? null;
+  const nextSplit = firstValue(
+    beneficiary?.nextSplit,
+    beneficiary?.nextSplitDate,
+    beneficiary?.nextSplitRunDate,
+    beneficiary?.nextRunDate,
+    beneficiary?.nextExecutionDate,
+    linkedRule?.nextSplit,
+    linkedRule?.nextSplitDate,
+    linkedRule?.nextSplitRunDate,
+    linkedRule?.nextRunDate,
+    linkedRule?.nextExecutionDate,
+    linkedRule?.schedule?.nextRunAt,
+  );
 
   return {
     ...beneficiary,
@@ -216,8 +252,8 @@ export function normalizeBeneficiary(beneficiary) {
     totalAllocated: formatNaira(
       getAmountInKobo(beneficiary, ['totalAllocatedKobo', 'totalAllocated']),
     ),
-    linkedRule: beneficiary?.linkedRule ?? beneficiary?.rule ?? null,
-    nextSplit: '—',
+    linkedRule,
+    nextSplit: formatNextSplit(nextSplit),
   };
 }
 

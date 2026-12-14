@@ -337,12 +337,14 @@
 
 .setup-checklist .select__swatch {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: var(--space-4);
   width: 32px;
   height: 32px;
   border-radius: 50%;
   transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .setup-checklist .verified {
