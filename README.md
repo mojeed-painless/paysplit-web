@@ -1,115 +1,63 @@
-# PaySplit — Automated Salary Partitioning Web App
+# PaySplit Web - Automated Salary Partitioning Frontend
 
-PaySplit is a personal finance and automated salary-allocation web application built with **React**, **Vite**, and **vanilla CSS**. It is designed to help users onboard through email verification and KYC, configure salary accounts, manage wallets and beneficiaries, define salary split rules, and track their account activity.
+PaySplit is a React web application that helps users automate salary distribution into savings wallets and external bank beneficiaries when payroll is received.
 
-[Open the live demo](https://paysplit-web-nine.vercel.app/)
-
-The app currently includes the landing page, API-connected authentication screens, a visual KYC flow, and a dashboard that loads account summary, cash-flow, and setup-progress data from the API. Wallet detail lists, recent transactions, beneficiary, split-rule, and KYC submission flows are not yet connected to the API.
-
----
-
-## Table of Contents
-
-- [Tech Stack & Tooling Rationale](#tech-stack--tooling-rationale)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Available Scripts](#available-scripts)
-- [Routes](#routes)
-- [Project Structure](#project-structure)
-- [Architectural Approach](#architectural-approach)
-- [Accessibility (WCAG 2.2 AA target)](#accessibility-wcag-22-aa-target)
+> **Live Demo:** `https://paysplit-web-nine.vercel.app/`
+>
+> **Tool Choice Writeup:** See [TOOL_CHOICES.md](./TOOL_CHOICES.md)
+>
+> **Backend API Base URL:** `https://paysplit-be-dev-14573850302.europe-west1.run.app/api/v1`
 
 ---
 
-## Tech Stack & Tooling Rationale
+## Tooling & Architecture Decisions
 
-- **JavaScript, React 18, and Vite 8:** React provides the component model; Vite provides the development server and production build.
-- **Vanilla CSS with design tokens and BEM-style component classes:** Styles are maintained alongside the features and shared components. Dashboard styles are scoped to avoid collisions with the landing and authentication screens.
-- **Axios (`src/api/client.js`):** A shared client applies the API base URL, attaches stored bearer tokens, supports per-request token overrides, and normalizes API errors.
-- **React Router (`react-router-dom`):** Provides client-side routes and an authentication guard for protected screens. `vercel.json` rewrites app routes to `index.html` so direct navigation and refresh work on Vercel.
-- **Lucide React (`lucide-react`):** Provides interface icons.
+For a detailed breakdown of why React, Vite, Vanilla CSS, Axios, and Lucide React were selected, see [TOOL_CHOICES.md](./TOOL_CHOICES.md).
 
 ---
 
-## Prerequisites
+## Features
 
-- **Node.js** `^20.19.0` or `>=22.12.0` (required by Vite 8)
-- **npm** 9 or later
+1. **Authentication and Onboarding**
+   - Signup, email verification, password setup, login, password reset, and logout.
+   - Authenticated route protection and persistent user sessions.
 
----
+2. **KYC and Salary Account Provisioning**
+   - Country and mobile profile setup.
+   - Nigerian BVN/NIN identity verification and international identity upload.
+   - Selfie liveness verification.
+   - Salary-account status polling and identity retry fallback.
 
-## Getting Started
+3. **Salary Partition Setup**
+   - Configure employer information, monthly income, and payday.
+   - Create goal-based wallets with categories and accent colors.
+   - Resolve Nigerian NUBAN accounts and add beneficiaries.
+   - Create fixed-amount or percentage split rules with priority ordering.
 
-1. **Clone the repository**
+4. **Dashboard and Analytics**
+   - Salary-account balance and partition allocation.
+   - Setup checklist and onboarding progress.
+   - Recent activity and cash-flow charting.
 
-   ```bash
-   git clone https://github.com/mojeed-painless/paysplit-web.git
-   cd paysplit-web
-   ```
+5. **Destinations**
+   - Create, edit, inspect, and delete wallets.
+   - Move funds between wallets and the primary salary account.
+   - Create, edit, pause, resume, inspect, and delete beneficiaries.
 
-2. **Install dependencies**
+6. **Split Rules**
+   - View allocation summaries and rule status.
+   - Search, filter, create, edit, pause, resume, and delete rules.
+   - Trigger on-demand split runs.
 
-   ```bash
-   npm install
-   ```
+7. **Transactions**
+   - Filter salary, wallet, and beneficiary transactions.
+   - Search the transaction ledger.
+   - View transaction details and export CSV statements.
 
-3. **Configure the API URL**
-
-   Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` to the backend environment you want to use.
-
-   macOS/Linux/Git Bash:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   PowerShell:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   The example points to the PaySplit development API:
-
-   ```dotenv
-   VITE_API_BASE_URL=https://paysplit-be-dev-14573850302.europe-west1.run.app/api/v1
-   ```
-
-   Do not put private credentials or server secrets in frontend environment variables. Values with the `VITE_` prefix are bundled for browser use. `.env` is ignored by Git; `.env.example` is safe to commit.
-
-4. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open the local URL printed in the terminal, typically `http://localhost:5173`.
-
----
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts the Vite development server with HMR. |
-| `npm run build` | Builds the production app into `dist/`. |
-| `npm run preview` | Serves the production build locally. |
-| `npm test` | Runs the Node.js test suite. |
-
-There is currently no lint script configured in `package.json`.
-
----
-
-## Routes
-
-| Route | Purpose | Access |
-| --- | --- | --- |
-| `/` | Landing page and login/signup dialogs | Public |
-| `/welcome` | Post-signup welcome modal | Authenticated |
-| `/dashboard` | Account summary, cash flow, and setup progress | Authenticated |
-| `/kyc` | KYC verification flow | Authenticated |
-
-Unauthenticated users are redirected from protected routes to `/`. Refreshing a nested route on Vercel is supported by the rewrite in `vercel.json`.
+8. **Profile and Settings**
+   - Update profile details and upload a profile image.
+   - Update salary income and notification preferences.
+   - Change account password.
 
 ---
 
@@ -118,57 +66,169 @@ Unauthenticated users are redirected from protected routes to `/`. Refreshing a 
 ```text
 paysplit-web/
 ├── public/
-│   └── assets/                 # Static landing and dashboard images
+│   ├── assets/
+│   │   ├── dashboard/
+│   │   ├── apple.png
+│   │   ├── bio-image.jpg
+│   │   ├── liveness-sample.svg
+│   │   ├── laptop-screen.webp
+│   │   ├── laptop-body.webp
+│   │   ├── play-store.png
+│   │   └── stepper-image.png
+│   └── paysplit-logo.png
 ├── src/
 │   ├── api/
-│   │   ├── auth.js             # Signup, email verification, password setup, login, session
-│   │   ├── dashboard.js        # Account summary and cash-flow endpoints
-│   │   ├── setup.js            # Setup progress and salary-income endpoints
-│   │   └── client.js           # Axios client, bearer token, normalized API errors
+│   │   ├── auth.js
+│   │   ├── beneficiaries.js
+│   │   ├── categories.js
+│   │   ├── client.js
+│   │   ├── dashboard.js
+│   │   ├── kyc.js
+│   │   ├── salaryAccount.js
+│   │   ├── security.js
+│   │   ├── setup.js
+│   │   ├── splitRules.js
+│   │   ├── transactions.js
+│   │   ├── users.js
+│   │   └── wallets.js
 │   ├── components/
-│   │   ├── layout/             # Landing navbar and authenticated dashboard/KYC layout
-│   │   └── ui/                 # Field, modal, and icon components
+│   │   ├── layout/
+│   │   │   ├── AppNavbar.jsx
+│   │   │   ├── MainLayout.jsx
+│   │   │   └── Navbar.jsx
+│   │   └── ui/
+│   │       ├── Field.jsx
+│   │       ├── Icons.jsx
+│   │       └── Modal.jsx
 │   ├── context/
-│   │   └── AuthContext.jsx     # Token persistence, current-user hydration, logout
+│   │   └── AuthContext.jsx
 │   ├── features/
-│   │   ├── auth/               # Login, signup, email verification, password setup, welcome
-│   │   ├── dashboard/          # Dashboard screen, summary, chart, activity, profile/onboarding modals
-│   │   ├── kyc/                # Visual KYC stepper
-│   │   └── landing/            # Marketing hero and app-store buttons
-│   ├── styles/
-│   │   ├── app.css             # App-level layout styles
-│   │   ├── reset.css           # Global reset and focus-visible styling
-│   │   ├── tokens.css          # Shared colors, typography, spacing, and radii
-│   │   └── utilities.css       # Screen-reader utility classes
-│   ├── utils/
-│   │   ├── authHelpers.js      # Email/password validation and auth response helpers
-│   │   ├── errorMessages.js    # Friendly API error messages
-│   │   ├── dashboardHelpers.js # Dashboard API response normalization
-│   │   └── money.js            # Kobo/Naira conversion and NGN formatting helpers
+│   │   ├── auth/
+│   │   ├── dashboard/
+│   │   │   └── setup-checklist/
+│   │   ├── history/
+│   │   ├── kyc/
+│   │   │   ├── components/
+│   │   │   └── styles/
+│   │   ├── landing/
+│   │   ├── settings/
+│   │   ├── split/
+│   │   └── wallet/
+│   │       ├── components/
+│   │       └── pages/
 │   ├── hooks/
-│   │   └── useDashboardData.js # Loads summary, cash flow, and setup progress
-│   ├── App.jsx                 # Route definitions and auth guard
-│   └── main.jsx                # React entry point and providers
+│   │   ├── useDashboardData.js
+│   │   └── useKycFlow.js
+│   ├── styles/
+│   │   ├── app.css
+│   │   ├── reset.css
+│   │   ├── tokens.css
+│   │   └── utilities.css
+│   ├── utils/
+│   │   ├── accountHelpers.js
+│   │   ├── authHelpers.js
+│   │   ├── dashboardHelpers.js
+│   │   ├── errorMessages.js
+│   │   ├── kycHelpers.js
+│   │   └── money.js
+│   ├── App.jsx
+│   └── main.jsx
 ├── .env.example
 ├── index.html
 ├── package.json
-├── vercel.json                 # SPA route rewrite for Vercel
+├── vercel.json
 └── vite.config.js
 ```
 
-The dashboard uses API data for its account summary, cash-flow chart, and setup progress. Wallet detail lists and recent activity remain unavailable because their endpoints are not included in the current dashboard API integration. KYC submission, beneficiary, split-rule, history, and settings API integrations are also not yet implemented.
+---
+
+## Architecture and Engineering Approach
+
+- **Feature-Oriented Organization:** Screen implementations and feature-specific styles are grouped under `src/features/`, while shared layout and UI components live under `src/components/`.
+- **Domain API Modules:** API access is separated into modules in `src/api/` and routed through a shared Axios client that attaches bearer tokens and normalizes API errors.
+- **Integer Kobo Currency Precision:** `src/utils/money.js` converts Naira values to integer kobo before API submission and formats kobo values back for display.
+- **Server-Driven Onboarding:** Setup progress and KYC state are loaded from the backend so users resume from their current completed state.
+- **Resilient Financial UX:** API error codes are mapped to clear feedback for duplicate records, insufficient allocations, name locks, and account resolution failures.
+- **Responsive Shared Layout:** Shared authenticated navigation is used across dashboard, destinations, transactions, split rules, KYC, and profile screens.
 
 ---
 
-## Architectural Approach
+## Local Setup
 
-1. **Feature-oriented organization:** Feature screens and their feature-specific styles live together under `src/features/`; reusable controls and shared layout components live under `src/components/`.
-2. **Centralized API client:** Auth, dashboard, and setup requests use the Axios client in `src/api/client.js`. The auth context stores the bearer token in session or local storage and loads the current user from the API.
-3. **Currency helpers:** `src/utils/money.js` provides helpers for converting between Naira and Kobo and formatting NGN amounts. Dashboard API values are normalized as Kobo amounts and formatted for display.
-4. **Incremental integration:** Authentication and dashboard summary, cash-flow, and setup-progress data are connected to the development API. KYC, wallet detail, beneficiary, split-rule, history, and settings flows remain visual/prototype features.
+### Prerequisites
+
+- Node.js `^20.19.0` or `>=22.12.0`
+- npm `>=9`
+
+### 1. Clone and Install
+
+```bash
+git clone https://github.com/mojeed-painless/paysplit-web.git
+cd paysplit-web
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file from the example:
+
+```bash
+cp .env.example .env
+```
+
+On PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set the API base URL:
+
+```dotenv
+VITE_API_BASE_URL=https://paysplit-be-dev-14573850302.europe-west1.run.app/api/v1
+```
+
+Do not place secrets or server credentials in `VITE_*` variables.
+
+### 3. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+### 4. Build for Production
+
+```bash
+npm run build
+npm run preview
+```
 
 ---
 
-## Accessibility (WCAG 2.2 AA target)
+## Routes
 
-The app includes accessibility practices such as semantic form labels, dialog roles, screen-reader announcements for authentication errors, decorative-image hiding, and visible keyboard focus styles. This is an implementation target, not a claim of completed WCAG 2.2 AA certification; accessibility should be validated as screens and interactions are completed.
+| Route | Purpose | Access |
+| --- | --- | --- |
+| `/` | Landing page | Public |
+| `/welcome` | Post-signup welcome screen | Authenticated |
+| `/dashboard` | Account summary and setup progress | Authenticated |
+| `/kyc` | KYC verification flow | Authenticated |
+| `/destination/*` | Wallet and beneficiary destinations | Authenticated |
+| `/split-rules` | Split-rule management | Authenticated |
+| `/transactions` | Transaction history and export | Authenticated |
+| `/settings/profile` | Profile and account settings | Authenticated |
+
+Protected routes redirect unauthenticated users to `/`. Vercel SPA route rewrites are configured in `vercel.json`.
+
+---
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run the Node.js test suite |
