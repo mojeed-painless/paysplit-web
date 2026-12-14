@@ -2,7 +2,7 @@
 
 PaySplit is a React web application that helps users automate salary distribution into savings wallets and external bank beneficiaries when payroll is received.
 
-> **Live Demo:** `https://paysplit-web-nine.vercel.app/`
+> **Live Demo:** [Demo](https://paysplit-web-nine.vercel.app/) `https://paysplit-web-nine.vercel.app/`
 >
 > **Tool Choice Writeup:** See [TOOL_CHOICES.md](./TOOL_CHOICES.md)
 >
