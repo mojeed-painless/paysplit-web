@@ -65,7 +65,7 @@ export default function MainLayout() {
     <div className={`page dashboard-app app-shell${modal ? ' page--blurred' : ''}`}>
       <AppNavbar user={user} onProfileClick={() => openProfile()} />
       <div className="app-shell__outlet">
-        <Outlet context={{ user, openProfile, setSalaryAccount }} />
+        <Outlet context={{ user, profileUser, openProfile, setSalaryAccount, salaryAccount }} />
       </div>
 
       {modal === 'profile' && (
@@ -73,6 +73,10 @@ export default function MainLayout() {
           user={profileUser}
           onClose={closeProfile}
           onLogout={() => setModal('signout')}
+          onViewProfile={() => {
+            closeProfile();
+            navigate('/settings/profile');
+          }}
         />
       )}
       {modal === 'signout' && (

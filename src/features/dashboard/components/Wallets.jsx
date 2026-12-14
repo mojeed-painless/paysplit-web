@@ -45,7 +45,7 @@ export default function Wallets({
         </div>
       ) : (
         <ul className="wallets__list">
-          {items.map((w) => {
+          {items.slice(0, 3).map((w) => {
             const Icon = ICONS[w.icon] || Wallet;
             return (
               <li key={w.id || w.name} className={`wallets__item wallets__item--${w.tone}`}>

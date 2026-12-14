@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, Copy, Upload } from 'lucide-react';
 import { beneficiariesApi } from '../../../api/beneficiaries.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
@@ -12,6 +12,37 @@ import './pages.css';
 
 const LIMIT = 10;
 
+function copyTextFallback(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  try {
+    textarea.focus();
+    textarea.select();
+    if (!document.execCommand('copy')) {
+      throw new Error('The browser rejected the clipboard copy request.');
+    }
+  } finally {
+    textarea.remove();
+  }
+}
+
+async function copyTextToClipboard(text) {
+  if (typeof globalThis.navigator?.clipboard?.writeText === 'function') {
+    try {
+      await globalThis.navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      copyTextFallback(text);
+      return;
+    }
+  }
+  copyTextFallback(text);
+}
+
 export default function BeneficiaryDetailPage({ beneficiary, onBack, onDashboard }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -19,7 +50,13 @@ export default function BeneficiaryDetailPage({ beneficiary, onBack, onDashboard
   const [pagination, setPagination] = useState({ total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [copyFeedback, setCopyFeedback] = useState(null);
+  const copyFeedbackTimer = useRef(null);
   const linkedRule = beneficiary.linkedRule || beneficiary.splitRule;
+
+  useEffect(() => () => {
+    if (copyFeedbackTimer.current) clearTimeout(copyFeedbackTimer.current);
+  }, []);
 
   const loadTransactions = useCallback(async () => {
     setLoading(true);
@@ -46,6 +83,27 @@ export default function BeneficiaryDetailPage({ beneficiary, onBack, onDashboard
       setLoading(false);
     }
   }, [beneficiary.id, page, query]);
+
+  const copyAccountNumber = async () => {
+    if (copyFeedbackTimer.current) clearTimeout(copyFeedbackTimer.current);
+    const showFeedback = (message, failed = false) => {
+      setCopyFeedback({ message, failed });
+      copyFeedbackTimer.current = setTimeout(() => {
+        setCopyFeedback(null);
+        copyFeedbackTimer.current = null;
+      }, 2000);
+    };
+    if (!beneficiary.accountNumber) {
+      showFeedback('Account number is unavailable.', true);
+      return;
+    }
+    try {
+      await copyTextToClipboard(String(beneficiary.accountNumber));
+      showFeedback('Account number copied.');
+    } catch {
+      showFeedback('Could not copy account number. Please copy it manually.', true);
+    }
+  };
 
   useEffect(() => {
     loadTransactions();
@@ -104,9 +162,20 @@ export default function BeneficiaryDetailPage({ beneficiary, onBack, onDashboard
           <div className="account-card">
             <div className="account-card__top">
               <span>Account Number:</span>
-              <button type="button" aria-label="Copy account number" onClick={() => navigator.clipboard?.writeText(beneficiary.accountNumber || '')} disabled={!beneficiary.accountNumber}>
-                <Copy size={20} fill="currentColor" color="#000" />
-              </button>
+              <span className="copy-feedback-wrap">
+                <button type="button" aria-label="Copy account number" onClick={copyAccountNumber} disabled={!beneficiary.accountNumber}>
+                  <Copy size={20} fill="currentColor" color="#000" />
+                </button>
+                {copyFeedback && (
+                  <span
+                    className={`copy-feedback${copyFeedback.failed ? ' copy-feedback--error' : ''}`}
+                    role={copyFeedback.failed ? 'alert' : 'status'}
+                    aria-live="polite"
+                  >
+                    {copyFeedback.message}
+                  </span>
+                )}
+              </span>
             </div>
             <p className="account-card__number">{beneficiary.accountNumber || '—'}</p>
             <p className="account-card__label">Account Name:</p>

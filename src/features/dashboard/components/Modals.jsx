@@ -84,7 +84,7 @@ function Overlay({
   );
 }
 
-export function ProfileModal({ onClose, onLogout, user = {} }) {
+export function ProfileModal({ onClose, onLogout, onViewProfile, user = {} }) {
   const [copyFeedback, setCopyFeedback] = useState('');
   const [copyFailed, setCopyFailed] = useState(false);
   const [copyFeedbackVisible, setCopyFeedbackVisible] = useState(false);
@@ -190,7 +190,7 @@ export function ProfileModal({ onClose, onLogout, user = {} }) {
         <button type="button" className="btn btn--outline modal__btn" onClick={onLogout}>
           Log Out
         </button>
-        <button type="button" className="btn btn--primary modal__btn">
+        <button type="button" className="btn btn--primary modal__btn" onClick={onViewProfile}>
           View Profile
         </button>
       </footer>

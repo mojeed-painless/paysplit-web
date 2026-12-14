@@ -45,6 +45,9 @@
 .wallet-destinations .side__linked { margin: var(--sp-2) var(--sp-4) 0; font-size: var(--fs-lg); }
 .wallet-destinations .account-card { padding: var(--sp-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; }
 .wallet-destinations .account-card__top { display: flex; justify-content: space-between; align-items: flex-start; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wallet-destinations .copy-feedback-wrap { position: relative; display: inline-flex; align-items: center; }
+.wallet-destinations .copy-feedback { position: absolute; top: calc(100% + 6px); right: 0; z-index: 5; margin: 0; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); color: var(--color-success); font-size: var(--fs-xs); white-space: nowrap; }
+.wallet-destinations .copy-feedback--error { color: var(--color-danger); }
 .wallet-destinations .account-card__number { margin: var(--sp-1) 0 var(--sp-4); font-size: var(--fs-display); font-weight: 400; letter-spacing: -0.5px; line-height: 1.2; }
 .wallet-destinations .account-card__label { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
 .wallet-destinations .account-card__value { margin-top: 2px; font-size: var(--fs-md); font-weight: 500; line-height: 1.4; }
