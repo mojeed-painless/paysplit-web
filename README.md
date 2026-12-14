@@ -10,12 +10,6 @@ PaySplit is a React web application that helps users automate salary distributio
 
 ---
 
-## Tooling & Architecture Decisions
-
-For a detailed breakdown of why React, Vite, Vanilla CSS, Axios, and Lucide React were selected, see [TOOL_CHOICES.md](./TOOL_CHOICES.md).
-
----
-
 ## Features
 
 1. **Authentication and Onboarding**
