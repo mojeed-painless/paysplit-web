@@ -10,6 +10,7 @@ import SetPassword from './features/auth/SetPassword.jsx';
 import Welcome from './features/auth/Welcome.jsx';
 import KycStepper from './features/kyc/KycStepper.jsx';
 import Dashboard from './features/dashboard/Dashboard.jsx';
+import DestinationsApp from './features/wallet/App.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import './styles/app.css';
 
@@ -102,6 +103,7 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/kyc" element={<KycPage />} />
+          <Route path="/destination/*" element={<DestinationsApp />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

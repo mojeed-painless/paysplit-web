@@ -1,8 +1,8 @@
 {
   "planHash": "64b031fecc954fb1e515132464012bcc4d112252019753014fc955df95378c20",
   "phase": "standalone",
-  "recordedAtUtc": "2026-12-10T20:27:35.1615785Z",
-  "retryCount": 3,
+  "recordedAtUtc": "2026-12-14T06:07:53.4626631Z",
+  "retryCount": 0,
   "resetBaseline": false,
   "complete": true,
   "result": {
@@ -19,8 +19,8 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2363 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                             0.76 kB \u2502 gzip:   0.39 kB\r\ndist/assets/stepper-image-B9_9h48C.png  1,559.67 kB\r\ndist/assets/index-Dvvuym31.css             62.52 kB \u2502 gzip:  10.82 kB\r\ndist/assets/index-ClqvDd0i.js             331.69 kB \u2502 gzip: 105.94 kB\r\n\r\n\u001B[32m\u2713 built in 9.22s\u001B[39m\r\n",
-        "durationMs": 18785
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2392 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                             0.76 kB \u2502 gzip:   0.40 kB\r\ndist/assets/stepper-image-B9_9h48C.png  1,559.67 kB\r\ndist/assets/index-DF6KkSYx.css             83.08 kB \u2502 gzip:  13.96 kB\r\ndist/assets/index-DF38eol3.js             383.18 kB \u2502 gzip: 118.20 kB\r\n\r\n\u001B[32m\u2713 built in 5.72s\u001B[39m\r\n",
+        "durationMs": 9055
       },
       {
         "name": "tests-pass",
@@ -31,8 +31,8 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 test\r\n\u003E node --test --test-reporter=tap\r\n\r\nTAP version 13\r\n# Subtest: uses supported default colors and reports when the API returns no supported options\r\nok 1 - uses supported default colors and reports when the API returns no supported options\r\n  ---\r\n  duration_ms: 5.0849\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes supported colors from the API response\r\nok 2 - normalizes supported colors from the API response\r\n  ---\r\n  duration_ms: 1.658\r\n  type: \u0027test\u0027\r\n  ...\r\n1..2\r\n# tests 2\r\n# suites 0\r\n# pass 2\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 1034.6113\r\n",
-        "durationMs": 4490,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 test\r\n\u003E node --test --test-reporter=tap\r\n\r\nTAP version 13\r\n# Subtest: uses supported default colors when the API returns no supported options\r\nok 1 - uses supported default colors when the API returns no supported options\r\n  ---\r\n  duration_ms: 3.7043\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes supported colors from the API response\r\nok 2 - normalizes supported colors from the API response\r\n  ---\r\n  duration_ms: 1.4808\r\n  type: \u0027test\u0027\r\n  ...\r\n1..2\r\n# tests 2\r\n# suites 0\r\n# pass 2\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 1172.3555\r\n",
+        "durationMs": 4974,
         "testResults": {
           "testFramework": "unknown",
           "runnerDetectedFrom": "none",
@@ -47,13 +47,13 @@
         "name": "home-route-serves",
         "kind": "http-probe",
         "verificationMethod": "http-status",
-        "passed": true,
+        "passed": false,
         "timedOut": false,
         "skipped": false,
         "skippedReason": null,
-        "exitCode": null,
-        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/png\u0022 href=\u0022/paysplit-logo.png\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022 /\u003E\n    \u003Ctitle\u003Epaysplit-web\u003C/title\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600\u0026family=Poppins:wght@400;500;600\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5173 --strictPort\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.4.2\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m1172\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5173\u001B[22m/\u001B[39m\r\n",
-        "durationMs": 11987
+        "exitCode": 1,
+        "outputSample": "server exited before responding (exit=1)\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5173 --strictPort\r\n\r\n\u001B[31merror when starting dev server:\r\n  Plugin: \u001B[35mvite:command-lock\u001B[31m\r\n  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 4900).\r\n  Pass --bypass-lock to bypass this check.\r\n      at scanCommandLocks (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:741:9)\r\n      at async Object.publish (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:808:4)\r\n      at async BasicMinimalPluginContext.configureServer (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:852:3)\r\n      at async applyMiddlewares (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/chunks/node.js:26114:84)\r\n      at async _createServer (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/chunks/node.js:26026:3)\r\n      at async CAC.\u003Canonymous\u003E (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:965:18) {\r\n    plugin: \u0027vite:command-lock\u0027,\r\n    hook: \u0027configureServer\u0027\r\n  }\u001B[39m\r\n",
+        "durationMs": 5183
       }
     ],
     "executions": [
@@ -74,7 +74,7 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 116132,
+          "RootProcessId": 33800,
           "Completed": true,
           "ProcessesObserved": 7,
           "ProcessesTerminated": 1,
@@ -97,7 +97,7 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 93912,
+          "RootProcessId": 34052,
           "Completed": true,
           "ProcessesObserved": 8,
           "ProcessesTerminated": 1,
@@ -127,10 +127,10 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 115976,
+          "RootProcessId": 33364,
           "Completed": true,
           "ProcessesObserved": 7,
-          "ProcessesTerminated": 5,
+          "ProcessesTerminated": 0,
           "Failure": null
         }
       }

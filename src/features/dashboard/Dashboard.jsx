@@ -32,9 +32,10 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const params = new URLSearchParams(location.search);
   const emptyPreview = params.get('state') === 'empty';
+  const openCreateWallet = () =>
+    navigate('/destination', { state: { openCreateWallet: true } });
   const [modal, setModal] = useState(() => params.get('modal'));
   const [hidden, setHidden] = useState(false);
-  const [setupChecklistCompleted, setSetupChecklistCompleted] = useState(false);
   const {
     summary,
     cashFlow,
@@ -81,10 +82,7 @@ export default function Dashboard() {
     (
       setupProgress?.steps?.[0]?.completed === true &&
       kycCompleted &&
-      (
-        setupChecklistCompleted ||
-        setupProgress?.steps?.[2]?.completed === true
-      )
+      setupProgress?.steps?.[2]?.completed === true
     );
   const summaryData = summary
     ? {
@@ -165,7 +163,11 @@ export default function Dashboard() {
         </div>
       )}
       <div className={modal === 'onboarding' ? 'dashboard-modal-open' : undefined}>
-        <DashboardHero notification={data.notification} firstName={firstName} />
+        <DashboardHero
+          notification={data.notification}
+          firstName={firstName}
+          onCreateWallet={openCreateWallet}
+        />
 
         <main className="page__body">
           {showOnboardingBanner && <OnboardingBanner onOpen={() => setModal('onboarding')} />}
@@ -198,6 +200,7 @@ export default function Dashboard() {
               />
               <Wallets
                 items={[]}
+                onCreateWallet={openCreateWallet}
                 unavailable={
                   !emptyPreview && (!summary || summary.activeWalletsCount > 0)
                 }
@@ -210,8 +213,6 @@ export default function Dashboard() {
           <OnboardingModal
             progress={setupProgress}
             user={user}
-            setupChecklistCompleted={setupChecklistCompleted}
-            onSetupChecklistComplete={() => setSetupChecklistCompleted(true)}
             onClose={() => setModal(null)}
             onStartKyc={() => navigate('/kyc')}
             onRefreshDashboard={refresh}

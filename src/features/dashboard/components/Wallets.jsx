@@ -3,7 +3,7 @@ import './Wallets.css';
 
 const ICONS = { plane: Plane, activity: Activity, wallet: Wallet };
 
-export default function Wallets({ items, unavailable = false }) {
+export default function Wallets({ items, unavailable = false, onCreateWallet }) {
   const empty = !items || items.length === 0;
 
   return (
@@ -23,12 +23,12 @@ export default function Wallets({ items, unavailable = false }) {
               ? 'Wallet details are not included in the dashboard API response yet.'
               : 'You have no wallet to display yet. Create a wallet'}
           </p>
-          {!unavailable && <button type="button" className="btn btn--primary btn--sm">Create Wallet</button>}
+          {!unavailable && <button type="button" className="btn btn--primary btn--sm" onClick={onCreateWallet}>Create Wallet</button>}
         </div>
       ) : (
         <ul className="wallets__list">
           {items.map((w) => {
-            const Icon = ICONS[w.icon];
+            const Icon = ICONS[w.icon] || Wallet;
             return (
               <li key={w.name} className={`wallets__item wallets__item--${w.tone}`}>
                 <span className="wallets__icon"><Icon size={22} strokeWidth={1.75} /></span>

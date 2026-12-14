@@ -223,8 +223,6 @@ export function OnboardingModal({
   onClose,
   onStartKyc,
   onRefreshDashboard,
-  setupChecklistCompleted = false,
-  onSetupChecklistComplete,
   progress,
   user = {},
 }) {
@@ -270,11 +268,6 @@ export function OnboardingModal({
   const steps = sourceSteps.map((step) =>
     kycVerified && /kyc|verify|identity/i.test(`${step.key} ${step.title}`)
       ? { ...step, completed: true }
-      : setupChecklistCompleted &&
-          /checklist|setup|income|salary|wallet|recipient|beneficiar|split|rule/i.test(
-            `${step.key || ''} ${step.title || ''}`
-          )
-        ? { ...step, completed: true }
       : step
   );
   const stepsPercentage = Math.round(
@@ -291,7 +284,6 @@ export function OnboardingModal({
     onClose();
   };
   const handleChecklistComplete = () => {
-    onSetupChecklistComplete?.();
     handleChecklistClose();
   };
 

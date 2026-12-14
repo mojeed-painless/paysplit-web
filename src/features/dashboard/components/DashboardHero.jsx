@@ -1,7 +1,7 @@
 import { Bell, ChevronRight, Plus, Upload } from 'lucide-react';
 import './DashboardHero.css';
 
-export default function DashboardHero({ notification, firstName = 'there' }) {
+export default function DashboardHero({ notification, firstName = 'there', onCreateWallet }) {
   return (
     <section className="dashboard-hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
@@ -38,7 +38,7 @@ export default function DashboardHero({ notification, firstName = 'there' }) {
         <button type="button" className="hero__btn hero__btn--ghost">
           Export <Upload size={16} strokeWidth={1.75} />
         </button>
-        <button type="button" className="hero__btn hero__btn--primary">
+        <button type="button" className="hero__btn hero__btn--primary" onClick={onCreateWallet}>
           <Plus size={16} strokeWidth={1.75} /> Create Wallet
         </button>
       </div>

@@ -6,7 +6,7 @@ import './AppNavbar.css';
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Transactions' },
-  { label: 'Destination' },
+  { label: 'Destination', to: '/destination' },
   { label: 'Split Rules' },
 ];
 
@@ -30,7 +30,10 @@ export default function AppNavbar({ onProfileClick, user = {} }) {
       >
         <ul className="navbar__list">
           {NAV_ITEMS.map((item) => {
-            const active = pathname === item.to;
+            const active = item.to && (
+              pathname === item.to ||
+              (item.to === '/destination' && pathname.startsWith('/destination/'))
+            );
             return (
               <li key={item.label} className="navbar__item">
                 {item.to ? (

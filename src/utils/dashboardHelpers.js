@@ -69,48 +69,165 @@ export function normalizeCashFlow(raw) {
 }
 
 export function normalizeSetupProgress(raw) {
-  const d = unwrap(raw);
-  const steps = Array.isArray(d.steps) ? d.steps.filter((step) => step && typeof step === 'object') : [];
+  const response = unwrap(raw);
+  const d = response.onboarding ?? response.setupProgress ?? response;
+  const progress = d.progress && typeof d.progress === 'object' ? d.progress : {};
+  const setupChecklist = d.setupChecklist ?? response.setupChecklist ?? {};
+  const steps = Array.isArray(progress.steps)
+    ? progress.steps.filter((step) => step && typeof step === 'object')
+    : Array.isArray(d.steps)
+      ? d.steps.filter((step) => step && typeof step === 'object')
+      : [];
+
+  const isCompleteValue = (value) => {
+    if (typeof value === 'boolean') {
+      return value;
+    }
+    return ['true', 'yes', 'complete', 'completed', 'done', 'approved', 'verified']
+      .includes(String(value ?? '').toLowerCase());
+  };
+  const isStepComplete = (step, fallback = false) => {
+    if (typeof step === 'boolean' || typeof step === 'string') {
+      return isCompleteValue(step);
+    }
+    const value = step?.completed ?? step?.isCompleted ?? step?.done;
+    if (value != null) {
+      return isCompleteValue(value);
+    }
+    return ['complete', 'completed', 'done', 'approved', 'verified']
+      .includes(String(step?.status || '').toLowerCase()) || fallback;
+  };
+  const checklistIsComplete = () => {
+    const explicitlyComplete =
+      setupChecklist?.isComplete ??
+      setupChecklist?.completed ??
+      setupChecklist?.complete;
+    if (isCompleteValue(explicitlyComplete) || isStepComplete(setupChecklist)) {
+      return true;
+    }
+    if (Number(
+      setupChecklist?.percent ??
+      setupChecklist?.percentage ??
+      setupChecklist?.progress?.percent
+    ) >= 100) {
+      return true;
+    }
+
+    const checklistSteps = Array.isArray(setupChecklist)
+      ? setupChecklist
+      : Array.isArray(setupChecklist?.steps)
+        ? setupChecklist.steps
+        : [];
+    const checklistStages = [
+      ['income', 'salary', 'source'],
+      ['wallet'],
+      ['beneficiar', 'recipient'],
+      ['split', 'rule'],
+    ];
+    if (checklistSteps.length) {
+      const completion = checklistStages.map((terms) => {
+        const matched = checklistSteps.find((step) => {
+          const name = `${step?.key || ''} ${step?.id || ''} ${step?.title || ''} ${step?.name || ''}`.toLowerCase();
+          return terms.some((term) => name.includes(term));
+        });
+        return matched ? isStepComplete(matched) : false;
+      });
+      if (completion.every(Boolean)) {
+        return true;
+      }
+    }
+
+    const completedNames = Array.isArray(setupChecklist?.completedSteps)
+      ? setupChecklist.completedSteps.map((name) => String(name).toLowerCase())
+      : [];
+    if (completedNames.length && checklistStages.every((terms) =>
+      completedNames.some((name) => terms.some((term) => name.includes(term)))
+    )) {
+      return true;
+    }
+
+    const directStageKeys = [
+      ['income', 'salary', 'incomeSource', 'salaryDateSet'],
+      ['wallet', 'firstWallet', 'hasWallet'],
+      ['beneficiary', 'recipient', 'hasBeneficiary'],
+      ['splitRule', 'rule', 'hasSplitRule'],
+    ];
+    const directCompletion = directStageKeys.map((keys) => {
+      const key = keys.find((candidate) => setupChecklist?.[candidate] != null);
+      return key ? isStepComplete(setupChecklist[key]) : false;
+    });
+    return directCompletion.every(Boolean);
+  };
 
   const findStep = (matcher, fallbackTitle, fallbackDesc, fallbackDone) => {
-    const found = steps.find((s) => matcher(String(s.key || s.id || s.title || '').toLowerCase()));
+    const found = steps.find((s) =>
+      matcher(String(s.key || s.id || s.title || s.label || s.name || '').toLowerCase())
+    );
     return {
       key: found?.key ?? found?.id ?? fallbackTitle.toLowerCase().replace(/\s+/g, '-'),
       title: found?.title ?? found?.label ?? fallbackTitle,
       description: found?.description ?? fallbackDesc,
-      completed: Boolean(found?.completed ?? found?.done ?? fallbackDone),
+      completed: (found ? isStepComplete(found) : false) || fallbackDone,
     };
   };
 
+  const signupCompleted =
+    progress.signupCompleted ??
+    d.signupCompleted ??
+    (d.emailVerified === true && d.passwordSet === true && d.profileCompleted === true);
+  const kycCompleted =
+    progress.kycCompleted ??
+    d.kycCompleted ??
+    (isStepComplete({ status: d.kycStatus }) ||
+      isStepComplete(d.kyc));
+  const setupCompleted =
+    progress.setupCompleted ??
+    d.setupCompleted ??
+    setupChecklist.completed;
   const signupStep = findStep(
     (k) => k.includes('signup') || k.includes('account'),
     'Signup Account',
     'Create your PaySplit account',
-    true
+    signupCompleted == null ? true : isCompleteValue(signupCompleted)
   );
   const kycStep = findStep(
     (k) => k.includes('kyc') || k.includes('verify') || k.includes('id'),
     'Complete KYC',
     'Verify using a government-issued ID',
-    false
+    isCompleteValue(kycCompleted)
   );
-  const checklistStep = findStep(
+  const progressChecklistStep = findStep(
     (k) => k.includes('checklist') || k.includes('setup') || k.includes('income') || k.includes('rule'),
     'Setup Checklist',
     'Add salary source and set your first rule',
-    false
+    isCompleteValue(setupCompleted)
   );
+  const reportedPercent =
+    progress.percent ??
+    progress.percentage ??
+    d.progressPercent ??
+    d.percentage ??
+    d.completionPercentage;
+  const checklistStep = {
+    ...progressChecklistStep,
+    completed: progressChecklistStep.completed ||
+      checklistIsComplete() ||
+      Number(reportedPercent) >= 100,
+  };
 
   const computedPercent =
-    d.percentage ??
-    d.completionPercentage ??
+    reportedPercent ??
     Math.round(
       ([signupStep, kycStep, checklistStep].filter((s) => s.completed).length / 3) * 100
     );
+  const explicitComplete = progress.isComplete ?? d.isComplete;
+  const allTasksComplete = [signupStep, kycStep, checklistStep].every((step) => step.completed);
 
   return {
     percentage: Number.isFinite(Number(computedPercent)) ? Number(computedPercent) : 0,
-    isComplete: Boolean(d.isComplete ?? Number(computedPercent) >= 100),
+    isComplete: explicitComplete == null
+      ? allTasksComplete || Number(computedPercent) >= 100
+      : isCompleteValue(explicitComplete),
     steps: [signupStep, kycStep, checklistStep],
   };
 }

@@ -1,0 +1,15 @@
+.wallet-destinations .page { padding: 0 var(--sp-5) var(--sp-5); }
+.wallet-destinations .page__header { padding: var(--sp-5) var(--sp-4) var(--sp-4); }
+.wallet-destinations .page__title { font-size: var(--fs-2xl); font-weight: 500; line-height: 1.2; }
+.wallet-destinations .breadcrumb { display: flex; flex-wrap: wrap; margin-top: var(--sp-2); font-size: var(--fs-sm); }
+.wallet-destinations .breadcrumb__item + .breadcrumb__item::before { content: '/'; margin: 0 var(--sp-2); color: var(--color-text-subtle); }
+.wallet-destinations .breadcrumb__link { color: var(--color-primary); font-size: inherit; }
+.wallet-destinations .breadcrumb__current { color: var(--color-text-muted); }
+.wallet-destinations .page__card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: var(--sp-4); }
+
+@media (max-width: 1024px) { .wallet-destinations .page { padding: 0 var(--sp-4) var(--sp-4); } .wallet-destinations .page__header { padding-inline: var(--sp-2); } }
+@media (max-width: 768px) {
+  .wallet-destinations .page { padding: 0 var(--sp-3) var(--sp-3); }
+  .wallet-destinations .page__card { border-radius: var(--radius-xl); padding: var(--sp-3); }
+  .wallet-destinations .page__title { font-size: var(--fs-xl); }
+}

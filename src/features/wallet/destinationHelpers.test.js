@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { normalizeBeneficiary, normalizeWallet } from './destinationHelpers.js';
+
+test('preserves each supported wallet accent color for card styling', () => {
+  for (const accentColor of ['green', 'orange', 'purple', 'blue', 'red', 'yellow', 'teal', 'pink']) {
+    const wallet = normalizeWallet({ id: 'wallet-1', accentColor });
+
+    assert.equal(wallet.tone, accentColor);
+    assert.equal(wallet.accentColor, accentColor);
+  }
+});
+
+test('uses green styling when the wallet accent color is unsupported', () => {
+  const wallet = normalizeWallet({ id: 'wallet-1', accentColor: 'unknown' });
+
+  assert.equal(wallet.tone, 'green');
+  assert.equal(wallet.accentColor, 'green');
+});
+
+test('selects wallet icons from the selected category', () => {
+  const categoryIcons = [
+    ['Vacation', 'plane'],
+    ['Emergency', 'activity'],
+    ['Investment', 'wallet'],
+    ['Savings', 'piggyBank'],
+    ['Food & Drinks', 'utensils'],
+    ['Salary', 'briefcase'],
+  ];
+
+  for (const [category, icon] of categoryIcons) {
+    assert.equal(normalizeWallet({ category }).icon, icon);
+  }
+});
+
+test('uses the wallet icon for unrecognized categories', () => {
+  assert.equal(normalizeWallet({ category: 'Other' }).icon, 'wallet');
+});
+
+test('normalizes account numbers from supported beneficiary response fields', () => {
+  const responseShapes = [
+    { account_number: '0123456789' },
+    { account: '0123456789' },
+    { account: { accountNumber: '0123456789' } },
+  ];
+
+  for (const response of responseShapes) {
+    const beneficiary = normalizeBeneficiary({ id: 'beneficiary-1', ...response });
+
+    assert.equal(beneficiary.accountNumber, '0123456789');
+    assert.equal(beneficiary.account, '••••6789');
+  }
+});
+
+test('displays the masked account number returned by the beneficiary list API', () => {
+  const beneficiary = normalizeBeneficiary({
+    id: 'beneficiary-1',
+    maskedAccountNumber: '*****5968',
+  });
+
+  assert.equal(beneficiary.account, '*****5968');
+  assert.equal(beneficiary.accountNumber, '');
+});
