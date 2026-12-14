@@ -25,6 +25,26 @@
   font-size: var(--fs-16);
 }
 
+.dashboard-app .partition__rules:hover,
+.dashboard-app .partition__total-link:hover {
+  color: var(--color-primary);
+}
+
+.dashboard-app .partition__total-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.dashboard-app .partition__total-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .dashboard-app .partition__panel {
   display: flex;
   align-items: center;

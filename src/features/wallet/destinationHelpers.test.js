@@ -37,6 +37,17 @@ test('uses the wallet icon for unrecognized categories', () => {
   assert.equal(normalizeWallet({ category: 'Other' }).icon, 'wallet');
 });
 
+test('preserves the normalized wallet balance in kobo for dashboard totals', () => {
+  const wallet = normalizeWallet({
+    id: 'wallet-1',
+    availableBalanceKobo: 125000,
+    targetAmountKobo: 500000,
+  });
+
+  assert.equal(wallet.balanceKobo, 125000);
+  assert.equal(wallet.noTarget, false);
+});
+
 test('normalizes account numbers from supported beneficiary response fields', () => {
   const responseShapes = [
     { account_number: '0123456789' },

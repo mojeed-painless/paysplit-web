@@ -161,6 +161,7 @@ export function normalizeWallet(wallet) {
     ...wallet,
     id: getId(wallet, 'wallet'),
     name: wallet?.name || wallet?.walletName || 'Wallet',
+    balanceKobo: balance,
     category,
     categoryId: wallet?.categoryId ?? wallet?.category?.id ?? wallet?.category?._id ?? '',
     accentColor: tone,

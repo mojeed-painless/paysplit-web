@@ -62,6 +62,24 @@
   justify-content: space-between;
 }
 
+.dashboard-app .stat__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.dashboard-app .stat__action:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-app .stat__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .dashboard-app .stat__title {
   font-size: var(--fs-14);
   font-weight: 400;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { dashboardApi } from '../api/dashboard';
 import { salaryAccountApi } from '../api/salaryAccount';
 import { setupApi } from '../api/setup';
@@ -17,8 +17,10 @@ export function useDashboardData({ from = '', to = '' } = {}) {
   const [salaryAccount, setSalaryAccount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const requestId = useRef(0);
 
   const loadDashboard = useCallback(async () => {
+    const currentRequestId = ++requestId.current;
     setLoading(true);
     setError('');
 
@@ -28,6 +30,8 @@ export function useDashboardData({ from = '', to = '' } = {}) {
       setupApi.getProgress().then(normalizeSetupProgress),
       salaryAccountApi.getSalaryAccount().then(normalizeSalaryAccount),
     ]);
+
+    if (currentRequestId !== requestId.current) return;
 
     if (summaryRes.status === 'fulfilled') {
       setSummary(summaryRes.value);
@@ -55,6 +59,9 @@ export function useDashboardData({ from = '', to = '' } = {}) {
 
   useEffect(() => {
     loadDashboard();
+    return () => {
+      requestId.current += 1;
+    };
   }, [loadDashboard]);
 
   return {

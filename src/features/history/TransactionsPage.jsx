@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Upload } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { transactionsApi } from '../../api/transactions.js';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
 import PageShell from './components/PageShell.jsx';
@@ -31,6 +31,7 @@ function getTransactionError(error, fallback) {
 
 export default function TransactionsPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -45,6 +46,16 @@ export default function TransactionsPage() {
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState('');
   const [retryDetails, setRetryDetails] = useState(0);
+
+  useEffect(() => {
+    const transactionId = location.state?.transactionId;
+    if (!transactionId) return;
+
+    setDetailsLoading(true);
+    setDetailsError('');
+    setSelected({ id: String(transactionId) });
+    navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
+  }, [location.pathname, location.search, location.state, navigate]);
 
   useEffect(() => {
     let active = true;

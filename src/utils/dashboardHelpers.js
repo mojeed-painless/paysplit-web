@@ -9,8 +9,53 @@ function unwrap(res) {
     : res || {};
 }
 
+function getDashboardSummary(raw) {
+  const payload = unwrap(raw);
+  const summaryKeys = [
+    'salaryAccountBalance',
+    'unallocatedBalance',
+    'balance',
+    'splitAllocation',
+    'allocatedAmount',
+    'activeRulesCount',
+    'activeSplitRules',
+    'totalInWallets',
+    'walletsBalance',
+    'totalVaults',
+    'nextSplitRunDate',
+    'expectedNextSplitRunDate',
+    'expectedNextSplitRun',
+    'fundStatus',
+    'fundingStatus',
+    'accountDetails',
+    'partition',
+  ];
+  const candidates = [
+    payload?.summary,
+    payload?.dashboardSummary,
+    payload?.dashboard,
+    payload?.data?.summary,
+    payload?.data?.dashboardSummary,
+    payload?.data?.dashboard,
+    payload?.result?.summary,
+    payload?.result?.dashboardSummary,
+    payload?.result?.dashboard,
+    payload?.data,
+    payload?.result,
+    payload,
+  ];
+
+  const isObject = (candidate) =>
+    candidate &&
+    typeof candidate === 'object' &&
+    !Array.isArray(candidate);
+  return candidates.find((candidate) =>
+    isObject(candidate) && summaryKeys.some((key) => candidate[key] !== undefined)
+  ) || candidates.find(isObject) || {};
+}
+
 export function normalizeDashboardSummary(raw) {
-  const d = unwrap(raw);
+  const d = getDashboardSummary(raw);
   return {
     salaryAccountBalanceKobo: toFiniteNumber(
       d.salaryAccountBalance ?? d.unallocatedBalance ?? d.balance ?? 0
@@ -27,8 +72,12 @@ export function normalizeDashboardSummary(raw) {
     ),
     activeWalletsCount: toFiniteNumber(d.activeWalletsCount ?? d.walletsCount ?? 0),
     targetPocketsCount: toFiniteNumber(d.targetPocketsCount ?? d.pocketsCount ?? 0),
-    nextSplitRunDate: d.nextSplitRunDate ?? d.expectedNextSplitRun ?? null,
-    fundStatus: String(d.fundStatus ?? 'Insufficient'),
+    nextSplitRunDate:
+      d.nextSplitRunDate ??
+      d.expectedNextSplitRunDate ??
+      d.expectedNextSplitRun ??
+      null,
+    fundStatus: String(d.fundStatus ?? d.fundingStatus ?? ''),
     accountDetails: {
       accountNumber: String(d.accountNumber ?? d.virtualAccount?.accountNumber ?? ''),
       accountName: String(d.accountName ?? d.virtualAccount?.accountName ?? ''),
@@ -43,6 +92,34 @@ export function normalizeDashboardSummary(raw) {
       ),
     },
   };
+}
+
+export function getNextPaydayDate(paydayDay, now = new Date()) {
+  const day = Number(paydayDay);
+  if (!Number.isInteger(day) || day < 1 || day > 31) return null;
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  let year = Number(values.year);
+  let month = Number(values.month);
+  const currentDay = Number(values.day);
+  let targetDay = Math.min(day, new Date(Date.UTC(year, month, 0)).getUTCDate());
+
+  if (targetDay < currentDay) {
+    month += 1;
+    if (month > 12) {
+      year += 1;
+      month = 1;
+    }
+    targetDay = Math.min(day, new Date(Date.UTC(year, month, 0)).getUTCDate());
+  }
+
+  return `${year}-${String(month).padStart(2, '0')}-${String(targetDay).padStart(2, '0')}`;
 }
 
 export function normalizeCashFlow(raw) {

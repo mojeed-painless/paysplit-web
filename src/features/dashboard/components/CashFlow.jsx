@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { MONTHS, Y_LABELS } from '../data.js';
 import './CashFlow.css';
 
+const RANGE_OPTIONS = [
+  { days: 7, label: 'Last 7 days' },
+  { days: 30, label: 'Last 30 days' },
+  { days: 90, label: 'Last 90 days' },
+];
 const AXIS_FACTORS = [1, 2 / 3, 1 / 3, 0, -1 / 3, -2 / 3, -1];
 const axisFormatter = new Intl.NumberFormat('en-NG', {
   style: 'currency',
@@ -15,10 +20,23 @@ function formatChartLabel(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
 
-  return new Intl.DateTimeFormat('en-NG', { day: '2-digit', month: 'short' }).format(date);
+  return new Intl.DateTimeFormat('en-NG', {
+    day: '2-digit',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(date);
 }
 
-export default function CashFlow({ total, deltaLabel, series = [], empty }) {
+export default function CashFlow({
+  total,
+  deltaLabel,
+  series = [],
+  empty,
+  rangeLabel: selectedRangeLabel,
+  rangeDays,
+  onRangeChange,
+}) {
+  const [rangeMenuOpen, setRangeMenuOpen] = useState(false);
   const maxAmount = Math.max(
     0,
     ...series.flatMap((point) => [
@@ -27,15 +45,13 @@ export default function CashFlow({ total, deltaLabel, series = [], empty }) {
     ])
   );
   const hasChartData = !empty && maxAmount > 0;
-  const labels = hasChartData
-    ? series.map((point) => formatChartLabel(point.label || point.id))
-    : MONTHS;
+  const labels = hasChartData ? series.map((point) => formatChartLabel(point.label || point.id)) : [];
   const axisLabels = hasChartData
     ? AXIS_FACTORS.map((factor) => axisFormatter.format((maxAmount / 100) * factor))
-    : Y_LABELS;
-  const rangeLabel = hasChartData && series.length > 1
+    : [];
+  const displayRangeLabel = hasChartData && series.length > 1
     ? `${formatChartLabel(series[0].label)} - ${formatChartLabel(series[series.length - 1].label)}`
-    : 'Dec 01 - Dec 09';
+    : selectedRangeLabel;
   const barHeight = (amount) => `${(Math.abs(amount) / maxAmount) * 41.4}%`;
 
   return (
@@ -58,9 +74,36 @@ export default function CashFlow({ total, deltaLabel, series = [], empty }) {
             <li className="cashflow__legend-item cashflow__legend-item--wallets">Wallets</li>
             <li className="cashflow__legend-item cashflow__legend-item--bene">Beneficiaries</li>
           </ul>
-          <button type="button" className="cashflow__range">
-            {rangeLabel} <ChevronDown size={16} strokeWidth={1.75} />
-          </button>
+          <div className="cashflow__range-wrap">
+            <button
+              type="button"
+              className="cashflow__range"
+              aria-label="Select cash flow date range"
+              aria-expanded={rangeMenuOpen}
+              onClick={() => setRangeMenuOpen((open) => !open)}
+            >
+              {displayRangeLabel} <ChevronDown size={16} strokeWidth={1.75} />
+            </button>
+            {rangeMenuOpen && (
+              <div className="cashflow__range-menu" role="menu" aria-label="Cash flow date range">
+                {RANGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.days}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={rangeDays === option.days}
+                    className={rangeDays === option.days ? 'cashflow__range-option cashflow__range-option--active' : 'cashflow__range-option'}
+                    onClick={() => {
+                      onRangeChange(option.days);
+                      setRangeMenuOpen(false);
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -71,33 +114,39 @@ export default function CashFlow({ total, deltaLabel, series = [], empty }) {
           ))}
         </ul>
 
-        <div className="cashflow__plot" role="img" aria-label="Monthly wallet and beneficiary cash flow">
-          <span className="cashflow__zero" />
-          <ol
-            className="cashflow__cols"
-            style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}
-          >
-            {labels.map((label, i) => {
-              const point = hasChartData ? series[i] : null;
-              return (
-                <li key={point?.id ?? label} className="cashflow__col">
-                  {point && point.walletsKobo !== 0 && (
-                    <span
-                      className="cashflow__bar cashflow__bar--pos"
-                      style={{ height: barHeight(point.walletsKobo) }}
-                    />
-                  )}
-                  {point && point.beneficiariesKobo !== 0 && (
-                    <span
-                      className="cashflow__bar cashflow__bar--neg"
-                      style={{ height: barHeight(point.beneficiariesKobo) }}
-                    />
-                  )}
-                  <span className="cashflow__x">{label}</span>
-                </li>
-              );
-            })}
-          </ol>
+        <div className="cashflow__plot" role="img" aria-label="Wallet and beneficiary cash flow for the selected date range">
+          {hasChartData ? (
+            <>
+              <span className="cashflow__zero" />
+              <ol
+                className="cashflow__cols"
+                style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}
+              >
+                {labels.map((label, i) => {
+                  const point = series[i];
+                  return (
+                    <li key={point?.id ?? label} className="cashflow__col">
+                      {point && point.walletsKobo !== 0 && (
+                        <span
+                          className="cashflow__bar cashflow__bar--pos"
+                          style={{ height: barHeight(point.walletsKobo) }}
+                        />
+                      )}
+                      {point && point.beneficiariesKobo !== 0 && (
+                        <span
+                          className="cashflow__bar cashflow__bar--neg"
+                          style={{ height: barHeight(point.beneficiariesKobo) }}
+                        />
+                      )}
+                      <span className="cashflow__x">{label}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          ) : (
+            <p className="cashflow__empty" role="status">No cash flow data for this period.</p>
+          )}
         </div>
       </div>
     </section>

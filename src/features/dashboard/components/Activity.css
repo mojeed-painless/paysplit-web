@@ -131,6 +131,23 @@
   color: var(--color-primary);
 }
 
+.dashboard-app .activity__amount--out {
+  color: var(--color-danger);
+}
+
+.dashboard-app .activity__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.dashboard-app .activity__open:hover {
+  background: var(--color-primary-soft);
+}
+
 .dashboard-app .activity__go {
   text-align: right;
 }
@@ -147,6 +164,11 @@
 .dashboard-app .activity__foot .link {
   display: inline-flex;
   align-items: center;
+}
+
+.dashboard-app .activity__foot button.link {
+  gap: var(--space-4);
+  color: var(--color-primary);
 }
 
 .dashboard-app .activity__empty {

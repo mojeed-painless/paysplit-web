@@ -1,18 +1,38 @@
 import { Bell, ChevronRight, Plus, Upload } from 'lucide-react';
 import './DashboardHero.css';
 
-export default function DashboardHero({ notification, firstName = 'there', onCreateWallet }) {
+export default function DashboardHero({
+  notification,
+  firstName = 'there',
+  onCreateWallet,
+  onViewNotification,
+  onExport,
+  exporting = false,
+}) {
+  const now = new Date();
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Africa/Lagos',
+  }).format(now));
+  const greeting = hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening';
+  const date = new Intl.DateTimeFormat('en-NG', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'Africa/Lagos',
+  }).format(now);
+
   return (
     <section className="dashboard-hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
 
       <div className="hero__greeting">
         <h1 id="hero-title" className="hero__title">
-          Good Afternoon, {firstName}!
+          Good {greeting}, {firstName}!
         </h1>
-        <p className="hero__date">
-          Saturday, <span>December 25th, 2025</span>
-        </p>
+        <p className="hero__date">{date}</p>
       </div>
       <aside className="hero__notice" aria-label="Notification">
         <div className="hero__notice-container">
@@ -21,9 +41,9 @@ export default function DashboardHero({ notification, firstName = 'there', onCre
               <Bell size={14} strokeWidth={1.75} />
               Notification
             </span>
-            <span className="hero__notice-view" aria-disabled="true" title="Notifications are coming soon">
+            <button type="button" className="hero__notice-view" onClick={onViewNotification}>
               View <ChevronRight size={14} strokeWidth={1.75} />
-            </span>
+            </button>
           </div>
           <p className="hero__notice-text">{notification}</p>
           <div className="hero__dots" aria-hidden="true">
@@ -35,8 +55,14 @@ export default function DashboardHero({ notification, firstName = 'there', onCre
       </aside>
 
       <div className="hero__actions">
-        <button type="button" className="hero__btn hero__btn--ghost">
-          Export <Upload size={16} strokeWidth={1.75} />
+        <button
+          type="button"
+          className="hero__btn hero__btn--ghost"
+          onClick={onExport}
+          disabled={exporting}
+          aria-busy={exporting}
+        >
+          {exporting ? 'Exporting…' : 'Export'} <Upload size={16} strokeWidth={1.75} />
         </button>
         <button type="button" className="hero__btn hero__btn--primary" onClick={onCreateWallet}>
           <Plus size={16} strokeWidth={1.75} /> Create Wallet

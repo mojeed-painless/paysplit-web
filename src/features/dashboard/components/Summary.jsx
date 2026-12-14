@@ -1,21 +1,25 @@
-import { ArrowUp, ChevronRight, Eye, EyeOff } from 'lucide-react';
+import { ChevronRight, Eye, EyeOff } from 'lucide-react';
 import './Summary.css';
 
-function StatCard({ title, value, left, right, rightTone, status }) {
+function StatCard({ title, value, left, right, status, onClick }) {
   return (
     <article className="stat">
       <header className="stat__head">
         <h3 className="stat__title">{title}</h3>
-        <ChevronRight size={18} strokeWidth={1.75} />
+        <button
+          type="button"
+          className="stat__action"
+          aria-label={`View ${title.toLowerCase()}`}
+          onClick={onClick}
+        >
+          <ChevronRight size={18} strokeWidth={1.75} />
+        </button>
       </header>
       <p className="stat__value">{value}</p>
       <footer className="stat__foot">
         <span className="stat__left">{left}</span>
         {right && (
-          <span className={`stat__right ${rightTone ? `stat__right--${rightTone}` : ''}`}>
-            {rightTone === 'up' && <ArrowUp size={12} strokeWidth={2} />}
-            {right}
-          </span>
+          <span className="stat__right">{right}</span>
         )}
         {status && <span className="pill pill--danger">{status}</span>}
       </footer>
@@ -23,7 +27,15 @@ function StatCard({ title, value, left, right, rightTone, status }) {
   );
 }
 
-export default function Summary({ data, hidden, onToggle, onViewAccount, user }) {
+export default function Summary({
+  data,
+  hidden,
+  onToggle,
+  onViewAccount,
+  onViewSplitRules,
+  onViewWallets,
+  user,
+}) {
   const fullName = user?.fullName || [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.name || '—';
   const maskedAccount = user?.maskedAccount || (user?.accountNumber ? `*****${user.accountNumber.slice(-4)}` : '—');
 
@@ -56,19 +68,21 @@ export default function Summary({ data, hidden, onToggle, onViewAccount, user })
           value={data.splitAllocation.value}
           left={data.splitAllocation.left}
           right={data.splitAllocation.right}
-          rightTone={data.splitAllocation.right ? 'up' : undefined}
+          onClick={onViewSplitRules}
         />
         <StatCard
           title="Total in Wallets"
           value={data.totalWallets.value}
           left={data.totalWallets.left}
           right={data.totalWallets.right}
+          onClick={onViewWallets}
         />
         <StatCard
           title="Expected Next Split Run"
           value={data.nextRun.value}
           left={data.nextRun.left}
           status={data.nextRun.status}
+          onClick={onViewSplitRules}
         />
       </div>
     </section>
