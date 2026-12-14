@@ -19,6 +19,29 @@
   font-weight: 400;
 }
 
+.dashboard-app .wallets__view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dashboard-app .wallets__view-all:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-app .wallets__view-all:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .dashboard-app .wallets__list {
   display: flex;
   flex-direction: column;
@@ -51,6 +74,26 @@
   background: var(--color-wallet-purple-bg);
 }
 
+.dashboard-app .wallets__item--blue {
+  background: #eaf5ff;
+}
+
+.dashboard-app .wallets__item--red {
+  background: #fdeeee;
+}
+
+.dashboard-app .wallets__item--yellow {
+  background: #fff9db;
+}
+
+.dashboard-app .wallets__item--teal {
+  background: #e6fffb;
+}
+
+.dashboard-app .wallets__item--pink {
+  background: #fff0f6;
+}
+
 .dashboard-app .wallets__icon {
   display: inline-flex;
   align-items: center;
@@ -71,6 +114,26 @@
 
 .dashboard-app .wallets__item--purple .wallets__icon {
   background: var(--color-wallet-purple);
+}
+
+.dashboard-app .wallets__item--blue .wallets__icon {
+  background: #33a5f7;
+}
+
+.dashboard-app .wallets__item--red .wallets__icon {
+  background: #e5484d;
+}
+
+.dashboard-app .wallets__item--yellow .wallets__icon {
+  background: #d69e00;
+}
+
+.dashboard-app .wallets__item--teal .wallets__icon {
+  background: #0f9f8f;
+}
+
+.dashboard-app .wallets__item--pink .wallets__icon {
+  background: #e64980;
 }
 
 .dashboard-app .wallets__text {

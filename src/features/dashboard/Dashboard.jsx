@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
+import { walletsApi } from '../../api/wallets.js';
 import Activity from './components/Activity.jsx';
 import CashFlow from './components/CashFlow.jsx';
 import DashboardHero from './components/DashboardHero.jsx';
@@ -12,6 +13,8 @@ import { EMPTY } from './data.js';
 import { useDashboardData } from '../../hooks/useDashboardData.js';
 import { getKycStatusLabel } from '../../utils/kycHelpers.js';
 import { formatNaira } from '../../utils/money.js';
+import { getCollection, normalizeWallet } from '../wallet/destinationHelpers.js';
+import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
 
 function formatRunDate(value) {
   if (!value) return '—';
@@ -36,6 +39,23 @@ export default function Dashboard() {
     navigate('/destination', { state: { openCreateWallet: true } });
   const [modal, setModal] = useState(() => params.get('modal'));
   const [hidden, setHidden] = useState(false);
+  const [wallets, setWallets] = useState([]);
+  const [walletsLoading, setWalletsLoading] = useState(true);
+  const [walletsError, setWalletsError] = useState('');
+  const loadWallets = useCallback(async () => {
+    setWalletsLoading(true);
+    setWalletsError('');
+    try {
+      const response = await walletsApi.list();
+      setWallets(
+        getCollection(response, ['wallets', 'items'], 'wallet').map(normalizeWallet),
+      );
+    } catch (loadError) {
+      setWalletsError(getFriendlyErrorMessage(loadError, 'Unable to load wallets.'));
+    } finally {
+      setWalletsLoading(false);
+    }
+  }, []);
   const {
     summary,
     cashFlow,
@@ -45,6 +65,9 @@ export default function Dashboard() {
     error,
     refresh,
   } = useDashboardData();
+  useEffect(() => {
+    loadWallets();
+  }, [loadWallets]);
   useEffect(() => {
     if (salaryAccount) {
       setSalaryAccount(salaryAccount);
@@ -199,11 +222,19 @@ export default function Dashboard() {
                 empty={emptyPreview}
               />
               <Wallets
-                items={[]}
+                items={emptyPreview ? [] : wallets.map((wallet) => ({
+                  id: wallet.id,
+                  name: wallet.name,
+                  tag: wallet.category,
+                  amount: wallet.balance,
+                  icon: wallet.icon,
+                  tone: wallet.tone,
+                }))}
                 onCreateWallet={openCreateWallet}
-                unavailable={
-                  !emptyPreview && (!summary || summary.activeWalletsCount > 0)
-                }
+                loading={walletsLoading && !emptyPreview}
+                error={emptyPreview ? '' : walletsError}
+                onRetry={loadWallets}
+                onViewAll={() => navigate('/destination')}
               />
             </div>
           </div>
