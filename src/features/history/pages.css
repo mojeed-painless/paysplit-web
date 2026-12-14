@@ -1,0 +1,16 @@
+.wallet-destinations .panel { background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 0 var(--sp-2) var(--sp-2); }
+.wallet-destinations .panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; min-height: 58px; padding: var(--sp-2) var(--sp-4); }
+.wallet-destinations .panel__title { font-size: var(--fs-lg); font-weight: 400; }
+.wallet-destinations .panel__tools { display: flex; align-items: center; gap: var(--sp-2); }
+.wallet-destinations.transaction-history .segmented__item--active { background: #fff; }
+.wallet-destinations .panel__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-3) var(--sp-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wallet-destinations .btn--xl { height: 60px; min-width: 205px; padding: 0 var(--sp-4); border-radius: var(--radius-md); font-size: 15px; }
+.wallet-destinations .transaction-history__empty { display: grid; min-height: 120px; place-items: center; padding: var(--sp-4); color: var(--color-text-subtle); text-align: center; }
+.wallet-destinations .transaction-history__error { margin: 0 0 var(--sp-3); color: var(--color-danger); }
+
+@media (max-width: 768px) {
+  .wallet-destinations .panel { border-radius: var(--radius-lg); }
+  .wallet-destinations .panel__head { padding-inline: var(--sp-3); }
+  .wallet-destinations .panel__tools { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .wallet-destinations .btn--xl { height: 48px; min-width: 0; }
+}

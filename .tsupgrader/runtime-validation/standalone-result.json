@@ -1,8 +1,8 @@
 {
-  "planHash": "64b031fecc954fb1e515132464012bcc4d112252019753014fc955df95378c20",
+  "planHash": "b1df64374caa357b6a6d8fc7f347c21a563f513ded5240db4f54f058adbf16a0",
   "phase": "standalone",
-  "recordedAtUtc": "2026-12-14T06:07:53.4626631Z",
-  "retryCount": 0,
+  "recordedAtUtc": "2026-12-14T10:40:12.0757706Z",
+  "retryCount": 3,
   "resetBaseline": false,
   "complete": true,
   "result": {
@@ -19,41 +19,32 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2392 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                             0.76 kB \u2502 gzip:   0.40 kB\r\ndist/assets/stepper-image-B9_9h48C.png  1,559.67 kB\r\ndist/assets/index-DF6KkSYx.css             83.08 kB \u2502 gzip:  13.96 kB\r\ndist/assets/index-DF38eol3.js             383.18 kB \u2502 gzip: 118.20 kB\r\n\r\n\u001B[32m\u2713 built in 5.72s\u001B[39m\r\n",
-        "durationMs": 9055
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2402 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                             0.76 kB \u2502 gzip:   0.40 kB\r\ndist/assets/stepper-image-B9_9h48C.png  1,559.67 kB\r\ndist/assets/index-mUKllkyn.css             89.65 kB \u2502 gzip:  14.84 kB\r\ndist/assets/index--4XS_FrR.js             398.73 kB \u2502 gzip: 121.95 kB\r\n\r\n\u001B[32m\u2713 built in 7.88s\u001B[39m\r\n",
+        "durationMs": 10545
       },
       {
         "name": "tests-pass",
         "kind": "process",
-        "verificationMethod": "test-results",
-        "passed": true,
-        "timedOut": false,
-        "skipped": false,
-        "skippedReason": null,
-        "exitCode": 0,
-        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 test\r\n\u003E node --test --test-reporter=tap\r\n\r\nTAP version 13\r\n# Subtest: uses supported default colors when the API returns no supported options\r\nok 1 - uses supported default colors when the API returns no supported options\r\n  ---\r\n  duration_ms: 3.7043\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes supported colors from the API response\r\nok 2 - normalizes supported colors from the API response\r\n  ---\r\n  duration_ms: 1.4808\r\n  type: \u0027test\u0027\r\n  ...\r\n1..2\r\n# tests 2\r\n# suites 0\r\n# pass 2\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 1172.3555\r\n",
-        "durationMs": 4974,
-        "testResults": {
-          "testFramework": "unknown",
-          "runnerDetectedFrom": "none",
-          "testsTotal": 0,
-          "testsPassed": 0,
-          "testsFailed": 0,
-          "testsSkipped": 0,
-          "parseFailed": true
-        }
-      },
-      {
-        "name": "home-route-serves",
-        "kind": "http-probe",
-        "verificationMethod": "http-status",
+        "verificationMethod": "exit-code",
         "passed": false,
         "timedOut": false,
         "skipped": false,
         "skippedReason": null,
         "exitCode": 1,
-        "outputSample": "server exited before responding (exit=1)\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5173 --strictPort\r\n\r\n\u001B[31merror when starting dev server:\r\n  Plugin: \u001B[35mvite:command-lock\u001B[31m\r\n  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 4900).\r\n  Pass --bypass-lock to bypass this check.\r\n      at scanCommandLocks (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:741:9)\r\n      at async Object.publish (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:808:4)\r\n      at async BasicMinimalPluginContext.configureServer (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:852:3)\r\n      at async applyMiddlewares (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/chunks/node.js:26114:84)\r\n      at async _createServer (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/chunks/node.js:26026:3)\r\n      at async CAC.\u003Canonymous\u003E (file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/node_modules/vite/dist/node/cli.js:965:18) {\r\n    plugin: \u0027vite:command-lock\u0027,\r\n    hook: \u0027configureServer\u0027\r\n  }\u001B[39m\r\n",
-        "durationMs": 5183
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 test\r\n\u003E node --test --test-reporter=tap\r\n\r\nTAP version 13\r\n# file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/src/api/client.js:4\r\n#   import.meta.env.VITE_API_BASE_URL ||\r\n#                   ^\r\n# TypeError: Cannot read properties of undefined (reading \u0027VITE_API_BASE_URL\u0027)\r\n#     at file:///C:/Users/lenovo/Documents/New%20folder/PAINLESS%20CODE%20ACADEMY/REACT__PROJECTS/paysplit-web/src/api/client.js:4:19\r\n#     at ModuleJob.run (node:internal/modules/esm/module_job:327:25)\r\n#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:663:26)\r\n#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)\r\n# Node.js v24.1.0\r\n# Subtest: src\\\\api\\\\transactions.test.js\r\nnot ok 1 - src\\\\api\\\\transactions.test.js\r\n  ---\r\n  duration_ms: 3149.073\r\n  type: \u0027test\u0027\r\n  location: \u0027C:\\\\Users\\\\lenovo\\\\Documents\\\\New folder\\\\PAINLESS CODE ACADEMY\\\\REACT__PROJECTS\\\\paysplit-web\\\\src\\\\api\\\\transactions.test.js:1:1\u0027\r\n  failureType: \u0027testCodeFailure\u0027\r\n  exitCode: 1\r\n  signal: ~\r\n  error: \u0027test failed\u0027\r\n  code: \u0027ERR_TEST_FAILURE\u0027\r\n  ...\r\n# Subtest: uses supported default colors when the API returns no supported options\r\nok 2 - uses supported default colors when the API returns no supported options\r\n  ---\r\n  duration_ms: 3.9903\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes supported colors from the API response\r\nok 3 - normalizes supported colors from the API response\r\n  ---\r\n  duration_ms: 2.0651\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes signed transaction amounts and status for the history table\r\nok 4 - normalizes signed transaction amounts and status for the history table\r\n  ---\r\n  duration_ms: 60.0021\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes transaction destination, category, reference and Lagos timestamp\r\nok 5 - normalizes transaction destination, category, reference and Lagos timestamp\r\n  ---\r\n  duration_ms: 18.0479\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: extracts additional receipt metadata for the details drawer\r\nok 6 - extracts additional receipt metadata for the details drawer\r\n  ---\r\n  duration_ms: 3.0857\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: preserves each supported wallet accent color for card styling\r\nok 7 - preserves each supported wallet accent color for card styling\r\n  ---\r\n  duration_ms: 107.113\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: uses green styling when the wallet accent color is unsupported\r\nok 8 - uses green styling when the wallet accent color is unsupported\r\n  ---\r\n  duration_ms: 1.6798\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: selects wallet icons from the selected category\r\nok 9 - selects wallet icons from the selected category\r\n  ---\r\n  duration_ms: 4.282\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: uses the wallet icon for unrecognized categories\r\nok 10 - uses the wallet icon for unrecognized categories\r\n  ---\r\n  duration_ms: 1.0149\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: normalizes account numbers from supported beneficiary response fields\r\nok 11 - normalizes account numbers from supported beneficiary response fields\r\n  ---\r\n  duration_ms: 1.5917\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: displays the masked account number returned by the beneficiary list API\r\nok 12 - displays the masked account number returned by the beneficiary list API\r\n  ---\r\n  duration_ms: 0.7579\r\n  type: \u0027test\u0027\r\n  ...\r\n1..12\r\n# tests 12\r\n# suites 0\r\n# pass 11\r\n# fail 1\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 4864.1482\r\n",
+        "durationMs": 10099
+      },
+      {
+        "name": "home-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/png\u0022 href=\u0022/paysplit-logo.png\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022 /\u003E\n    \u003Ctitle\u003Epaysplit-web\u003C/title\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600\u0026family=Poppins:wght@400;500;600\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E paysplit-auth@1.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5180 --strictPort --bypass-lock\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.4.2\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m1104\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5180\u001B[22m/\u001B[39m\r\n\u001B[2m11:40:03 AM\u001B[22m \u001B[36m\u001B[1m[vite]\u001B[22m\u001B[39m \u001B[90m\u001B[2m(client)\u001B[22m\u001B[39m [optimizer] scanning dependencies...\r\n\u001B[2m11:40:05 AM\u001B[22m \u001B[36m\u001B[1m[vite]\u001B[22m\u001B[39m \u001B[90m\u001B[2m(client)\u001B[22m\u001B[39m [optimizer] bundling dependencies...\r\n",
+        "durationMs": 12590
       }
     ],
     "executions": [
@@ -74,10 +65,10 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 33800,
+          "RootProcessId": 51032,
           "Completed": true,
-          "ProcessesObserved": 7,
-          "ProcessesTerminated": 1,
+          "ProcessesObserved": 6,
+          "ProcessesTerminated": 0,
           "Failure": null
         }
       },
@@ -97,9 +88,9 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 34052,
+          "RootProcessId": 39380,
           "Completed": true,
-          "ProcessesObserved": 8,
+          "ProcessesObserved": 11,
           "ProcessesTerminated": 1,
           "Failure": null
         }
@@ -114,8 +105,9 @@
           "--host",
           "127.0.0.1",
           "--port",
-          "5173",
-          "--strictPort"
+          "5180",
+          "--strictPort",
+          "--bypass-lock"
         ],
         "cwd": "C:\\Users\\lenovo\\Documents\\New folder\\PAINLESS CODE ACADEMY\\REACT__PROJECTS\\paysplit-web",
         "env": {},
@@ -127,10 +119,10 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.3.0",
         "cleanup": {
-          "RootProcessId": 33364,
+          "RootProcessId": 47220,
           "Completed": true,
           "ProcessesObserved": 7,
-          "ProcessesTerminated": 0,
+          "ProcessesTerminated": 5,
           "Failure": null
         }
       }

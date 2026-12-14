@@ -41,7 +41,7 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => response.data,
+  (response) => response.config.responseType === 'blob' ? response : response.data,
   (error) => {
     const status = error.response?.status;
     const data = error.response?.data;

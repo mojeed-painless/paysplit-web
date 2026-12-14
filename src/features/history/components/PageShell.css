@@ -1,0 +1,8 @@
+.wallet-destinations .page__header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-4); }
+.wallet-destinations .page__actions { flex: none; }
+
+@media (max-width: 768px) {
+  .wallet-destinations .page__header { flex-wrap: wrap; }
+  .wallet-destinations .page__actions { width: 100%; }
+  .wallet-destinations .page__actions .btn { width: 100%; }
+}

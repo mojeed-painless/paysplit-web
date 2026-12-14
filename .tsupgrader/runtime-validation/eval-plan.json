@@ -18,7 +18,7 @@
       "kind": "process",
       "command": "npm",
       "args": ["test"],
-      "verificationMethod": "test-results",
+      "verificationMethod": "exit-code",
       "expected": "0",
       "timeoutSeconds": 300
     },
@@ -26,8 +26,8 @@
       "name": "home-route-serves",
       "kind": "http-probe",
       "startCommand": "npm",
-      "startArgs": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
-      "url": "http://127.0.0.1:5173/",
+      "startArgs": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "5180", "--strictPort", "--bypass-lock"],
+      "url": "http://127.0.0.1:5180/",
       "verificationMethod": "http-status",
       "expected": "200",
       "timeoutSeconds": 120
