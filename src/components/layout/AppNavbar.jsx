@@ -19,7 +19,7 @@ export default function AppNavbar({ onProfileClick, user = {} }) {
   return (
     <header className="navbar">
       <div className="navbar__brand">
-        <div className="navbar__logo"><img src="/assets/dashboard/paysplit-logo.png" alt="" /></div>
+        <div className="navbar__logo"><img src="/assets/paysplit-logo-dark.png" alt="" /></div>
         <span className="navbar__brand-name">Paysplit</span>
       </div>
 

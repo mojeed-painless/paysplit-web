@@ -16,6 +16,12 @@
   height: 24px;
 }
 
+.store-button__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .store-button__text {
   display: flex;
   flex-direction: column;

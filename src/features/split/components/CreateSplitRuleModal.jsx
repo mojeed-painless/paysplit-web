@@ -63,6 +63,7 @@ export default function CreateSplitRuleModal({ rule = null, onClose, onSave }) {
           .map((wallet) => ({
             id: String(wallet.id),
             label: `${wallet.name} (current bal: ${wallet.balance})`,
+            tone: wallet.tone,
           }));
         const beneficiaries = getCollection(
           beneficiaryResponse,
@@ -151,6 +152,7 @@ export default function CreateSplitRuleModal({ rule = null, onClose, onSave }) {
   };
 
   const hasSelectedOption = options.some((option) => option.id === destinationId);
+  const selectedOption = options.find((option) => option.id === destinationId);
 
   return (
     <Modal
@@ -241,9 +243,15 @@ export default function CreateSplitRuleModal({ rule = null, onClose, onSave }) {
         className="field--full"
       >
         <div className="field__control">
+          {isWallet && selectedOption && (
+            <span
+              className={`field__dot split-destination__dot split-destination__dot--${selectedOption.tone}`}
+              aria-hidden="true"
+            />
+          )}
           <select
             id="rule-destination"
-            className="field__select split-select"
+            className={`field__select split-select${isWallet && selectedOption ? ' field__select--with-dot' : ''}`}
             value={destinationId}
             onChange={(event) => setDestinationId(event.target.value)}
             disabled={loadingDestinations || Boolean(destinationError)}

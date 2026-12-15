@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronRight, Search, Wallet } from 'lucide-react';
 import { transactionsApi } from '../../../api/transactions.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import { getTransactionPage, normalizeTransaction } from '../../history/transactionHelpers.js';
 import './Activity.css';
 
@@ -144,7 +145,7 @@ export default function Activity({ onOpen, onViewAll, emptyPreview = false }) {
             </tbody>
           )}
         </table>
-        {loading && <div className="activity__empty" role="status">Loading recent activity…</div>}
+        {loading && <SkeletonRows rows={5} columns={6} />}
         {error && (
           <div className="activity__empty" role="alert">
             <p className="activity__empty-title">Activity unavailable</p>

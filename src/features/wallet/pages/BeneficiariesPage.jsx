@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Eye, Pause, Play, Plus, SquarePen, Trash2 } from 'lucide-react';
 import { beneficiariesApi } from '../../../api/beneficiaries.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import PageShell from '../components/PageShell.jsx';
 import SegmentedControl from '../components/SegmentedControl.jsx';
 import SearchField from '../components/SearchField.jsx';
@@ -122,7 +123,7 @@ export default function BeneficiariesPage({ onTab, onViewBeneficiary, onDashboar
           </div>
         </div>
         {actionError && <p role="alert">{actionError}</p>}
-        {loading ? <p role="status">Loading beneficiaries…</p> : error ? (
+        {loading ? <SkeletonRows rows={5} /> : error ? (
           <p role="alert">
             {error}{' '}
             <button type="button" className="breadcrumb__link" onClick={loadBeneficiaries}>Retry</button>

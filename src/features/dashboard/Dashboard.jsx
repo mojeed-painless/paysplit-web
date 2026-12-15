@@ -21,6 +21,7 @@ import { getCollection, getPageData, normalizeWallet } from '../wallet/destinati
 import { normalizeSplitSummary } from '../split/splitHelpers.js';
 import { getNextPaydayDate } from '../../utils/dashboardHelpers.js';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
+import { Skeleton } from '../../components/ui/Skeleton.jsx';
 
 function formatRunDate(value) {
   if (!value) return '—';
@@ -360,11 +361,12 @@ export default function Dashboard() {
     user.name?.trim().split(/\s+/)[0] ||
     'there';
 
+  if (loading && !summary) {
+    return <Skeleton />;
+  }
+
   return (
     <>
-      {loading && !summary && (
-        <p className="dashboard-feedback" role="status">Loading dashboard data…</p>
-      )}
       {error && (
         <div className="dashboard-feedback dashboard-feedback--error" role="alert">
           <span>{error}</span>

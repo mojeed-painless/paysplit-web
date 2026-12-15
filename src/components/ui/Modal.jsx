@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { LogoMark, CloseIcon } from './Icons.jsx';
+import { CloseIcon } from './Icons.jsx';
 import './Modal.css';
 
 /**
@@ -64,7 +64,7 @@ export default function Modal({
         ) : (
           showLogo && (
             <div className="modal__logo">
-              <LogoMark size={40} color="var(--color-black)" />
+              <img className="modal__logo-image" src="/assets/paysplit-logo-dark.png" alt="" />
             </div>
           )
         )}

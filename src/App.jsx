@@ -15,13 +15,18 @@ import DestinationsApp from './features/wallet/App.jsx';
 import SplitRulesPage from './features/split/SplitRulesPage.jsx';
 import ProfilePage from './features/settings/ProfilePage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import { Skeleton } from './components/ui/Skeleton.jsx';
 import './styles/app.css';
 
 function RequireAuth() {
   const { isAuthenticated, loadingUser } = useAuth();
 
   if (loadingUser) {
-    return <main className="auth-route-status" role="status">Checking your session…</main>;
+    return (
+      <main className="auth-route-status">
+        <Skeleton variant="page" />
+      </main>
+    );
   }
 
   return isAuthenticated ? <Outlet /> : <Navigate to="/" replace />;
@@ -38,7 +43,7 @@ function LandingPage({ showWelcome = false }) {
   const welcomeName = welcomeUser?.firstName || welcomeUser?.name || 'there';
 
   return (
-    <div className="page">
+    <div className="page landing-page">
       <Navbar onLogin={() => setStep('login')} onGetStarted={() => setStep('signup')} />
       <main>
         <Hero />

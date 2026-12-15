@@ -98,6 +98,12 @@
   color: var(--color-muted);
 }
 
+.dashboard-app .modal__tier-error {
+  margin-top: var(--space-4);
+  color: #b42318;
+  font-size: var(--fs-12);
+}
+
 .dashboard-app .modal__close {
   display: inline-flex;
   color: var(--color-text);

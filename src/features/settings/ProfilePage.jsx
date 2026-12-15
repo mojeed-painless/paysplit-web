@@ -7,6 +7,7 @@ import { setupApi } from '../../api/setup.js';
 import { salaryAccountApi } from '../../api/salaryAccount.js';
 import { usersApi, validateProfileImageFile } from '../../api/users.js';
 import { walletsApi } from '../../api/wallets.js';
+import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { fromKobo } from '../../utils/money.js';
 import {
   formatTierLabel,
@@ -311,6 +312,7 @@ export default function ProfilePage() {
   const photoInputRef = useRef(null);
   const photoFeedbackTimerRef = useRef(null);
   const copyFeedbackTimerRef = useRef(null);
+  const passwordFeedbackTimerRef = useRef(null);
   const [photoError, setPhotoError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [passwordSuccess, setPasswordSuccess] = useState('');
@@ -319,6 +321,9 @@ export default function ProfilePage() {
   }, []);
   useEffect(() => () => {
     if (copyFeedbackTimerRef.current) clearTimeout(copyFeedbackTimerRef.current);
+  }, []);
+  useEffect(() => () => {
+    if (passwordFeedbackTimerRef.current) clearTimeout(passwordFeedbackTimerRef.current);
   }, []);
   useEffect(() => {
     let active = true;
@@ -595,6 +600,8 @@ export default function ProfilePage() {
   };
   const submitPasswordChange = async (event) => {
     event.preventDefault();
+    if (passwordFeedbackTimerRef.current) clearTimeout(passwordFeedbackTimerRef.current);
+    passwordFeedbackTimerRef.current = null;
     setPasswordError('');
     setPasswordSuccess('');
     if (passwordForm.newPassword !== passwordForm.confirmPassword) {
@@ -611,6 +618,10 @@ export default function ProfilePage() {
       }
       setPasswordSuccess('Password changed successfully.');
       setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      passwordFeedbackTimerRef.current = setTimeout(() => {
+        setPasswordSuccess('');
+        passwordFeedbackTimerRef.current = null;
+      }, 2000);
     } catch (error) {
       setPasswordError(getErrorMessage(error, 'Unable to change password.'));
     } finally {
@@ -667,7 +678,7 @@ export default function ProfilePage() {
         </header>
 
         <section className="page__card">
-          {isLoading && <p className="profile-page__notice" role="status">Loading your profile settings…</p>}
+          {isLoading && <Skeleton variant="form" />}
           {loadError && (
             <p className="profile-page__notice profile-page__notice--error" role="alert">
               {loadError}{' '}

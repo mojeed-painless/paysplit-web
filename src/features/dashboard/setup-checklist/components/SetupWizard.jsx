@@ -8,6 +8,7 @@ import { walletsApi } from '../../../../api/wallets.js';
 import { useAuth } from '../../../../context/AuthContext.jsx';
 import { getFriendlyErrorMessage } from '../../../../utils/errorMessages.js';
 import { formatNaira } from '../../../../utils/money.js';
+import { SkeletonRows } from '../../../../components/ui/Skeleton.jsx';
 import { DEFAULT_ACCENT_COLORS, normalizeAccentColors } from '../accentColorOptions.js';
 import Stepper from './Stepper.jsx';
 import { Field, TextInput, Select } from './Field.jsx';
@@ -520,7 +521,7 @@ export default function SetupWizard({ onComplete, onRefreshDashboard }) {
 
       <form className="wizard__form" onSubmit={(e) => e.preventDefault()}>
         {lookupsLoading && (
-          <p className="wizard__status" role="status">Loading setup data…</p>
+          <SkeletonRows rows={2} columns={2} />
         )}
         {lookupErrors.length > 0 && (
           <div className="wizard__lookup-error" role="alert">

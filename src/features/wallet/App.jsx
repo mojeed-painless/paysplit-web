@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-do
 import { beneficiariesApi } from '../../api/beneficiaries.js';
 import { walletsApi } from '../../api/wallets.js';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
+import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import BeneficiariesPage from './pages/BeneficiariesPage.jsx';
 import BeneficiaryDetailPage from './pages/BeneficiaryDetailPage.jsx';
 import WalletDetailPage from './pages/WalletDetailPage.jsx';
@@ -36,7 +37,7 @@ function WalletDetailRoute() {
     loadWallet();
   }, [loadWallet]);
 
-  if (loading) return <main className="page"><p role="status">Loading wallet…</p></main>;
+  if (loading) return <main className="page"><Skeleton variant="detail" /></main>;
   if (error) {
     return (
       <main className="page">
@@ -86,7 +87,7 @@ function BeneficiaryDetailRoute() {
     loadBeneficiary();
   }, [loadBeneficiary]);
 
-  if (loading) return <main className="page"><p role="status">Loading beneficiary…</p></main>;
+  if (loading) return <main className="page"><Skeleton variant="detail" /></main>;
   if (error) {
     return (
       <main className="page">

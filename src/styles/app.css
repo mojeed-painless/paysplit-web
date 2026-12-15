@@ -13,9 +13,26 @@
     linear-gradient(90deg, #000000 0%, #0a0a0a 50%, #121212 100%);
 }
 
+.landing-page {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
 .auth-route-status {
   display: grid;
   min-height: 100vh;
   place-items: center;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.modal,
+[role='dialog'] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal::-webkit-scrollbar,
+[role='dialog']::-webkit-scrollbar {
+  display: none;
 }

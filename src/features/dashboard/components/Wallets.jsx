@@ -1,4 +1,5 @@
 import { Activity, ChevronRight, Plane, Wallet } from 'lucide-react';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import './Wallets.css';
 
 const ICONS = { plane: Plane, activity: Activity, wallet: Wallet };
@@ -28,7 +29,7 @@ export default function Wallets({
       </header>
 
       {loading ? (
-        <div className="wallets__empty" role="status">Loading wallets…</div>
+        <SkeletonRows rows={3} columns={3} />
       ) : error ? (
         <div className="wallets__empty" role="alert">
           <p className="wallets__empty-title">Wallets unavailable</p>

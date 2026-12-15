@@ -79,19 +79,34 @@ export const authApi = {
 
   /** @param {{ email: string }} payload */
   requestPasswordReset(payload) {
-    return apiClient.post('/auth/password/reset-request', {
+    return apiClient.post('/auth/password/forgot', {
       email: payload.email.trim().toLowerCase(),
     });
   },
 
-  /** @param {{ email: string, code: string, password: string, confirmPassword: string }} payload */
-  confirmPasswordReset(payload) {
-    return apiClient.post('/auth/password/reset-confirm', {
+  /** @param {{ email: string, code: string }} payload */
+  verifyPasswordResetCode(payload) {
+    return apiClient.post('/auth/password/verify-code', {
       email: payload.email.trim().toLowerCase(),
       code: payload.code.trim(),
-      password: payload.password,
-      confirmPassword: payload.confirmPassword,
     });
+  },
+
+  /** @param {{ email: string, newPassword: string }} payload */
+  resetPassword(payload) {
+    return apiClient.post('/auth/password/reset', {
+      email: payload.email.trim().toLowerCase(),
+      newPassword: payload.newPassword,
+    });
+  },
+
+  /** @param {{ email: string, code: string, password: string }} payload */
+  confirmPasswordReset(payload) {
+    return authApi.verifyPasswordResetCode(payload)
+      .then(() => authApi.resetPassword({
+        email: payload.email,
+        newPassword: payload.password,
+      }));
   },
 
   logout() {

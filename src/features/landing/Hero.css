@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  min-height: calc(900px - 102px);
+  height: calc(100dvh - 102px);
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -78,7 +79,7 @@
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .hero {
-    min-height: 880px;
+    height: calc(100dvh - 102px);
   }
 
   .hero__stage {
@@ -104,7 +105,7 @@
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
   .hero {
-    min-height: 700px;
+    height: calc(100dvh - 72px);
   }
 
   .hero__stage {

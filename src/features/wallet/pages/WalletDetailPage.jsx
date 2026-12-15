@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ChevronRight, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { walletsApi } from '../../../api/wallets.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import PageShell from '../components/PageShell.jsx';
 import SegmentedControl from '../components/SegmentedControl.jsx';
 import SearchField from '../components/SearchField.jsx';
@@ -179,7 +180,7 @@ export default function WalletDetailPage({
             />
           </div>
         </div>
-        {loading && <p role="status">Loading wallet transactions…</p>}
+        {loading && <SkeletonRows rows={4} />}
         {error && (
           <p role="alert">
             {error}{' '}

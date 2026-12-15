@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, Copy, Upload } from 'lucide-react';
 import { beneficiariesApi } from '../../../api/beneficiaries.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import PageShell from '../components/PageShell.jsx';
 import DataTable from '../components/DataTable.jsx';
 import SearchField from '../components/SearchField.jsx';
@@ -202,7 +203,7 @@ export default function BeneficiaryDetailPage({ beneficiary, onBack, onDashboard
               />
             </div>
           </div>
-          {loading && <p role="status">Loading transfers…</p>}
+          {loading && <SkeletonRows rows={4} />}
           {error && (
             <p role="alert">
               {error}{' '}

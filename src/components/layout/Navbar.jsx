@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogoMark, ArrowRight } from '../ui/Icons.jsx';
+import { ArrowRight } from '../ui/Icons.jsx';
 import './Navbar.css';
 
 const LINKS = [
@@ -14,7 +14,7 @@ export default function Navbar({ onLogin, onGetStarted }) {
   return (
     <header className="navbar">
       <a className="navbar__brand" href="/" aria-label="Paysplit home">
-        <LogoMark className="navbar__logo" size={24} color="var(--color-primary)" />
+        <img className="navbar__logo" src="/assets/paysplit-logo-dark.png" alt="" />
         <span className="navbar__brand-name">Paysplit</span>
       </a>
 

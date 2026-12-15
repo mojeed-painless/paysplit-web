@@ -6,6 +6,7 @@ import { authApi } from '../../api/auth.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
 import { extractAuthToken, extractUser, validateEmail } from '../../utils/authHelpers.js';
+import ForgotPassword from './ForgotPassword.jsx';
 import './auth-feedback.css';
 import './Login.css';
 
@@ -17,6 +18,7 @@ export default function AuthLogin({ onClose, onSubmit, onSwitch }) {
   const [remember, setRemember] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [forgotPassword, setForgotPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -53,6 +55,16 @@ export default function AuthLogin({ onClose, onSubmit, onSwitch }) {
       setSubmitting(false);
     }
   };
+
+  if (forgotPassword) {
+    return (
+      <ForgotPassword
+        initialEmail={email}
+        onClose={onClose}
+        onBack={() => setForgotPassword(false)}
+      />
+    );
+  }
 
   return (
     <Modal
@@ -116,9 +128,13 @@ export default function AuthLogin({ onClose, onSubmit, onSwitch }) {
             />
             <span className="auth-login__remember-text">Remember for 30 days</span>
           </label>
-          <a className="auth-login__forgot" href="#forgot-password">
+          <button
+            type="button"
+            className="auth-login__forgot"
+            onClick={() => setForgotPassword(true)}
+          >
             Forgot password
-          </a>
+          </button>
         </div>
       </form>
 

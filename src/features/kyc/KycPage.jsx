@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { getKycCurrentStepIndex, getKycErrorMessage, getKycStatusLabel, validateKycImageFile, validateNigeriaIdNumber } from '../../utils/kycHelpers.js';
 import { useKycFlow } from '../../hooks/useKycFlow.js';
 import ApprovedModal from './components/ApprovedModal/ApprovedModal.jsx';
@@ -361,7 +362,7 @@ export default function KycPage({ onComplete = () => {} }) {
         </header>
 
         {kyc.loading ? (
-          <p className="kyc__hint" role="status">Loading KYC details…</p>
+          <Skeleton variant="form" />
         ) : (
           <>
             {visibleError && (

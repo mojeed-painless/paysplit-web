@@ -85,7 +85,7 @@ function Overlay({
   );
 }
 
-export function ProfileModal({ onClose, onLogout, onViewProfile, user = {} }) {
+export function ProfileModal({ onClose, onLogout, onViewProfile, user = {}, tierError = '' }) {
   const [copyFeedback, setCopyFeedback] = useState('');
   const [copyFailed, setCopyFailed] = useState(false);
   const [copyFeedbackVisible, setCopyFeedbackVisible] = useState(false);
@@ -146,6 +146,7 @@ export function ProfileModal({ onClose, onLogout, onViewProfile, user = {} }) {
         <div className="modal__who">
           <p className="modal__name">{fullName}</p>
           <p className="modal__tier">{formatTierLabel(user.tier)}</p>
+          {tierError && <p className="modal__tier-error" role="alert">{tierError}</p>}
         </div>
         <button type="button" className="modal__close" onClick={onClose} aria-label="Close">
           <X size={20} strokeWidth={1.75} />

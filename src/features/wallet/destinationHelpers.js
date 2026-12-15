@@ -135,6 +135,18 @@ function getWalletIcon(category) {
   return WALLET_CATEGORY_ICONS[categoryKey] || 'wallet';
 }
 
+function getWalletAccentColor(wallet) {
+  const accent = wallet?.accent;
+  const color = wallet?.accentColor ??
+    wallet?.accentColorName ??
+    wallet?.walletColor ??
+    wallet?.color ??
+    (typeof accent === 'string' ? accent : accent?.value ?? accent?.name ?? accent?.color) ??
+    wallet?.metadata?.accentColor ??
+    wallet?.settings?.accentColor;
+  return String(color || '').trim().toLowerCase();
+}
+
 function formatNextSplit(value) {
   if (value === undefined || value === null || value === '') return '—';
   const date = new Date(value);
@@ -170,7 +182,7 @@ export function normalizeWallet(wallet) {
   const target = parsedTarget;
   const allocated = getAmountInKobo(wallet, ['totalAllocatedKobo', 'totalAllocated']);
   const movedBack = getAmountInKobo(wallet, ['totalMovedBackKobo', 'totalMovedBack']);
-  const requestedAccentColor = String(wallet?.accentColor || '').trim().toLowerCase();
+  const requestedAccentColor = getWalletAccentColor(wallet);
   const tone = DEFAULT_ACCENT_COLORS.includes(requestedAccentColor)
     ? requestedAccentColor
     : 'green';

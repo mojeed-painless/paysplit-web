@@ -12,6 +12,14 @@
 .split-rules .dest-card--selected .dest-card__radio { border: 2px solid #111; }
 .split-rules .dest-card--selected .dest-card__radio::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #111; }
 .split-rules .split-select { color: #4b5563; }
+.split-rules .split-destination__dot { background: var(--color-green-solid); }
+.split-rules .split-destination__dot--orange { background: var(--color-orange-solid); }
+.split-rules .split-destination__dot--purple { background: var(--color-purple-solid); }
+.split-rules .split-destination__dot--blue { background: var(--color-blue-solid); }
+.split-rules .split-destination__dot--red { background: var(--color-red-solid); }
+.split-rules .split-destination__dot--yellow { background: var(--color-yellow-solid); }
+.split-rules .split-destination__dot--teal { background: var(--color-teal-solid); }
+.split-rules .split-destination__dot--pink { background: var(--color-pink-solid); }
 .split-rules .split-method { display: flex; margin-bottom: calc(var(--sp-1) * -1); }
 .split-rules .split-method .segmented { background: #f6f6f7; }
 .split-rules .field__hint { color: var(--color-text-muted); font-size: var(--fs-xs); }

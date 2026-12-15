@@ -1,3 +1,4 @@
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import './AllocationSummary.css';
 
 export default function AllocationSummary({
@@ -34,7 +35,7 @@ export default function AllocationSummary({
         <div className="allocation__baseline">
           <p className="allocation__label">Monthly Salary Baseline</p>
           <p className="allocation__baseline-value">
-            {loading && !summary ? 'Loading…' : summary?.baseline ?? '—'}
+            {loading && !summary ? <SkeletonRows rows={1} columns={1} /> : summary?.baseline ?? '—'}
           </p>
         </div>
         <dl className="allocation__totals">

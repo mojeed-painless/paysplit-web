@@ -18,6 +18,12 @@ test('uses green styling when the wallet accent color is unsupported', () => {
   assert.equal(wallet.accentColor, 'green');
 });
 
+test('reads wallet accent colors from supported API field variants', () => {
+  assert.equal(normalizeWallet({ id: 'wallet-1', color: 'blue' }).tone, 'blue');
+  assert.equal(normalizeWallet({ id: 'wallet-1', accent: { name: 'purple' } }).tone, 'purple');
+  assert.equal(normalizeWallet({ id: 'wallet-1', metadata: { accentColor: 'pink' } }).tone, 'pink');
+});
+
 test('selects wallet icons from the selected category', () => {
   const categoryIcons = [
     ['Vacation', 'plane'],

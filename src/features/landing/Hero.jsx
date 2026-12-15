@@ -1,4 +1,3 @@
-import { AppleIcon, PlayIcon } from '../../components/ui/Icons.jsx';
 import StoreButton from './StoreButton.jsx';
 import './Hero.css';
 
@@ -27,8 +26,16 @@ export default function Hero() {
           We automate salary partitions that ignite financial clarity.
         </h1>
         <div className="hero__stores">
-          <StoreButton icon={<AppleIcon size={24} />} eyebrow="Download on the" label="App Store" />
-          <StoreButton icon={<PlayIcon size={24} />} eyebrow="Download on the" label="Google play" />
+          <StoreButton
+            icon={<img src="/assets/apple.png" alt="" />}
+            eyebrow="Download on the"
+            label="App Store"
+          />
+          <StoreButton
+            icon={<img src="/assets/play-store.png" alt="" />}
+            eyebrow="Download on the"
+            label="Google play"
+          />
         </div>
       </div>
     </section>

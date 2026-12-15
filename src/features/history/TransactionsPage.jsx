@@ -3,6 +3,7 @@ import { Upload } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { transactionsApi } from '../../api/transactions.js';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
+import { SkeletonRows } from '../../components/ui/Skeleton.jsx';
 import PageShell from './components/PageShell.jsx';
 import TransactionDetails from './components/TransactionDetails.jsx';
 import { ActivityTable } from './components/WalletTables.jsx';
@@ -193,7 +194,7 @@ export default function TransactionsPage() {
           </div>
 
           {loading ? (
-            <p className="transaction-history__empty" role="status">Loading transactions…</p>
+            <SkeletonRows rows={6} />
           ) : error ? (
             <p className="transaction-history__empty" role="alert">
               {error}{' '}

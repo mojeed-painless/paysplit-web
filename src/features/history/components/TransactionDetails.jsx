@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Upload, X } from 'lucide-react';
 import { getReceiptRows } from '../transactionHelpers.js';
 import { exportCsv } from '../utils/exportCsv.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import './TransactionDetails.css';
 
 const TYPE_LABEL = { wallet: 'Wallet', beneficiary: 'Beneficiary', salary: 'Salary' };
@@ -64,7 +65,7 @@ export default function TransactionDetails({
               ))}
             </dl>
           </section>
-          {loading && <p className="tx-details__feedback" role="status">Loading transaction details…</p>}
+          {loading && <SkeletonRows rows={4} columns={2} />}
           {error && (
             <p className="tx-details__feedback" role="alert">
               {error}{' '}

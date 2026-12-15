@@ -29,6 +29,11 @@
 .settings-profile .wallet-row { --tint: var(--color-green-tint); --solid: var(--color-green-solid); display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 71px; padding: 0 var(--sp-4) 0 var(--sp-3); text-align: left; border-radius: var(--radius-md); background: linear-gradient(180deg, var(--tint) 0%, rgba(255,255,255,0) 130%); }
 .settings-profile .wallet-row--orange { --tint: var(--color-orange-tint); --solid: var(--color-orange-solid); }
 .settings-profile .wallet-row--purple { --tint: var(--color-purple-tint); --solid: var(--color-purple-solid); }
+.settings-profile .wallet-row--blue { --tint: var(--color-blue-tint); --solid: var(--color-blue-solid); }
+.settings-profile .wallet-row--red { --tint: var(--color-red-tint); --solid: var(--color-red-solid); }
+.settings-profile .wallet-row--yellow { --tint: var(--color-yellow-tint); --solid: var(--color-yellow-solid); }
+.settings-profile .wallet-row--teal { --tint: var(--color-teal-tint); --solid: var(--color-teal-solid); }
+.settings-profile .wallet-row--pink { --tint: var(--color-pink-tint); --solid: var(--color-pink-solid); }
 .settings-profile .wallet-row__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--sp-2); background: var(--solid); color: #fff; }
 .settings-profile .wallet-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin-right: auto; }
 .settings-profile .wallet-row__name { font-size: var(--fs-sm); font-weight: 500; }

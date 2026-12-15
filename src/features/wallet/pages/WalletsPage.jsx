@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { walletsApi } from '../../../api/wallets.js';
 import { getFriendlyErrorMessage } from '../../../utils/errorMessages.js';
+import { SkeletonRows } from '../../../components/ui/Skeleton.jsx';
 import PageShell from '../components/PageShell.jsx';
 import SegmentedControl from '../components/SegmentedControl.jsx';
 import SearchField from '../components/SearchField.jsx';
@@ -127,7 +128,7 @@ export default function WalletsPage({ onTab, onViewWallet, onDashboard }) {
         {wallets.map((w) => <WalletCard key={w.id} wallet={w} onView={onViewWallet} />)}
         {!walletLoading && !walletError && wallets.length === 0 && <p className="destination-empty-state" role="status">No wallets yet. Create one to get started.</p>}
       </div>
-      {walletLoading && <p role="status">Loading wallets…</p>}
+      {walletLoading && <SkeletonRows rows={3} columns={3} />}
       {walletError && (
         <p role="alert">
           {walletError}{' '}
@@ -143,7 +144,7 @@ export default function WalletsPage({ onTab, onViewWallet, onDashboard }) {
             <SegmentedControl label="Filter activity" options={['All', 'Money in', 'Money out']} value={filter} onChange={changeFilter} />
           </div>
         </div>
-        {activityLoading ? <p role="status">Loading wallet activity…</p> : activityError ? (
+        {activityLoading ? <SkeletonRows rows={4} /> : activityError ? (
           <p role="alert">
             {activityError}{' '}
             <button type="button" className="breadcrumb__link" onClick={loadActivity}>Retry</button>

@@ -60,6 +60,12 @@
   padding-top: 28px;
 }
 
+.modal__logo-image {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
 .modal__header {
   padding: 18px var(--space-24) 0;
   text-align: center;
@@ -148,5 +154,9 @@
 
   .modal__dialog--wide {
     width: 100%;
+  }
+
+  .modal__switch {
+    font-size: var(--fs-12);
   }
 }

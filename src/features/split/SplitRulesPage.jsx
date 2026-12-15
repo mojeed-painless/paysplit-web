@@ -3,6 +3,7 @@ import { Pause, Play, Plus, SquarePen, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { splitRulesApi } from '../../api/splitRules.js';
 import { getFriendlyErrorMessage } from '../../utils/errorMessages.js';
+import { SkeletonRows } from '../../components/ui/Skeleton.jsx';
 import ConfirmDialog from '../wallet/components/ConfirmDialog.jsx';
 import DataTable from '../wallet/components/DataTable.jsx';
 import Pagination from '../wallet/components/Pagination.jsx';
@@ -257,7 +258,7 @@ export default function SplitRulesPage() {
             </div>
 
             {rulesLoading ? (
-              <p className="split-rules__feedback" role="status">Loading split rules…</p>
+              <SkeletonRows rows={5} />
             ) : rulesError ? (
               <p className="split-rules__feedback" role="alert">
                 {rulesError}{' '}
