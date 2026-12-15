@@ -40,15 +40,22 @@ export function getCollection(response, keys, label) {
 }
 
 export function getPageData(response, keys, label, defaultPage = 1, defaultLimit = 10) {
-  const payload = unwrap(response);
-  const candidates = [payload, payload?.data, payload?.result, payload?.result?.data];
+  const payload = response;
+  const candidates = [
+    { value: payload, parent: payload },
+    { value: payload?.data, parent: payload },
+    { value: payload?.result, parent: payload },
+    { value: payload?.result?.data, parent: payload?.result },
+    { value: payload?.data?.result, parent: payload?.data },
+    { value: payload?.data?.data, parent: payload?.data },
+  ];
   let items;
   let source;
 
-  for (const candidate of candidates) {
+  for (const { value: candidate, parent } of candidates) {
     if (Array.isArray(candidate)) {
       items = candidate;
-      source = candidate;
+      source = Array.isArray(parent) ? candidate : parent;
       break;
     }
     const collection = keys.map((key) => candidate?.[key]).find(Array.isArray);
@@ -63,13 +70,42 @@ export function getPageData(response, keys, label, defaultPage = 1, defaultLimit
     throw new Error(`The server returned an invalid ${label} list.`);
   }
 
-  const meta = source?.pagination || source?.meta || source?.pageInfo ||
-    payload?.pagination || payload?.meta || payload?.pageInfo || {};
+  const metadataSources = [
+    source,
+    payload,
+    payload?.data,
+    payload?.result,
+    payload?.result?.data,
+    payload?.data?.result,
+  ];
+  const metadataSource = metadataSources.find((candidate) =>
+    candidate &&
+    typeof candidate === 'object' &&
+    (
+      candidate.pagination ||
+      candidate.meta ||
+      candidate.pageInfo ||
+      candidate.page != null ||
+      candidate.currentPage != null ||
+      candidate.total != null ||
+      candidate.totalItems != null ||
+      candidate.totalCount != null ||
+      candidate.totalRecords != null
+    )
+  );
+  const meta = metadataSource?.pagination ||
+    metadataSource?.meta ||
+    metadataSource?.pageInfo ||
+    metadataSource ||
+    {};
   const page = Number(meta.page ?? meta.currentPage ?? meta.pageNumber ?? defaultPage);
   const limit = Number(meta.limit ?? meta.perPage ?? meta.pageSize ?? defaultLimit);
-  const total = Number(meta.total ?? meta.totalItems ?? meta.totalCount ?? items.length);
+  const total = Number(
+    meta.total ?? meta.totalItems ?? meta.totalCount ?? meta.totalRecords ?? items.length,
+  );
   const totalPages = Number(
-    meta.totalPages ?? meta.lastPage ?? (limit > 0 ? Math.ceil(total / limit) : 1),
+    meta.totalPages ?? meta.lastPage ?? meta.pageCount ??
+    (limit > 0 ? Math.ceil(total / limit) : 1),
   );
 
   return {

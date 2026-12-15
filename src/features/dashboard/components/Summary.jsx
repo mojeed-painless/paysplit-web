@@ -34,6 +34,7 @@ export default function Summary({
   onViewAccount,
   onViewSplitRules,
   onViewWallets,
+  onSimulateCredit,
   user,
 }) {
   const fullName = user?.fullName || [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.name || '—';
@@ -60,6 +61,15 @@ export default function Summary({
             View Account Details
           </button>
         </p>
+        {onSimulateCredit && (
+          <button
+            type="button"
+            className="link summary__simulate-credit"
+            onClick={onSimulateCredit}
+          >
+            Dev / QA: Simulate Credit
+          </button>
+        )}
       </div>
 
       <div className="summary__stats">

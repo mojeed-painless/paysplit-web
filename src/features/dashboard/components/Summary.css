@@ -41,6 +41,11 @@
   margin-left: var(--space-8);
 }
 
+.dashboard-app .summary__simulate-credit {
+  margin-top: var(--space-8);
+  font-size: var(--fs-12);
+}
+
 .dashboard-app .summary__stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

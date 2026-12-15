@@ -9,7 +9,7 @@ import './Activity.css';
 const TABS = ['All Transactions', 'Wallets', 'Beneficiaries'];
 const FILTERS = ['all', 'wallet', 'beneficiary'];
 
-export default function Activity({ onOpen, onViewAll, emptyPreview = false }) {
+export default function Activity({ onOpen, onViewAll, emptyPreview = false, refreshKey = 0 }) {
   const [tab, setTab] = useState(0);
   const [query, setQuery] = useState('');
   const [rows, setRows] = useState([]);
@@ -64,7 +64,7 @@ export default function Activity({ onOpen, onViewAll, emptyPreview = false }) {
     return () => {
       active = false;
     };
-  }, [emptyPreview, tab, query, retry]);
+  }, [emptyPreview, tab, query, retry, refreshKey]);
 
   const empty = !loading && !error && rows.length === 0;
 

@@ -12,6 +12,7 @@ import { OnboardingModal } from './components/Modals.jsx';
 import OnboardingBanner from './components/OnboardingBanner.jsx';
 import Partition from './components/Partition.jsx';
 import Summary from './components/Summary.jsx';
+import SimulateCreditModal from './components/SimulateCreditModal.jsx';
 import Wallets from './components/Wallets.jsx';
 import { EMPTY } from './data.js';
 import { useDashboardData } from '../../hooks/useDashboardData.js';
@@ -103,6 +104,8 @@ export default function Dashboard() {
   const [rangeDays, setRangeDays] = useState(30);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
+  const [simulateCreditOpen, setSimulateCreditOpen] = useState(false);
+  const [activityRefreshKey, setActivityRefreshKey] = useState(0);
   const [splitAllocation, setSplitAllocation] = useState(null);
   const [splitAllocationLoading, setSplitAllocationLoading] = useState(true);
   const [splitAllocationError, setSplitAllocationError] = useState('');
@@ -135,6 +138,8 @@ export default function Dashboard() {
     error,
     refresh,
   } = useDashboardData(cashFlowRange);
+  const simulationEnabled =
+    import.meta.env.DEV || import.meta.env.VITE_ENABLE_SIMULATION === 'true';
   useEffect(() => {
     loadWallets();
   }, [loadWallets]);
@@ -261,6 +266,11 @@ export default function Dashboard() {
       setExporting(false);
     }
   }, []);
+  const refreshAfterSimulatedCredit = async () => {
+    await Promise.all([refresh(), loadWallets()]);
+    setSplitAllocationRetry((retry) => retry + 1);
+    setActivityRefreshKey((key) => key + 1);
+  };
   const notification = setupProgress
     ? setupProgress.isComplete
       ? 'Your PaySplit account setup is complete.'
@@ -296,7 +306,9 @@ export default function Dashboard() {
     );
   const summaryData = summary
     ? {
-        balance: formatNaira(summary.salaryAccountBalanceKobo),
+        balance: formatNaira(
+          salaryAccount?.balanceKobo ?? summary.salaryAccountBalanceKobo,
+        ),
         notification,
         splitAllocation: splitAllocationData,
         totalWallets: walletSummaryData,
@@ -424,6 +436,7 @@ export default function Dashboard() {
             onViewAccount={() => openProfile(accountUser)}
             onViewSplitRules={() => navigate('/split-rules')}
             onViewWallets={() => navigate('/destination')}
+            onSimulateCredit={simulationEnabled ? () => setSimulateCreditOpen(true) : undefined}
             user={accountUser}
           />
 
@@ -440,6 +453,7 @@ export default function Dashboard() {
               />
               <Activity
                 emptyPreview={emptyPreview}
+                refreshKey={activityRefreshKey}
                 onOpen={(transaction) => navigate('/transactions', {
                   state: { transactionId: transaction.id },
                 })}
@@ -487,6 +501,12 @@ export default function Dashboard() {
           />
         )}
       </div>
+      {simulateCreditOpen && (
+        <SimulateCreditModal
+          onClose={() => setSimulateCreditOpen(false)}
+          onSuccess={refreshAfterSimulatedCredit}
+        />
+      )}
     </>
   );
 }

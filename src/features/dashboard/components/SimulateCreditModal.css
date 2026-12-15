@@ -1,0 +1,54 @@
+.simulate-credit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.simulate-credit__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--color-text-body);
+  font-size: var(--fs-14);
+}
+
+.simulate-credit__field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background: var(--color-white);
+  color: var(--color-text-strong);
+}
+
+.simulate-credit__field input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.simulate-credit__error {
+  margin: 0;
+  color: #b42318;
+  font-size: var(--fs-14);
+}
+
+.simulate-credit__actions {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.simulate-credit__actions .modal__button {
+  flex: 1;
+}
+
+.simulate-credit__actions .modal__button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+  .simulate-credit__actions {
+    flex-direction: column-reverse;
+  }
+}

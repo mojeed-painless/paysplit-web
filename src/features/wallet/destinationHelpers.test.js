@@ -1,6 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { normalizeBeneficiary, normalizeWallet } from './destinationHelpers.js';
+import {
+  getPageData,
+  normalizeBeneficiary,
+  normalizeWallet,
+} from './destinationHelpers.js';
+
+test('preserves pagination metadata alongside an enveloped activity array', () => {
+  const page = getPageData({
+    data: Array.from({ length: 10 }, (_, index) => ({ id: index })),
+    meta: { page: 1, limit: 10, total: 23 },
+  }, ['activity', 'transactions', 'items'], 'wallet activity');
+
+  assert.equal(page.items.length, 10);
+  assert.equal(page.total, 23);
+  assert.equal(page.totalPages, 3);
+});
 
 test('preserves each supported wallet accent color for card styling', () => {
   for (const accentColor of ['green', 'orange', 'purple', 'blue', 'red', 'yellow', 'teal', 'pink']) {

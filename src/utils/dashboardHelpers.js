@@ -84,11 +84,29 @@ export function normalizeDashboardSummary(raw) {
       bankName: String(d.bankName ?? d.virtualAccount?.bankName ?? 'Providus Bank / PaySplit'),
     },
     partition: {
-      remainingKobo: toFiniteNumber(d.partition?.remaining ?? d.salaryRemaining ?? 0),
+      remainingKobo: toFiniteNumber(
+        d.partition?.remainingKobo ??
+        d.partition?.remaining ??
+        d.salaryRemainingKobo ??
+        d.salaryRemaining ??
+        0
+      ),
       remainingPercent: toFiniteNumber(d.partition?.remainingPercent ?? 0),
-      walletsKobo: toFiniteNumber(d.partition?.wallets ?? d.walletsPartition ?? 0),
+      walletsKobo: toFiniteNumber(
+        d.partition?.toWallets ??
+        d.partition?.walletsKobo ??
+        d.partition?.wallets ??
+        d.walletsPartitionKobo ??
+        d.walletsPartition ??
+        0
+      ),
       beneficiariesKobo: toFiniteNumber(
-        d.partition?.beneficiaries ?? d.beneficiariesPartition ?? 0
+        d.partition?.toBeneficiaries ??
+        d.partition?.beneficiariesKobo ??
+        d.partition?.beneficiaries ??
+        d.beneficiariesPartitionKobo ??
+        d.beneficiariesPartition ??
+        0
       ),
     },
   };
@@ -128,18 +146,34 @@ export function normalizeCashFlow(raw) {
     ? d
     : Array.isArray(d.series)
       ? d.series
+      : Array.isArray(d.buckets)
+        ? d.buckets
       : Array.isArray(d.items)
         ? d.items
         : [];
+  const changePercent = d.monthOverMonth?.changePercent;
+  const deltaLabel = d.deltaLabel ??
+    d.comparisonLabel ??
+    (changePercent == null || !Number.isFinite(Number(changePercent))
+      ? ''
+      : `${Number(changePercent) > 0 ? '+' : ''}${Number(changePercent)}%`);
 
   return {
-    totalKobo: toFiniteNumber(d.total ?? d.totalAmount ?? 0),
-    deltaLabel: String(d.deltaLabel ?? d.comparisonLabel ?? ''),
+    totalKobo: toFiniteNumber(
+      d.totals?.inflow ?? d.total ?? d.totalAmount ?? 0
+    ),
+    deltaLabel: String(deltaLabel),
     series: series.filter((pt) => pt && typeof pt === 'object').map((pt, idx) => ({
-      id: pt.id ?? pt.date ?? pt.label ?? idx,
-      label: pt.label ?? pt.date ?? '',
-      walletsKobo: toFiniteNumber(pt.wallets ?? pt.walletsAmount ?? 0),
-      beneficiariesKobo: toFiniteNumber(pt.beneficiaries ?? pt.beneficiariesAmount ?? 0),
+      id: pt.id ?? pt.period ?? pt.date ?? pt.label ?? idx,
+      label: pt.label ?? pt.period ?? pt.date ?? '',
+      inflowKobo: toFiniteNumber(pt.inflow ?? pt.inflowKobo ?? 0),
+      walletsKobo: toFiniteNumber(
+        pt.toWallets ?? pt.wallets ?? pt.walletsAmount ?? 0
+      ),
+      beneficiariesKobo: toFiniteNumber(
+        pt.toBeneficiaries ?? pt.beneficiaries ?? pt.beneficiariesAmount ?? 0
+      ),
+      movedBackKobo: toFiniteNumber(pt.movedBack ?? pt.movedBackKobo ?? 0),
       unallocatedKobo: toFiniteNumber(pt.unallocated ?? pt.unallocatedAmount ?? 0),
     })),
   };
@@ -353,11 +387,21 @@ export function normalizeSalaryAccount(raw) {
     accounts.find((item) => item.status === 'active') ||
     accounts[0] ||
     null;
+  const balanceValue =
+    account.balanceKobo ??
+    account.currentBalanceKobo ??
+    account.availableBalanceKobo ??
+    account.balance ??
+    d.balanceKobo ??
+    d.currentBalanceKobo ??
+    d.availableBalanceKobo ??
+    d.balance;
 
   return {
     status: String(
       account.status || account.accountStatus || d.status || d.accountStatus || d.salaryAccountStatus || 'not_issued'
     ).toLowerCase(),
+    balanceKobo: balanceValue == null ? null : toFiniteNumber(balanceValue),
     accounts,
     primaryAccount,
   };
