@@ -14,7 +14,7 @@ export default function Navbar({ onLogin, onGetStarted }) {
   return (
     <header className="navbar">
       <a className="navbar__brand" href="/" aria-label="Paysplit home">
-        <img className="navbar__logo" src="/assets/paysplit-logo-dark.png" alt="" />
+        <img className="navbar__logo" src="/assets/paysplit-logo.png" alt="" />
         <span className="navbar__brand-name">Paysplit</span>
       </a>
 
